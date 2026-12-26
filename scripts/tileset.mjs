@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, writeFile } from 'node:fs/promises'
 import { join, parse } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -9,13 +9,18 @@ const assets = join(root, 'client/public/assets')
 const size = 48
 const tolerance = Math.round(255 * 0.15)
 
-function matchSprites(catalog, files) {
+// Preserva os nomes publicados que diferem dos arquivos de origem.
+const aliases = new Map([
+  ['illidan', 'illidan_stormrage'],
+  ['jaina', 'jaina_proudmoore'],
+  ['lich_rei', 'arthas_lich_king']
+])
+
+function matchSprites(files) {
   const used = new Set(['tileset'])
   return files.map(({ original, path }) => {
-    const matches = catalog.characters.filter(c =>
-      c.source === original || c.id === parse(original).name)
-    if (matches.length !== 1) throw new Error(`Sem ID único no catálogo para ${original}.`)
-    const { id } = matches[0]
+    const { name } = parse(original)
+    const id = aliases.get(name) ?? name
     if (!/^[\w-]+$/.test(id) || used.has(id)) throw new Error(`ID inválido ou duplicado: ${id}.`)
     used.add(id)
     return { original, path, id, file: id + '.png' }
@@ -91,8 +96,7 @@ async function main() {
   }
   files.sort((a, b) => a.original.localeCompare(b.original, 'en'))
   if (!files.length) throw new Error('Nenhuma imagem em ' + sources.join(' ou '))
-  const catalog = JSON.parse(await readFile(join(root, 'shared/data/azeroth-catalog.json'), 'utf8'))
-  const sprites = matchSprites(catalog, files)
+  const sprites = matchSprites(files)
   const columns = Math.ceil(Math.sqrt(sprites.length))
   const rows = Math.ceil(sprites.length / columns)
   const tiles = sprites.map((sprite, index) => {
