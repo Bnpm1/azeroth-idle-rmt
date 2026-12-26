@@ -1,5 +1,6 @@
 # Azeroth Idle
 
+- [x] **Geração de tiles.** `npm run tileset` converte imagens de `client/public/sprites` e `public/sprites` com arquivo ou ID do catálogo em PNGs de 48×48 e atlas em `client/public/assets`. O mapa também é salvo em `public/assets/tileset.json`. O catálogo registra os 42 sprites iniciais em `characters`.
 - [x] **Fase 1 — Fundação e motor.** Catálogo compartilhado, balanceamento em JSON, SQLite com WAL, JWT, Warband, combate online e offline, instâncias, loot, profissões, encantamento, API REST e WebSocket, cliente mínimo e testes.
 - [x] **Fase 2 — Cliente jogável.** Cadastro e login, Warband, seleção de facção e raça, mapas, combate idle, instâncias, inventário, talentos, profissões e resumo offline em React com REST e WebSocket.
 - [x] **Fase 3 — Economia e serviços.** Mercado P2P com escrow e leilões, Stripe Checkout com webhook assinado, fila administrativa de saques Pix manuais, passe sazonal e VIP pré-pago. Testes locais de concorrência e duplicação concluídos.
