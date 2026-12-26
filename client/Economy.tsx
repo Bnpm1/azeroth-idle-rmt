@@ -1,9 +1,11 @@
+import {matches as accepts,type Filters} from '../shared/filters'
+import {Details} from './Adventure'
 import {useCallback,useEffect,useRef,useState,type ComponentType} from 'react'
 import {Coins,Gem,CircleDollarSign,Crown,LockKeyhole,RefreshCw,ShieldCheck,Check,Gavel,Clock,ArrowRight} from 'lucide-react'
 import type {Economy} from '../server/economy'
 import type {View} from './Adventure'
 import {b,c,fmt,type Live} from './session'
-import {ItemIcon,Meter,Modal,effects} from './ui'
+import {Meter,Modal} from './ui'
 
 const p=b.economy
 type PanelProps={data:Economy,live:Live,act:(action:string,fields:object,message:string)=>Promise<boolean>}
@@ -79,19 +81,16 @@ function section(Panel:ComponentType<PanelProps>){
 
 export const Market=section(function Market({data:d,act,live}){
   const [tab,setTab]=useState('Ofertas')
-  const [rarity,quality]=useState(-1)
-  const [slot,space]=useState(-3)
-  const [job,profession]=useState(-1)
+  const [f,filter]=useState<Filters>({})
   const [search,setSearch]=useState('')
   const [unit,setUnit]=useState('gold')
   const [selected,setSelected]=useState(0)
   const [confirmation,confirm]=useState<{action:string,body:object,text:string}>()
-  const items=live.game.inventory.filter(i=>!i.bound&&!i.equipped&&i.binding==='BoE'&&!d.offers.some(a=>a.item===i.id)).reverse()
+  const items=live.game.heroes.filter(i=>!i.locked&&i.position===null&&!i.listed&&!d.offers.some(a=>a.item===i.id)).reverse()
   const item=items.find(i=>i.id===selected)??items[0]
   const matches=d.offers.filter(a=>(tab==='Ofertas'||a.seller===d.user||a.bidder===d.user)&&
-    (rarity<0||!a.lot&&a.data.rarity===rarity)&&(slot===-3||!a.lot&&a.slot===slot)&&
-    (job<0||c.classes[job].specs.some(spec=>spec.magic?a.data.stats[2]>0:a.data.stats[0]>0||a.data.stats[1]>0))&&
-    (!unit||a.currency===unit)&&a.data.name.toLowerCase().includes(search.trim().toLowerCase()))
+    accepts(a.data,f)&&
+    (!unit||a.currency===unit)&&(a.data?.name??c.commerce.lot).toLowerCase().includes(search.trim().toLowerCase()))
   return <div className="stack">
     <div className="panel vault"><h2><Gavel/> Casa de leilões</h2>
       <p>Ouro · {b.auctionFee*100}% ou {p.vipFee*100}% VIP · RMT · {p.rake*100}% e custódia por {p.holdHours}h</p>
@@ -115,8 +114,8 @@ export const Market=section(function Market({data:d,act,live}){
         <button>Anunciar lote</button>
       </form>
       <h3>Novo anúncio</h3>
-      <small>RMT em centésimos de crédito · Somente épicos, lendários e montarias raras.</small>
-      {!item?<p>Obtenha um item BoE sem vínculo em combate ou pela ferraria.</p>:
+      <small>RMT em centésimos de crédito · Heróis desbloqueados da Box.</small>
+      {!item?<p>Nenhum herói disponível.</p>:
         <form className="stack" onSubmit={e=>{
           e.preventDefault()
           const form=new FormData(e.currentTarget)
@@ -125,47 +124,47 @@ export const Market=section(function Market({data:d,act,live}){
           confirm({action:'list',body:{item:item.id,version:item.version,currency:form.get('currency'),price,buyout:buyout||undefined},
             text:'Anunciar '+item.data.name+' por no mínimo '+fmt(price)+' '+currency(String(form.get('currency')))+(buyout?' e compra imediata por '+fmt(buyout):'')+'?'})
         }}>
-          <label>Item da mochila<select value={item.id} onChange={e=>setSelected(+e.target.value)}>{items.map(i=>
-            <option key={i.id} value={i.id}>#{i.id} · {i.data.name} +{i.plus} · {c.rarities[i.data.rarity].name}</option>)}</select></label>
-          <span className={'q'+item.data.rarity}><ItemIcon slot={item.slot}/> {item.data.name} · {item.data.stats.map((n,i)=>n?'+'+n+' '+c.stats[i]:'').filter(Boolean).join(' · ')}</span>
+          <label>Herói da Box<select value={item.id} onChange={e=>setSelected(+e.target.value)}>{items.map(i=>
+            <option key={i.id} value={i.id}>#{i.id} · {i.data.name} · {i.data.score.toFixed(2)}</option>)}</select></label>
+          <Details d={item.data}/>
           <label>Moeda<select name="currency"><option value="gold">Ouro</option><option value="credits">Créditos RMT</option></select></label>
           <label>Lance inicial<input name="price" type="number" min={1} max={p.maxPrice} required/></label>
           <label>Compra imediata (opcional)<input name="buyout" type="number" min={1} max={p.maxPrice}/></label>
-          <small>O item fica reservado por {p.listingHours}h. Você pode cancelar até o primeiro lance.</small>
+          <small>O herói fica reservado por {p.listingHours}h. Você pode cancelar até o primeiro lance.</small>
           <button className="primary">Publicar anúncio</button>
         </form>}
     </div>:<>
-      <div className="switches"><input type="search" aria-label="Buscar item" placeholder="Buscar item" value={search} onChange={e=>setSearch(e.target.value)}/>
+      <div className="switches"><input type="search" aria-label="Buscar herói ou lote" placeholder="Buscar herói ou lote" value={search} onChange={e=>setSearch(e.target.value)}/>
         <button aria-pressed={unit==='gold'} onClick={()=>setUnit('gold')}>Leilão de Ouro</button>
         <button aria-pressed={unit==='credits'} onClick={()=>setUnit('credits')}>Mercado RMT Oficial (R$)</button></div>
       <div className="grid gap-2 sm:grid-cols-3">
-        <select aria-label="Raridade" value={rarity} onChange={e=>quality(+e.target.value)}><option value={-1}>Raridades</option>
-          {c.rarities.map((v,i)=><option key={i} value={i}>{v.name}</option>)}</select>
-        <select aria-label="Slot" value={slot} onChange={e=>space(+e.target.value)}><option value={-3}>Todos os espaços</option>
-          {c.slots.map((v,i)=><option key={i} value={i}>{v}</option>)}<option value={-1}>Montaria</option><option value={-2}>Material</option></select>
-        <select aria-label="Afinidade de classe" value={job} onChange={e=>profession(+e.target.value)}><option value={-1}>Todas as classes</option>
-          {c.classes.map((v,i)=><option key={i} value={i}>{v.name}</option>)}</select>
+        {([['rarity','Raridade',c.rarities],['p','Despertar',c.awakening],['band','Pureza',c.purity],['nature','Índole',c.natures.map(n=>n.name)]] as const).map(([key,title,values])=>
+          <select key={key} aria-label={title} value={f[key]??''} onChange={e=>filter({...f,[key]:e.target.value===''?undefined:+e.target.value})}>
+            <option value="">{title}</option>{values.map((v,i)=><option key={i} value={i+Number(key==='p')}>{key==='p'?'P'+(i+1)+' · ':''}{v}</option>)}</select>)}
+        {(['minTotal','minIV','minScore'] as const).map((key,i)=><label key={key}>{['Soma IV mínima','Cada IV mínimo','Nota mínima'][i]}
+          <input type="number" min={0} max={[124,31,10][i]} step={i===2?.01:1} value={f[key]??''} onChange={e=>filter({...f,[key]:e.target.value===''?undefined:+e.target.value})}/></label>)}
+        <button aria-pressed={!!f.shiny} onClick={()=>filter({...f,shiny:f.shiny?undefined:true})}>Apenas Shiny</button>
+        <button onClick={()=>filter({...f,minScore:b.temple.minScore})}>Templo ≥ {b.temple.minScore.toFixed(2)}</button>
+        <button onClick={()=>filter({})}>Limpar filtros</button>
       </div>
-      {job>=0&&<small>Afinidade por atributo principal de qualquer especialização da classe.</small>}
-      {!matches.length&&<div className="panel"><h3>Nenhuma oferta encontrada</h3><p>Confira os filtros ou anuncie um item da mochila.</p></div>}
+      {!matches.length&&<div className="panel"><h3>Nenhuma oferta encontrada</h3><p>Confira os filtros ou anuncie um herói da Box.</p></div>}
       {matches.map(a=>{
         const own=a.seller===d.user,high=a.bidder===d.user
         const min=Math.max(a.price,a.bid+p.bidIncrement)
         const ref={id:a.id,version:a.version}
-        const name=currency(a.currency)
+        const name=currency(a.currency),title=a.data?.name??c.commerce.lot+' '+a.lot
         return <div className="panel stack" key={a.id}>
-          <div className="line wrap"><h3 className={'q'+a.data.rarity}><ItemIcon slot={a.slot}/> {a.data.name}{a.plus?' +'+a.plus:''}</h3>
-            <small><Clock size={14}/> {date(a.expires_ms)}</small></div>
-          <small>#{a.id} · {c.rarities[a.data.rarity].name} · {a.data.stats.map((n,i)=>n?'+'+n+' '+c.stats[i]:'').filter(Boolean).join(' · ')}
-            {a.data.legend>=0&&effects[c.legends[a.data.legend].proc]} {own?'· Seu anúncio':high?'· Seu lance lidera':''}</small>
+          <div className="line wrap"><h3>{title}</h3><small><Clock size={14}/> {date(a.expires_ms)}</small></div>
+          {a.data&&<Details d={a.data}/>}
+          <small>#{a.id} {own?'· Seu anúncio':high?'· Seu lance lidera':''}</small>
           <div className="line wrap"><b>{a.bid?'Maior lance':'Mínimo'} · {priceLabel(a.bid||a.price,a.currency)}</b>
             {own&&!a.bidder&&<button onClick={()=>act('cancel',ref,'Anúncio cancelado')}>Cancelar anúncio</button>}
             {!own&&a.buyout&&<button className="primary" onClick={()=>confirm({action:'buy',body:ref,
-              text:'Comprar '+a.data.name+' por '+priceLabel(a.buyout!,a.currency)+'?'})}>Comprar · {priceLabel(a.buyout,a.currency)}</button>}</div>
+              text:'Comprar '+title+' por '+priceLabel(a.buyout!,a.currency)+'?'})}>Comprar · {priceLabel(a.buyout,a.currency)}</button>}</div>
           {!own&&!high&&(!a.buyout||min<a.buyout)&&<form className="row" key={a.version} onSubmit={e=>{
             e.preventDefault()
             const amount=Number(new FormData(e.currentTarget).get('amount'))
-            confirm({action:'bid',body:{...ref,amount},text:'Reservar '+fmt(amount)+' '+name+' para o lance em '+a.data.name+'? Se outro jogador superar o lance, o saldo volta à carteira.'})
+            confirm({action:'bid',body:{...ref,amount},text:'Reservar '+fmt(amount)+' '+name+' para o lance em '+title+'? Se outro jogador superar o lance, o saldo volta à carteira.'})
           }}><input required type="number" name="amount" aria-label="Valor do lance" title={name} min={min} max={a.buyout?a.buyout-1:p.maxPrice} defaultValue={min}/>
             <small>{name}</small><button>Dar lance</button></form>}
         </div>
@@ -176,7 +175,7 @@ export const Market=section(function Market({data:d,act,live}){
         const ok=await act(confirmation.action,confirmation.body,'Negociação registrada')
         if(ok&&['list','lot'].includes(confirmation.action)){
           setUnit('currency' in confirmation.body?String(confirmation.body.currency):'credits')
-          quality(-1);space(-3);profession(-1);setTab('Meus negócios')
+          filter({});setTab('Meus negócios')
         }
         confirm(undefined)
       }}>Confirmar</button></Modal>}
@@ -185,8 +184,7 @@ export const Market=section(function Market({data:d,act,live}){
 
 export const Pass=section(function Pass({data:d,act,live}){
   const pass=d.pass,level=Math.min(p.freeGems.length,Math.floor(pass.xp/p.pointsPerTier))
-  const prizes:Record<string,string>={pet:'Mascote',mount:'Montaria',scroll:'Pergaminho',title:'Título',chest:'Baú',boost:'XP +15%'}
-  const hero=live.hero.id
+  const prizes:Record<string,string>={pet:'Mascote',mount:'Montaria',title:'Título',chest:'Baú',boost:'XP +15%'}
   function reward(tier:number,premium:boolean){
     const taken=pass.claimed.includes((premium?'premium':'free')+tier)
     const locked=level<=tier||premium&&!pass.premium
@@ -206,16 +204,11 @@ export const Pass=section(function Pass({data:d,act,live}){
       <small>{p.killPoints} ponto por abate da Warband · {p.pointsPerTier} por nível</small>
     </div>
     <div className="panel stack"><h3>Loja e conveniências</h3>
-      <small>Mochila · {p.bag+d.perks.bag} espaços de coleta · Durabilidade {live.hero.state.durability??p.durability}/{p.durability} · Treino {live.hero.state.training??0}</small>
       <small>{d.perks.pet?'Mascote ativo · ':''}{d.perks.mount?'Montaria ativa · ':''}{d.perks.title} {d.perks.boost>d.now?'XP +15% até '+date(d.perks.boost):''}</small>
-      <div className="line wrap">{(['bag','scroll'] as const).map((product,i)=>
-        <button key={product} onClick={()=>act('shop',{product,hero},'Compra efetuada')}>{['Espaço de mochila','Pergaminho'][i]} · {[p.bagGems,p.scrollGems][i]} gemas</button>)}</div>
+      <button onClick={()=>act('shop',{product:'bag'},'Compra efetuada')}>+1 espaço na Box · {p.bagGems} gemas</button>
       <form className="line" onSubmit={e=>{e.preventDefault();act('redeem',{code:new FormData(e.currentTarget).get('code')},'Cupom aplicado')}}>
         <input required name="code" placeholder="Cupom"/><button>Resgatar</button></form>
-      <div className="line wrap">{['chest','repair','train','ore','herbs','dust','potion'].map((resource,i)=>
-        <button key={resource} onClick={()=>act('use',{hero,resource},'Concluído')}>{['Abrir baú ('+d.perks.chests+')','Reparar · '+(p.repair+(live.hero.state.repairBill??0))+' ouro','Treinar · '+p.training+' ouro','Embalar minério','Embalar ervas','Embalar pó','Criar poção · '+p.craft+' ouro'][i]}</button>)}</div>
-      {live.game.inventory.filter(i=>i.slot===-2).map(i=><button key={i.id} onClick={()=>act('use',{hero,item:i.id,version:i.version,resource:Object.keys(c.commerce).find(k=>c.commerce[k as keyof typeof c.commerce]===i.data.name)},'Consumido')}>Usar {i.data.name}</button>)}
-
+      <button onClick={()=>act('use',{resource:'chest'},'Baú aberto')}>Abrir baú ({d.perks.chests})</button>
     </div>
     <div className="panel stack">
       <div className="line wrap"><h3>Recompensas</h3>
@@ -335,7 +328,7 @@ export const VIP=section(function VIP({data:d,act}){
   return <div className="stack">
     <div className="panel vault"><h2><Crown/> {c.commerce.vip}</h2>
       <p>{b.offlineHours.vip}h de progresso offline · {p.vipFee*100}% de taxa no leilão de ouro</p>
-      <p>Filtros automáticos de saque · {b.vipDailyKeys} chaves diárias por instância · Repetição automática</p>
+      <p>+{b.shiny.vipBonus*100}% na chance de encontro Astral, sujeito ao teto de evento</p>
       <small>Extensão pré-paga sem renovação automática. Saldo de {fmt(d.wallet.gems)} gemas.</small>
     </div>
     <div className="panel line wrap"><div><h3><Crown/> {c.commerce.vip}</h3>
@@ -345,16 +338,5 @@ export const VIP=section(function VIP({data:d,act}){
           act('vip',{version:d.vip.version},'VIP atualizado')
       }}>+{p.vipDays} dias · {p.vipGems} gemas</button></div>
 
-  </div>
-})
-export const Filters=section(function Filters({data:d,act,live}){
-  return <div className="panel stack"><h3>Filtros de coleta VIP</h3>
-    <small>Aplicados aos próximos drops até os dois limites. Lendários e montarias são preservados.</small>
-      {live.game.vip&&<form className="line wrap" onSubmit={e=>{
-        e.preventDefault();const f=new FormData(e.currentTarget)
-        act('filter',{mode:f.get('mode'),rarity:Number(f.get('rarity')),score:Number(f.get('score'))},'Filtro aplicado')
-      }}><select name="mode" defaultValue={d.perks.mode}><option value="keep">Manter</option><option value="sell">Auto-venda</option><option value="salvage">Auto-desencanto</option></select>
-        <select name="rarity" defaultValue={d.perks.rarity}>{c.rarities.slice(0,5).map((r,i)=><option key={i} value={i}>Até {r.name}</option>)}</select>
-        <label>GS máximo<input name="score" type="number" min={0} defaultValue={d.perks.score}/></label><button>Salvar</button></form>}
   </div>
 })

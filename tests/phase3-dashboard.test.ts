@@ -29,7 +29,7 @@ it('mantém as contas, os dois mercados e a custódia conciliados após reiníci
   seed(db)
   expect(offers(db).length).toBe(list.length-1)
   const state=await economy(db,1,{action:'view'}) as Economy
-  expect(state.sales[0]).toMatchObject({id:item.id,name:item.data.name,price:item.buyout})
+  expect(state.sales[0]).toMatchObject({id:item.id,name:item.data!.name,price:item.buyout})
   expect(state.holds[0].amount).toBe(item.buyout!-state.sales[0].fee)
   expect(reconcile(db).problems).toEqual([])
 })
@@ -58,28 +58,12 @@ it('restringe o painel, simula apenas na própria conta demo e impede crédito r
   }finally{server.shutdown()}
 })
 
-it('limita o histórico transmitido e contabiliza o progresso por zona e os itens',()=>{
-  const now=Date.now()
-  vi.spyOn(Date,'now').mockReturnValue(now+86400000)
-  const {progress,heroes}=play(db,2,{type:'state'})
-  if(!('changes' in progress))throw Error('Relatório ausente')
+it('contabiliza progresso e consumo offline uma vez',()=>{
+  vi.spyOn(Date,'now').mockReturnValue(Date.now()+86400000)
+  const {progress,state}=play(db,2,{type:'state'})
   expect(progress.seconds).toBe(b.offlineHours.free*3600)
-  expect(progress.changes[0].gainedXP).toBeGreaterThan(0)
-  expect(progress.hits.length).toBeLessThanOrEqual(10)
-  expect(progress.loot.reduce((sum,[,n])=>sum+n,0)).toBe(progress.drops)
-  const s=heroes[0].state
-  expect(s.zoneKills[s.zone]).toBe(s.kills)
+  expect(progress.gainedXP).toBeGreaterThan(0)
+  expect(state.zoneKills[state.zone]).toBe(state.kills)
+  expect(progress.attempts+state.orbs[0]).toBe(b.startingOrbs)
   expect(play(db,2,{type:'tick'}).progress.seconds).toBe(0)
-})
-
-it('aplica o teto de chaves ao loop e transmite a vida do chefe por segundo',()=>{
-  db.exec("UPDATE heroes SET state=json_set(state,'$.level',80,'$.hp',1200) WHERE user=2")
-  const cmd={type:'instance',team:[2],instance:0,loop:true}
-  expect(()=>play(db,2,cmd)).toThrow()
-  db.prepare('INSERT INTO vip(user,expires_ms) VALUES(2,?)').run(Date.now()+86400000)
-  const fight=play(db,2,cmd).result
-  if(!fight||!('runs' in fight))throw Error('Encontro ausente')
-  expect(fight.runs).toBe(b.vipDailyKeys)
-  expect(fight.timeline.at(-1)).toBe(0)
-  expect(()=>play(db,2,cmd)).toThrow(/Chaves/)
 })

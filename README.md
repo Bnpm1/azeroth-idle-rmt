@@ -21,67 +21,48 @@ Use `DEMO=0` para desativar a demonstração. Em produção, defina `NODE_ENV=pr
 
 Veja o [guia de lançamento e resultados da Fase 4](RELEASE.md) para Cloudflare Tunnel, métricas, balanceamento, backup e conciliação.
 
-## Como jogar
+## Caçada e coleção
 
-Escolha nome, facção, raça, classe e especialização. **Iniciar aventura** abre o cadastro. Para recuperar uma Warband, use **Entrar**. O navegador guarda o token JWT e tenta reconectar o WebSocket se a conexão cair. **Sair da conta** remove o token local.
+Ao entrar pela primeira vez, a conta recebe um Recruta de Ventobravo protegido, P1 com nota 3.50. O nível é compartilhado pela equipe. Em **Box**, ative de um a seis heróis, defina a frente e proteja exemplares contra venda, libertação e sacrifício. O cadastro das 92 espécies usa personagens originais e chefes do catálogo existente.
 
-O combate começa automaticamente e cada herói progride de forma independente. O painel da Warband alterna o herói em foco. Em **Mapas**, as zonas bloqueadas indicam os chefes e adversários de cada região. Ao atingir o teto de nível local, use **Desafiar chefe** em **Combate**. Para entrar em uma masmorra ou raide, escolha os membros da equipe em **Instâncias**.
+A cada segundo o inimigo ataca o primeiro sobrevivente. A equipe contra-ataca e ganha ouro e XP por abate. Com todos derrotados, a equipe recua por 15 segundos. Em **Mapas**, escolha outra região ao alcançar o teto local. A lista de cada mapa mostra todas as espécies disponíveis nele.
 
-A Warband permite criar até cinco heróis. O grupo aceita um tanque, um curador e três DPS. O servidor resolve os desafios de uma vez e o cliente reproduz a vida do chefe por segundo. A repetição VIP consome até três chaves por instância a cada dia UTC e para na primeira derrota. O modo gratuito mantém uma chave.
+Em **Alquimia**, compre suprimentos e escolha os tipos em uso. A auto-poção respeita uma recarga comum de três ticks. A alma pode aparecer após o abate e consome um orbe por tentativa, inclusive se escapar. O Orbe Mestre garante a captura da alma manifestada. Encontros astrais têm chance base de 1/16.384 e teto de 1/8.192. Se a Box estiver cheia, o servidor conserva o orbe. As compras do mercado são entregues mesmo acima da capacidade.
 
-Em **Inventário**, selecione um espaço vazio para filtrar a mochila ou um item para examinar suas propriedades e ações. Os 12 espaços de equipamento e a montaria são individuais. A mochila é compartilhada. Ative Encantamento em **Profissões** para melhorar ou destruir itens. Os pontos gastos em **Talentos** são permanentes.
+A nota combina Despertar (35%), Pureza (25%), Sangue (30%) e Índole (10%). A partir de 9.80 exige P5, pureza de pelo menos 96%, soma de IVs a partir de 116 e índole soberana. O Templo consome dez reservas desbloqueadas com nota mínima 7.00 e 15.500 de ouro por quatro horas de XP +35%. O efeito acumula duração até 12 horas. No nível 80, o altar fecha para evitar sacrifícios sem benefício.
 
-O resumo offline mostra o tempo aplicado pelo servidor, ouro, itens, abates, níveis, XP inicial e final e variações nos materiais. As recompensas já estão gravadas quando a janela aparece. A interface usa os nomes do catálogo e ilustrações originais, com seis cenários reutilizados conforme o bioma e chefes de criação própria.
+Para aproveitar o bônus, viaje ao atingir o teto da zona. O contador do ritual continua offline. Se um jogador F2P sair por 11 horas, as últimas seis contam para a caça. Um único ritual de quatro horas ativado na saída terá expirado.
 
-## Mercado, passe e carteira
+## Progressão de XP
 
-Negocie itens BoE em **Mercado**, resgate recompensas em **Passe** e renove a assinatura em **VIP**. Em **Carteira**, consulte recargas, extrato, créditos reservados e solicitações de saque. O [guia da economia](ECONOMY.md) documenta configuração do Stripe, revisão manual de Pix, taxas, REST e WebSocket.
+A curva interpola os requisitos de cada nível em `progression.killsByLevel`. A partir do nível 60, os primeiros 9.900 abates que concedem XP a cada dia UTC dão o valor integral. Nos 800 seguintes, a fração diminui linearmente até 5% no abate 10.700. O piso vale até a virada UTC. O bônus de 35% do Templo se aplica após a redução, antes do arredondamento. Combate e ganhos offline usam a mesma regra. Ouro, capturas e pontos do passe seguem independentes da redução.
 
 ## Protocolo
 
-Consulte `GET /api/catalog` para obter o catálogo. Índices de classes, especializações, raças, talentos, profissões, zonas e instâncias começam em zero. IDs de heróis e itens vêm do banco. Use JSON em `POST /api/<comando>`. Após o registro ou login, envie `Authorization: Bearer <token>`.
+Consulte `GET /api/catalog`. Faça cadastro ou login com email e password em `POST /api/register` ou `POST /api/login`. Envie o JWT em `Authorization: Bearer <token>`. No WebSocket `/ws`, envie `{"type":"auth","token":"..."}` antes dos comandos. Use o nome do comando em `type` ou em `POST /api/<comando>`.
 
-| Comando | Campos do corpo |
+| Comando | Campos |
 | --- | --- |
-| register, login | email, password (8 caracteres ou mais, até 72 bytes) |
-| create | name, race, class, spec |
-| state | after opcional, ID do último item da página anterior |
-| map | hero, zone |
-| boss | hero |
-| instance | instance, team (lista de IDs distintos) |
-| talent | hero, node |
-| profession | hero, job |
-| equip, unequip, disenchant | hero, item, version |
-| enchant | hero, item, version, protect opcional |
+| state | Estado completo, também disponível por GET |
+| tick | Equipe ativa e progresso desde a última liquidação. Recarregue state se revision ou o nível mudar |
+| map | zone, índice do mapa |
+| team | ids em ordem, da frente para a retaguarda |
+| auto | potion e orb a partir de zero, threshold em 0, 25, 50 ou 70 e minRarity opcional de 0 a 5 para reservar orbes. Astrais ignoram esse mínimo |
+| supply | kind em potions ou orbs, tier a partir de zero, quantity de 1 a 1000 e key UUID |
+| lock | id, version, locked booleano |
+| release | id e version, libertação definitiva |
+| sacrifice | ids dos dez heróis |
+| economy | [Mercado, passe, VIP, carteira e saques](ECONOMY.md) |
 
-Também há `GET /api/state?after=0`. O estado inclui até 100 itens por página, progresso de zonas e instâncias. Cada resposta de jogo traz os heróis, a carteira, o resultado da ação e o progresso processado naquela chamada. Consulte o estado após receber drops. Uma versão obsoleta retorna HTTP 409.
+## Migração da Fase 4
 
-Em WebSocket, conecte em `/ws` e envie `{"type":"auth","token":"..."}` ou use register/login. Para os demais comandos, envie os mesmos campos REST com o nome do comando em `type`. O exemplo cria um herói de proteção.
+Faça backup antes de atualizar. A abertura do SQLite arquiva as tabelas antigas de personagens, equipamentos, profissões, zonas, instâncias e anúncios com o prefixo `legacy_`. Contas existentes iniciam a nova caçada no nível 1, com um recruta. Os personagens antigos permanecem no arquivo. Carteiras, passe, VIP, pagamentos, lotes de ouro e custódias financeiras continuam ativos. O servidor cancela os anúncios de equipamentos e devolve lances em transação imediata. Verifique com `npm run reconcile`.
 
-```json
-{"type":"create","name":"Ari","race":0,"class":0,"spec":2}
-```
+## Balanceamento
 
-As respostas incluem `equipped`, `day`, `vip` e `revision`. O campo `revision.command` sinaliza ações em outras abas. `revision.lastItem` permite buscar novos itens pelo cursor. Os heróis incluem `nextXp` e `enemyMax`. Quando há segundos processados, `progress.changes` contém as variações por herói e `progress.cap` informa o teto em segundos.
+Execute `npm run simulate` para reproduzir o [estudo de 30 dias](BALANCE_REPORT.md) de 210 F2P, 60 VIP e 30 Whales. O comando compara a mesma população com e sem o Templo e grava o relatório e [os dados](reports/phase5.json). Verifica as metas de tempo da Fase 4, a conclusão dos 300 jogadores com Templo, a vantagem média do ritual em cada perfil e a emissão por gasto de 1,03 a 1,18 de D15 a D30. A simulação usa até quatro processos e pode levar alguns minutos. Os preços do jogo permanecem em `shared/data/balance-config.json`.
 
-O evento `tick` é enviado a cada segundo. Conexões simultâneas da conta compartilham o mesmo relógio. Erros chegam como evento `error` com status e mensagem.
-
-## Regras da primeira fase
-
-- Cada conta reúne até cinco heróis. Cada um luta na própria zona. Instâncias aceitam até um tanque, um curador e três DPS. Uma entrada consome a chave diária daquela instância para a conta, inclusive em derrota. A renovação ocorre à meia-noite UTC.
-- A zona limita o nível. Ao atingir o teto local, desafie o chefe para liberar as próximas opções. Chefes e instâncias são resolvidos imediatamente em rodadas simuladas de um segundo. A derrota por enrage ocorre após a última rodada permitida. A rota até 80 foi testada com um conjunto forte pré-equipado. A simulação da Fase 4 cobre adicionalmente drops naturais.
-- Cada herói tem uma profissão ativa. Mineração e herborismo abastecem ferraria e alquimia. A alquimia aplica cura e bônus temporário automaticamente. Encantamento permite desencantar itens da bolsa, produzir pergaminhos com pó e gastar pó e ouro em melhorias. A proteção evita a perda de nível em falha. O custo é cobrado em toda tentativa.
-- Loot de instância é BoP. Equipar itens BoE, inclusive montarias cosméticas (slot -1), cria vínculo permanente à conta. Desequipe o item anterior antes de substituir. O contador de garantia de lendários BoE usa abates de mundo por herói.
-- O servidor consome segundos inteiros desde o último registro, preserva frações e descarta o excedente do teto. O VIP é verificado no momento do processamento. A simulação offline usa o mesmo combate do modo conectado e roda de forma síncrona. A capacidade para reconexões simultâneas ainda não foi medida.
-- A carteira guarda ouro, gemas, créditos e as reservas de ouro e créditos.
-
-## Calibração e QA
-
-Na raiz, rode `npm run simulate` com o servidor parado. A seed em `shared/data/balance-config.json` controla as 300 trajetórias de 30 dias. O script começa pela configuração em disco, executa até 15 rodadas e grava os coeficientes somente se todas as metas forem atingidas. A execução substitui [BALANCE_REPORT.md](BALANCE_REPORT.md), inclusive quando a configuração já passa na primeira rodada. Em caso de falha, o comando termina com código diferente de zero. Recompile e reinicie após o ajuste.
-
-O simulador verifica se reparos, encantamentos e profissões representam, cada um, de 25% a 40% da queima no mês e nos dias 15–30. A comparação usa a [referência anterior à redistribuição](reports/burn-before.json). O autoajuste preserva os preços de +1 a +3 e as taxas de leilão. As tentativas a partir de +4, o custo de fabricar uma poção e a parcela variável de reparo podem mudar.
-
-Depois do nível 60, vença ao menos uma instância, mantenha uma peça +3 ou superior equipada e alcance GearScore de sete vezes o nível. A experiência por abate diminui após 8.500 abates por dia UTC. A cada 100 abates, o custo de reparo acumula uma parcela do ouro da faixa. A tela do passe mostra o total a pagar. Os lendários BoE usam tentativas espaçadas por `progression.legendEvery` abates de nível 60 ou superior. A proteção aumenta a probabilidade e garante a recompensa no limite de tentativas.
+Use `npm run simulate:quality` para amostrar 100 mil indivíduos e conferir as notas e purezas. O [relatório da Fase 4](reports/phase4-balance.md) documenta as metas anteriores.
 
 ## Pagamentos em produção
 

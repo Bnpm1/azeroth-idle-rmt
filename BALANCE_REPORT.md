@@ -1,116 +1,148 @@
-# Economia em 30 dias
+# Fase 5 · Progressão e economia em 30 dias
 
-Seed 42731 · 300 jogadores · 1 rodada · Metas atingidas.
+**300 de 300 jogadores alcançaram o nível 80 com o Templo.** Sem o ritual, 279 alcançaram o mesmo nível no mês. O tempo médio observado até o nível máximo caiu de 26,13 para 23,35 dias. O ganho médio observado foi de **2,78 dias**.
 
-## Antes vs. Depois
+## Efeito da redução gradual
 
-A referência anterior à redistribuição está em [reports/burn-before.json](reports/burn-before.json), com seed 42731. Os tempos são médias. As probabilidades e as frações vão de 0 a 1.
+Comparamos a [rodada anterior com corte imediato](reports/phase5-step.json) à redução linear, ambas com Templo, mesma semente, preços e agendas. A última coluna mostra a diferença entre as médias sem arredondamento prévio. O tempo de 1 a 60 permanece igual porque a redução começa no nível 60.
 
-| Indicador | Antes | Depois | Meta |
+| Perfil | 60–80 com corte (dias) | 60–80 gradual (dias) | Horas poupadas |
 |---|---|---|---|
-| 1–10 (min ativos) | 44.3018944 | 44.2147972 | 35 a 60 |
-| F2P 1–60 (dias) | 11.9347472 | 11.9388236 | 10 a 14 |
-| VIP 1–60 (dias) | 6.90065 | 7.134448 | 6 a 8 |
-| F2P 60–80 (dias) | 15.8499885 | 15.866759 | 12 a 18 |
-| VIP 60–80 (dias) | 13.7196564 | 13.7930489 | 12 a 18 |
-| Whale 60–80 (dias) | 12.8872838 | 13.0371371 | 12 a 18 |
-| 60–80 (dias) | 15.1276516 | 15.1690548 | 12 a 18 |
-| TTK (s) | 3.2611813 | 3.3212246 | 3 a 6 |
-| Zona abaixo | 0 | 0 | < 0.1 |
-| Zona equipado | 1 | 1 | > 0.85 |
-| Raid abaixo | 0 | 0 | < 0.1 |
-| Raid equipado | 1 | 1 | > 0.85 |
-| Emissão / queima D15–30 | 1.1000324 | 1.122928 | 1.03 a 1.18 |
-| Chance base | 0.0001327 | 0.0001327 | 0.00008 a 0.0002 |
-| Ganhadores BoE | 0.0366667 | 0.03 | 0.02 a 0.1 |
-| Nível 80 | 300 | 300 | 300 |
+| F2P | 15,15 | 14,52 | 15,16 |
+| VIP | 13,13 | 12,86 | 6,46 |
+| Whale | 12,56 | 12,10 | 11,08 |
 
-## Distribuição da queima de ouro
+Com a nova curva, 300 contas usaram o Templo antes do limite, num total de 18.101 rituais. Os preços de suprimentos e a taxa de 15.500 de ouro permaneceram iguais nas duas execuções atuais.
 
-A meta adotada para cada uma das três despesas principais é de 25% a 40% do ouro queimado em cada período. As taxas em ouro entram no denominador. O rake em créditos fica fora.
+## Metas de progressão
 
-| Período | Despesa | Ouro antes | % antes | Ouro depois | % depois |
-|---|---|---|---|---|---|
-| Dias 1–30 | Reparos | 8770281605 | 95.673% | 3031388176 | 33.866% |
-| Dias 1–30 | Encantamentos | 41386540 | 0.451% | 2781199275 | 31.071% |
-| Dias 1–30 | Profissões | 354636000 | 3.869% | 3137933500 | 35.057% |
-| Dias 1–30 | Taxas de leilão | 678400 | 0.007% | 553600 | 0.006% |
-| Dias 15–30 | Reparos | 5497396156 | 96.487% | 1906808252 | 34.806% |
-| Dias 15–30 | Encantamentos | 3903630 | 0.069% | 1689319310 | 30.836% |
-| Dias 15–30 | Profissões | 195840000 | 3.437% | 1881844000 | 34.351% |
-| Dias 15–30 | Taxas de leilão | 384000 | 0.007% | 384000 | 0.007% |
+| Indicador | Referência | Resultado | Avaliação |
+|---|---|---|---|
+| 1–10 · minutos ativos | 35,00 a 60,00 | 41,42 | Atingida |
+| 60–80 · dias, geral | 12,00 a 18,00 | 13,94 | Atingida |
+| Nível 80 até D30 | 300 | 300 | Atingida |
+| F2P 1–60 · dias | 10,00 a 14,00 | 10,76 | Atingida |
+| F2P 60–80 · dias | 12,00 a 18,00 | 14,52 | Atingida |
+| F2P · emissão/gasto D15–30 | 1,030 a 1,180 | 1,120 | Atingida |
+| F2P · tempo médio poupado com Templo | > 0 d | 2,58 d | Atingida |
+| VIP 1–60 · dias | 6,00 a 8,00 | 6,82 | Atingida |
+| VIP 60–80 · dias | 12,00 a 18,00 | 12,86 | Atingida |
+| VIP · emissão/gasto D15–30 | 1,030 a 1,180 | 1,133 | Atingida |
+| VIP · tempo médio poupado com Templo | > 0 d | 2,91 d | Atingida |
+| Whale 60–80 · dias | 12,00 a 18,00 | 12,10 | Atingida |
+| Whale · emissão/gasto D15–30 | 1,030 a 1,180 | 1,039 | Atingida |
+| Whale · tempo médio poupado com Templo | > 0 d | 3,88 d | Atingida |
 
-A parcela variável de reparo equivale a 31% do ouro de cada bloco de 100 abates. A taxa fixa é de 25 por reparo. Cada poção fabricada custa 250 de ouro.
+As [metas da Fase 4](reports/phase4-balance.md) se aplicam às médias, com conclusão individual até o dia 30. A referência de 1–60 abrange F2P e VIP. Mantivemos também a faixa econômica de 1,03 a 1,18 por perfil. A comparação de tempo poupado é um teste adicional da Fase 5.
 
-### Ouro por tentativa de encantamento
+## Com e sem o Templo
 
-| +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 | +10 | +11 | +12 | +13 | +14 | +15 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10 | 20 | 35 | 100 | 300 | 900 | 2700 | 8100 | 24000 | 60000 | 100000 | 140000 | 180000 | 220000 | 260000 |
+| Templo | Perfil | Nv. 80 | 1–10 min | 1–60 dias | 60–80 dias | 1–80 dias | P90 1–80 dias |
+|---|---|---|---|---|---|---|---|
+| Com | F2P | 210/210 | 41,33 | 10,76 | 14,52 | 25,27 | 26,77 |
+| Com | VIP | 60/60 | 42,31 | 6,82 | 12,86 | 19,68 | 20,11 |
+| Com | Whale | 30/30 | 40,27 | 5,12 | 12,10 | 17,22 | 18,34 |
+| Sem | F2P | 189/210 | 41,33 | 11,74 | 16,12 | 27,86 | 29,45 |
+| Sem | VIP | 60/60 | 42,31 | 7,46 | 15,13 | 22,59 | 23,20 |
+| Sem | Whale | 30/30 | 40,27 | 6,39 | 14,71 | 21,10 | 22,12 |
 
-## Ajustes automáticos nesta execução
+O relógio inclui as ausências. Para trajetórias incompletas, o tempo observado termina no dia 30. A coluna de conclusão indica quem realmente chegou. Essa convenção limita a economia de tempo observada quando o controle ainda estava progredindo. O P90 é o percentil 90 do tempo observado.
 
-A configuração de entrada passou em todas as metas.
-
-## Calibração
-
-| Rodada | Min 1–10 | F2P 60 | VIP 60 | Dias 60–80 | TTK | Razão | Ganhadores BoE | Nível 80 |
+| Perfil | Usuários | Dia médio do 1º ritual | Nível médio do 1º ritual | Rituais por jogador | Ouro por jogador | XP adicional / XP ganho | Dias poupados | Chegaram antes |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 44.2147972 | 11.9388236 | 7.134448 | 15.1690548 | 3.3212246 | 1.122928 | 9 | 300 |
+| F2P | 210 | 0,59 | 20,2 | 65,2 | 1.011.264 | 8,96% | 2,58 | 197 |
+| VIP | 60 | 0,56 | 20,8 | 39,0 | 603.725 | 13,36% | 2,91 | 60 |
+| Whale | 30 | 0,29 | 19,1 | 68,8 | 1.065.883 | 19,81% | 3,88 | 30 |
 
-## Distribuição por perfil no dia 30
+Os pares usam o mesmo perfil, agenda e sementes. O controle não paga a taxa e pode manter os heróis elegíveis até a próxima limpeza da Box. A diferença de tempo inclui os efeitos dessas decisões e as mudanças de equipe e rota. A parcela de XP adicional mede apenas o acréscimo direto nos abates beneficiados, já com arredondamento. O bônus de 35% dura quatro horas de relógio por ritual. A ativação só ocorre durante visitas. Ao sair, o jogador pode acumular até 12 horas para cobrir o primeiro segundo de combate creditado. Por exemplo, em 11 horas de ausência, o servidor credita as últimas seis ao F2P. Um bônus isolado de quatro horas expiraria antes do primeiro abate.
 
-| Perfil | N | Min 1–10 | Dias 1–60 | Dias 60–80 | Nível × jogadores |
-|---|---|---|---|---|---|
-| F2P | 210 | 44.8978849 | 11.9388236 | 15.866759 | 80 × 210 |
-| VIP | 60 | 42.3421759 | 7.134448 | 13.7930489 | 80 × 60 |
-| Whale | 30 | 43.1784259 | 6.3794266 | 13.0371371 | 80 × 30 |
+## Curva aplicada pelo servidor
 
-## Ouro e drops por dia
+| Nível atual | Abates equivalentes sem bônus | XP até o próximo nível |
+|---|---|---|
+| 1 | 40 | 400 |
+| 9 | 320 | 8.320 |
+| 15 | 2.600 | 98.800 |
+| 25 | 5.000 | 290.000 |
+| 45 | 6.800 | 666.400 |
+| 59 | 8.050 | 1.014.300 |
+| 65 | 8.400 | 1.159.200 |
+| 79 | 9.100 | 1.510.600 |
 
-A razão dos dias 15 a 30 divide as somas do período. O saldo diário desconta as quatro despesas. A coluna de épicos inclui recompensas vinculadas.
+Entre os pontos da tabela, o servidor interpola linearmente os abates equivalentes e multiplica pelo XP base do nível (8 + 2 × nível). A partir do nível 60, os primeiros 9.900 abates que rendem XP por dia UTC pagam o valor integral. Nos 800 seguintes, a fração da XP base cai linearmente até 5,00% e permanece nesse piso pelo restante do dia. O contador reinicia à meia-noite UTC e segue a hora de cada abate offline. A regra é igual para todos os perfis. O Templo multiplica o ganho após a redução e antes do arredondamento.
 
-| Dia | Emitido | Upgrades | Reparos | Profissões | Leilão | Queimado | Saldo | Razão | Épicos | Lend. BoE | Lend. BoP |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 78712422 | 50746150 | 24390351 | 3547000 | 0 | 78683501 | 28921 | 1.0003676 | 1970 | 0 | 0 |
-| 2 | 134162654 | 54456785 | 41557551 | 38138000 | 0 | 134152336 | 10318 | 1.0000769 | 2788 | 0 | 0 |
-| 3 | 167488349 | 57483690 | 51877967 | 58073500 | 0 | 167435157 | 53192 | 1.0003177 | 2710 | 0 | 0 |
-| 4 | 198429877 | 59541805 | 61494392 | 77148500 | 0 | 198184697 | 245180 | 1.0012371 | 2719 | 0 | 0 |
-| 5 | 228496859 | 70521925 | 70802271 | 87145250 | 0 | 228469446 | 27413 | 1.00012 | 2833 | 0 | 0 |
-| 6 | 254904255 | 74609385 | 78993774 | 99791500 | 5600 | 253400259 | 1503996 | 1.0059353 | 2810 | 0 | 0 |
-| 7 | 276321273 | 77453970 | 85630641 | 106921750 | 15200 | 270021561 | 6299712 | 1.0233304 | 2968 | 0 | 0 |
-| 8 | 291466423 | 86130570 | 90318670 | 107708500 | 14400 | 284172140 | 7294283 | 1.0256685 | 3252 | 0 | 0 |
-| 9 | 309408839 | 88307790 | 95906704 | 109634000 | 16800 | 293865294 | 15543545 | 1.0528934 | 3464 | 1 | 0 |
-| 10 | 320753180 | 93090750 | 99395150 | 111799750 | 21600 | 304307250 | 16445930 | 1.0540438 | 3437 | 0 | 1 |
-| 11 | 331073768 | 94683615 | 102612685 | 113043250 | 24000 | 310363550 | 20710218 | 1.0667289 | 3311 | 0 | 0 |
-| 12 | 340176139 | 96402670 | 105428702 | 113177250 | 24000 | 315032622 | 25143517 | 1.0798124 | 3355 | 0 | 0 |
-| 13 | 345132200 | 93652015 | 106983058 | 114902250 | 24000 | 315561323 | 29570877 | 1.0937088 | 3510 | 2 | 0 |
-| 14 | 352268030 | 94798845 | 109188008 | 115059000 | 24000 | 319069853 | 33198177 | 1.1040467 | 3739 | 0 | 0 |
-| 15 | 359329328 | 95222865 | 111359608 | 116131750 | 24000 | 322738223 | 36591105 | 1.113377 | 3734 | 0 | 0 |
-| 16 | 362815275 | 97288330 | 112470596 | 115150750 | 24000 | 324933676 | 37881599 | 1.1165826 | 3694 | 0 | 0 |
-| 17 | 366681850 | 96031495 | 113653327 | 116782000 | 24000 | 326490822 | 40191028 | 1.1231 | 3596 | 0 | 0 |
-| 18 | 370375428 | 98603325 | 114780550 | 115623000 | 24000 | 329030875 | 41344553 | 1.1256555 | 3634 | 2 | 0 |
-| 19 | 370998682 | 96716585 | 115029509 | 117299500 | 24000 | 329069594 | 41929088 | 1.1274171 | 3650 | 0 | 1 |
-| 20 | 373140199 | 99006915 | 115620498 | 117095500 | 24000 | 331746913 | 41393286 | 1.1247737 | 3564 | 0 | 0 |
-| 21 | 374908898 | 100973420 | 116198412 | 116783000 | 24000 | 333978832 | 40930066 | 1.1225529 | 3433 | 1 | 0 |
-| 22 | 379622216 | 104637530 | 117688958 | 117088500 | 24000 | 339438988 | 40183228 | 1.1183813 | 3409 | 0 | 0 |
-| 23 | 383662414 | 108688155 | 118925464 | 117363000 | 24000 | 345000619 | 38661795 | 1.112063 | 3433 | 0 | 0 |
-| 24 | 388061559 | 110678760 | 120295483 | 117623000 | 24000 | 348621243 | 39440316 | 1.1131323 | 3367 | 1 | 0 |
-| 25 | 389738432 | 111146810 | 120792338 | 118458000 | 24000 | 350421148 | 39317284 | 1.1122001 | 3330 | 0 | 0 |
-| 26 | 396437990 | 114261095 | 122910036 | 120010000 | 24000 | 357205131 | 39232859 | 1.1098329 | 3406 | 1 | 0 |
-| 27 | 402670611 | 115824895 | 124793347 | 117282500 | 24000 | 357924742 | 44745869 | 1.1250147 | 3392 | 0 | 1 |
-| 28 | 408015990 | 115130065 | 126497611 | 118900250 | 24000 | 360551926 | 47464064 | 1.1316428 | 3386 | 0 | 0 |
-| 29 | 412171406 | 113214875 | 127716945 | 119650500 | 24000 | 360606320 | 51565086 | 1.1429955 | 3413 | 1 | 1 |
-| 30 | 413168634 | 111894190 | 128075570 | 120602750 | 24000 | 360596510 | 52572124 | 1.1457921 | 3519 | 0 | 0 |
+### XP por abate a partir do nível 60
 
-## Totais e hipóteses
+| Abate do dia | Fração da base | XP sem Templo | XP com Templo |
+|---|---|---|---|
+| 9.900 | 100,00% | 128 | 173 |
+| 9.901 | 99,88% | 128 | 173 |
+| 10.100 | 76,25% | 98 | 132 |
+| 10.300 | 52,50% | 67 | 91 |
+| 10.500 | 28,75% | 37 | 50 |
+| 10.700 | 5,00% | 6 | 9 |
 
-- Drops em 30 dias — 98826 épicos, 9 lendários BoE e 4 lendários BoP. A faixa adotada para ganhadores de BoE é 2% a 10% da população.
-- Há uma tentativa de lendário a cada 1500 abates a partir do nível 60. A chance aumenta após 250 tentativas e a de número 1500 garante o drop.
-- O modelo registrou 17183 vitórias em raids e 10350 metas diárias ou semanais. Os Whales compraram 683 lotes e 900 BoEs. O rake foi de 42780 unidades de crédito, fora da queima de ouro.
-- F2P e VIP entram duas vezes ao dia por uma hora, com 90 minutos na primeira sessão. O teto offline por intervalo é de 6 ou 24 horas. Whales jogam continuamente. VIP e Whales usam montaria, pet, reciclagem e priorização de upgrades por custo. O modelo contabiliza metas do passe sem resgatar baús ou boosts.
-- O simulador sorteia 12 combates por bloco de nível ou sessão e pondera o TTK pelos abates estimados. Sorteia os drops por intervalos geométricos. A simulação agrega coleta, fabricação e trocas, sem simular a capacidade da mochila, a latência ou o tempo de custódia.
-- Cada cenário de chefe usa 540 encontros com vida cheia. O grupo abaixo da recomendação usa três peças comuns. O equipado usa doze épicos +10. As raids de referência usam tanque, cura e três DPS. As trajetórias individuais tentam instâncias solo.
-- A progressão após 60 exige vitória em instância, uma peça +3 e GearScore de 7 por nível. Em rodadas incompletas o dia 30 limita o tempo observado. Apenas rodadas com 300 conclusões são aceitas.
-- A fabricação usa 4 ervas por poção e depende do saldo após reparos e encantamentos. O volume simulado foi de 12551734 poções em 30 dias.
-- O modelo pressupõe que os jogadores pagam os reparos quando têm saldo e fabricam poções com as ervas disponíveis. A razão de ouro depende desse comportamento. Liquidez e preços reais exigem telemetria de mercado.
+A tabela usa o nível 60 como exemplo. O arredondamento para XP inteira pode dar o mesmo ganho em abates consecutivos. Em relação ao corte imediato, completar a transição acrescenta o equivalente a 379,53 abates de XP integral, antes de bônus e arredondamento, mantendo o nível fixo.
+
+A redução limita a vantagem de jogar 24 horas seguidas. Os abates no teto da zona continuam gerando ouro e oportunidades de captura sem consumir a franquia de XP. O ritual fica indisponível ao atingir o nível 80. Os coeficientes de dano, vida, captura e preços foram preservados.
+
+## Ouro por jogador
+
+| Perfil | Emitido | Poções | Orbes | Templo | Lotes líquidos | Saldo D30 | Razão mensal | Razão D15–30 |
+|---|---|---|---|---|---|---|---|---|
+| F2P | 36.139.916 | 19.371.741 | 5.258.597 | 1.011.264 | -42.857 | 10.455.456 | 1,409 | 1,120 |
+| VIP | 63.018.173 | 38.519.843 | 6.281.455 | 603.725 | 0 | 17.613.150 | 1,388 | 1,133 |
+| Whale | 65.848.448 | 41.821.613 | 12.663.729 | 1.065.883 | 300.000 | 10.597.222 | 1,185 | 1,039 |
+
+A população gerou 13.345.926.152, gastou 9.775.574.748 e reteve 3.570.351.404 de ouro. A razão entre emissão e gasto de D15 a D30 foi 1,111. As 900 transferências de lotes conservam o ouro total. O Templo respondeu por 2,87% dos gastos. As razões usam somas sem arredondamento.
+
+| Perfil | Abates | Recuos | Poções usadas | Orbes usados | Capturas | Nota ≥ 7 | Almas sem espaço | Tempo sem poção |
+|---|---|---|---|---|---|---|---|---|
+| F2P | 608.858 | 3.877 | 385.157 | 68.584 | 32.074 | 786 | 17.597 | 8,56% |
+| VIP | 960.977 | 8.237 | 672.440 | 75.316 | 33.597 | 827 | 68.232 | 8,26% |
+| Whale | 956.321 | 8.466 | 670.539 | 121.312 | 91.424 | 2.236 | 0 | 8,45% |
+
+As quantidades são médias por jogador. O tempo sem poção conta segundos de combate sem estoque dividido pelo tempo processado, incluindo repouso. Em média houve 2,46 segundos de combate por abate, incluindo ataques de tentativas perdidas. A meta histórica de 3 a 6 segundos se referia ao tempo para matar em encontros amostrados. Esta rodada calibra XP e preserva o combate.
+
+## Fluxo diário com Templo
+
+| Dia | Gerado | Poções | Orbes | Templo | Líquido | Rituais | Capturas | XP adicional |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 325.202.560 | 20.949.209 | 11.983.702 | 5.797.000 | 286.472.649 | 374 | 379.622 | 47.911.849 |
+| 2 | 426.702.088 | 42.110.458 | 16.832.464 | 14.275.500 | 353.483.666 | 921 | 427.415 | 120.520.778 |
+| 3 | 414.309.937 | 64.401.728 | 16.774.752 | 14.151.500 | 318.981.957 | 913 | 405.852 | 109.830.009 |
+| 4 | 392.164.361 | 84.467.127 | 22.967.102 | 14.120.500 | 270.609.632 | 911 | 393.358 | 106.775.084 |
+| 5 | 370.023.949 | 106.199.009 | 31.577.640 | 13.454.000 | 218.793.300 | 868 | 378.544 | 95.347.160 |
+| 6 | 361.759.928 | 131.557.121 | 36.745.004 | 13.252.500 | 180.205.303 | 855 | 364.589 | 82.015.289 |
+| 7 | 369.152.736 | 145.236.194 | 47.089.216 | 13.082.000 | 163.745.326 | 844 | 363.068 | 76.191.335 |
+| 8 | 391.390.385 | 164.495.584 | 60.435.834 | 13.051.000 | 153.407.967 | 842 | 366.293 | 70.984.760 |
+| 9 | 404.793.192 | 171.411.218 | 65.225.218 | 12.849.500 | 155.307.256 | 829 | 366.670 | 68.802.339 |
+| 10 | 412.667.820 | 178.288.504 | 66.278.114 | 12.787.500 | 155.313.702 | 825 | 359.966 | 69.725.250 |
+| 11 | 428.684.771 | 204.359.040 | 66.247.176 | 12.322.500 | 145.756.055 | 795 | 353.965 | 64.026.150 |
+| 12 | 444.882.373 | 230.489.964 | 66.349.112 | 12.307.000 | 135.736.297 | 794 | 349.991 | 59.454.296 |
+| 13 | 460.218.591 | 246.788.668 | 67.636.100 | 12.167.500 | 133.626.323 | 785 | 349.163 | 58.024.916 |
+| 14 | 483.512.028 | 267.785.288 | 69.744.716 | 12.477.500 | 133.504.524 | 805 | 363.222 | 63.248.720 |
+| 15 | 482.340.810 | 282.706.392 | 72.192.840 | 12.896.000 | 114.545.578 | 832 | 394.929 | 72.060.469 |
+| 16 | 463.905.446 | 284.701.828 | 74.339.258 | 12.043.500 | 92.820.860 | 777 | 412.684 | 64.340.306 |
+| 17 | 453.731.724 | 294.544.940 | 75.355.764 | 10.462.500 | 73.368.520 | 675 | 402.391 | 58.724.342 |
+| 18 | 464.543.806 | 320.296.680 | 75.823.316 | 9.842.500 | 58.581.310 | 635 | 390.443 | 53.703.504 |
+| 19 | 479.152.972 | 349.436.858 | 75.255.508 | 9.145.000 | 45.315.606 | 590 | 384.772 | 44.570.050 |
+| 20 | 489.736.410 | 361.480.414 | 75.461.856 | 8.819.500 | 43.974.640 | 569 | 385.989 | 41.155.654 |
+| 21 | 482.990.423 | 366.523.314 | 76.230.256 | 8.106.500 | 32.130.353 | 523 | 388.001 | 35.746.944 |
+| 22 | 476.469.329 | 368.382.960 | 76.314.824 | 7.595.000 | 24.176.545 | 490 | 388.011 | 33.390.841 |
+| 23 | 476.717.990 | 368.411.520 | 76.522.898 | 7.533.000 | 24.250.572 | 486 | 389.672 | 34.109.945 |
+| 24 | 479.474.241 | 368.411.520 | 76.830.768 | 7.068.000 | 27.163.953 | 456 | 390.616 | 31.299.995 |
+| 25 | 481.402.158 | 368.411.520 | 76.970.574 | 5.890.000 | 30.130.064 | 380 | 391.206 | 25.779.279 |
+| 26 | 482.579.715 | 368.411.520 | 76.764.130 | 3.363.500 | 34.040.565 | 217 | 390.048 | 14.935.507 |
+| 27 | 484.155.828 | 368.411.520 | 76.682.640 | 1.224.500 | 37.837.168 | 79 | 390.279 | 5.020.840 |
+| 28 | 485.747.872 | 368.411.520 | 76.694.494 | 341.000 | 40.300.858 | 22 | 390.570 | 1.575.826 |
+| 29 | 487.442.153 | 368.411.520 | 76.826.720 | 124.000 | 42.079.913 | 8 | 390.671 | 645.000 |
+| 30 | 490.070.556 | 368.411.520 | 76.952.594 | 15.500 | 44.690.942 | 1 | 392.091 | 51.388 |
+
+## Método e limites
+
+- **npm run simulate** reproduz as duas rodadas com Node 22. A [configuração](scripts/phase5-scenario.json) usa semente 42731, 30 grupos de sete F2P, dois VIP e um Whale. Os [dados](reports/phase5.json) trazem os marcos individuais, a curva e os fluxos por dia e perfil. Os [dados anteriores](reports/phase5-prices.json) permitem consultar a rodada de preços.
+- Cada jogador começa com o recruta, sem ouro, com os estoques iniciais. O motor executa cada segundo creditado, com sorteios separados para encontros e capturas. F2P e VIP entram duas vezes por dia por uma hora, com 90 minutos na primeira sessão. Limite por ausência de 6h no F2P e 24h no VIP. O Whale tem VIP, joga continuamente e tenta comprar um lote diário de 10.000 de ouro de um F2P em rodízio, com orçamento inicial de 30.000 unidades de crédito.
+- A cada 15 minutos online e antes de sair, a conta completa o estoque conforme o saldo, primeiro poções e depois orbes, visando 950 e 180 unidades por hora. Auto-poção a 70% com o maior tier da faixa. Orbes comuns até o nível 19, grandes até 49, ultra a partir de 50 e mestre para Whales a partir de 76.
+- A equipe prioriza ataque, velocidade e vida. O jogador libera excedentes, mantém até 30 heróis quando possível e preserva recruta, equipe e astrais. O ritual usa dez reservas com nota mínima 7.00 quando houver saldo e a duração atual for insuficiente. A viagem ocorre na visita seguinte ao teto local, fora do repouso. A rota usa os índices 0, 2, 4, 6, 7, 8, 10, 11, 12, 15.
+- A simulação pressupõe gestão frequente da Box. Não inclui mercado de heróis, resgates do passe, eventos ou telemetria real. Acompanhe o uso do Templo, os abandonos após a redução diária de XP e as perdas por Box cheia em produção.

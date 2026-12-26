@@ -2,9 +2,9 @@
 
 ## Mercado
 
-Em **Mercado → Anunciar**, escolha um item BoE livre, o lance inicial, a moeda e, opcionalmente, o valor de compra imediata. Use o mesmo preço para lance e compra se quiser venda direta. Cada conta pode manter 30 anúncios de 24 horas. O vendedor pode cancelar até o primeiro lance.
+Em **Mercado → Anunciar**, escolha um herói desbloqueado da reserva, o lance inicial, a moeda e, opcionalmente, o valor de compra imediata. Use o mesmo preço para lance e compra se quiser venda direta. Cada conta pode manter 30 anúncios de 24 horas. O vendedor pode cancelar até o primeiro lance.
 
-O servidor retira o item da mochila disponível enquanto o anúncio está ativo. A reserva de créditos é registrada em `wallets.escrow` e a de ouro em `heldGold`. Um lance maior devolve a reserva anterior na mesma transação. A compra imediata ou o vencimento com lance transfere o item e paga o vendedor, descontando 15% de ouro (8% VIP) ou 12% de RMT, arredondados para cima na menor unidade. A receita líquida RMT permanece em custódia por 24 horas. O filtro de preço depende da raridade, encantamento ou lote. O vencimento sem lance libera o item. A liquidação roda a cada segundo e ao consultar a economia, inclusive depois de reiniciar o servidor.
+O servidor bloqueia o herói na Box enquanto o anúncio está ativo. A reserva de créditos é registrada em `wallets.escrow` e a de ouro em `heldGold`. Um lance maior devolve a reserva anterior na mesma transação. A compra imediata ou o vencimento com lance transfere o herói e paga o vendedor, descontando 15% de ouro (8% VIP) ou 12% de RMT, arredondados para cima na menor unidade. A receita líquida RMT permanece em custódia por 24 horas. O filtro de preço depende da raridade, moeda ou lote. O vencimento sem lance libera o herói. A liquidação roda a cada segundo e ao consultar a economia, inclusive depois de reiniciar o servidor.
 
 ## Passe e VIP
 
@@ -49,7 +49,7 @@ Cada mutação exige `key` com um UUID novo. Reutilize o mesmo UUID e os mesmos 
 
 | action | Campos além de key |
 | --- | --- |
-| list | item, version do item, price, currency (gold ou credits), buyout opcional |
+| list | item (ID do herói), version do herói, price, currency (gold ou credits), buyout opcional |
 | bid | id e version da oferta, amount |
 | buy, cancel | id e version da oferta |
 | premium | season |
@@ -60,9 +60,9 @@ Cada mutação exige `key` com um UUID novo. Reutilize o mesmo UUID e os mesmos 
 | withdraw | amount, pix (destino), method (pix ou transfer) |
 | lot | lot (10000, 50000 ou 100000), price |
 | elite | season |
-| shop | product (bag ou scroll), hero opcional para pergaminho |
-| filter | mode (keep, sell, salvage), rarity e score máximos |
-| use | hero, resource (repair, train, chest, ore, herbs, dust ou potion). Para consumir, inclua item e version |
+| view | filters opcional com rarity, p, band, nature, minTotal, minIV, minScore e shiny. Índices a partir de zero, exceto p de 1 a 5 |
+| shop | product igual a bag |
+| use | resource igual a chest |
 | redeem | code |
 | review | id, version, decision (processing, paid ou rejected), proof obrigatório para paid |
 
@@ -74,12 +74,4 @@ A API e o SQLite preservam os saldos antigos em centésimos de crédito. A vista
 
 ## Passe e automação
 
-O Elite custa 500 gemas com desconto do Premium já pago e soma 15 níveis. As metas de abates são contabilizadas por dia e por semana UTC a partir da época Unix. O mascote recicla sucata e excedentes da coleta automática. O limite de mochila vale para coleta comum, preservando lendários, montarias e entregas de mercado. O filtro VIP aplica os dois limites em conjunto. A ação de instância com `loop:true` consome chaves até a primeira derrota ou o limite diário. O ranking de heróis e títulos fica em `GET /api/ranking`.
-
-## Pagamentos e administração
-
-Envie `provider` (stripe, mp ou asaas), `pack` e `key` para `POST /api/checkout` autenticado. Use um banco separado para testes. A integração Pix requer configuração de notificações no provedor.
-
-- Mercado Pago usa `MP_TOKEN` e `MP_WEBHOOK_SECRET` em `POST /api/pix/mp/webhook`. Preserve a query `data.id` e os cabeçalhos de assinatura.
-- Asaas usa `ASAAS_KEY`, `ASAAS_WEBHOOK_TOKEN` e uma associação `ASAAS_CUSTOMER_<id da conta>` provisionada pelo operador. Configure `POST /api/pix/asaas/webhook`. A autenticação nativa é por token. Ambos os adaptadores consultam a cobrança diretamente antes do crédito. Confira pedidos Pix interrompidos com o provedor antes de emitir outra cobrança.
-- As rotas em `/api/admin` exigem JWT e ADMIN no banco. GET em `metrics`, `withdrawals` e `audit?account=1`. POST em `review` com os campos da tabela, `events` com xp e drops (1 ou 2), `coupon` com code e gems, `ban` com account e banned. POST em `simulate` aceita account, pack e key UUID somente em development e test. O resgate de cupons ocorre na API de economia, uma vez por conta.
+O Elite custa 500 gemas com desconto do Premium já pago e soma 15 níveis. As metas de abates são contabilizadas por dia e por semana UTC a partir da época Unix. Mascote e montaria são cosméticos. VIP concede mais tempo offline, desconto no leilão de ouro e bônus de encontro astral. O ranking fica em `GET /api/ranking`.

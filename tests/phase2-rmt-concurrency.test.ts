@@ -12,8 +12,8 @@ import {join} from 'node:path'
 import {randomUUID,createHmac} from 'node:crypto'
 import {openDB,type DB} from '../server/db'
 import {move,wallet,seasonAt,policy} from '../server/ledger'
-import {World} from '../server/world'
-import {gear} from '../server/combat'
+import {addHero} from '../server/world'
+import {soul} from '../server/combat'
 import {economy} from '../server/economy'
 import {expire,offers} from '../server/services/auction-house'
 import {reconcile} from '../server/reconcile'
@@ -68,10 +68,10 @@ async function compete(command:{action:'buy',id:number,version:number}|{action:'
 }
 
 it('20 compras concorrentes e 20 saques preservam a propriedade e o lastro',async()=>{
-  const item=new World(db,1,Date.now()).add(gear(80,5,0,0))
+  const item=addHero(db,1,soul(5))
   await send(1,'list',{item,version:0,currency:'credits',price:1000,buyout:1000})
   await compete({action:'buy',id:offers(db)[0].id,version:0})
-  expect(db.prepare('SELECT user FROM inventory WHERE id=?').all(item)).toEqual([{user:2}])
+  expect(db.prepare('SELECT user FROM heroes WHERE id=?').all(item)).toEqual([{user:2}])
   expect(wallet(db,1)).toMatchObject({credits:0,escrow:880})
   await compete({action:'withdraw',amount:1000,pix:'abc@example.org'})
   expect(db.prepare('SELECT amount,cents,fee FROM withdrawals').all()).toEqual([{amount:1000,cents:950,fee:50}])
@@ -115,8 +115,8 @@ it('cinco notificações HMAC idênticas geram um depósito',()=>{
 })
 
 it('valida raridade, faixa, taxa VIP, Elite e cupom único',async()=>{
-  const item=new World(db,1,Date.now()).add(gear(10,2))
-  await expect(send(1,'list',{item,version:0,currency:'credits',price:100})).rejects.toThrow()
+  const item=addHero(db,1,soul(2))
+  await expect(send(1,'list',{item,version:0,currency:'credits',price:1})).rejects.toThrow()
   await send(1,'vip',{version:0})
   await send(1,'list',{item,version:0,currency:'gold',price:100,buyout:100})
   await send(2,'buy',{id:offers(db)[0].id,version:0})
@@ -180,30 +180,13 @@ it.each(['mp','asaas'])('confirma Pix %s na API antes de creditar e rejeita reen
   expect(reconcile(db).ok).toBe(true)
 })
 
-it('embala, transfere e consome uma poção uma única vez',async()=>{
-  for(const user of [1,2])play(db,user,{type:'create',name:'Hero',race:0,class:0,spec:0})
-  db.exec('UPDATE professions SET herbs=100 WHERE hero=1')
-  const initialGold=wallet(db,1).gold
-  await send(1,'use',{resource:'potion',hero:1})
-  expect(wallet(db,1).gold).toBe(initialGold-policy.craft)
-  const item=new World(db,1,Date.now()).items()[0].id
-  await send(1,'list',{currency:'gold',price:100,buyout:100,item,version:0})
-  await expect(send(1,'use',{resource:'potion',hero:1,item,version:1})).rejects.toThrow()
-  await send(2,'buy',{id:offers(db)[0].id,version:0})
-  const consume={resource:'potion',hero:2,item,version:2}
-  await send(2,'use',consume)
-  await expect(send(2,'use',consume)).rejects.toThrow()
-  expect(new World(db,2,Date.now()).heroes[0].state.buff).toBeGreaterThan(0)
-  expect(reconcile(db).ok).toBe(true)
-})
-
 it('concede XP por meta uma vez e reinicia as três diárias sem apagar as cinco semanais',async()=>{
   const start=7*86400000*3000+3600000
   vi.spyOn(Date,'now').mockReturnValue(start)
   db.prepare('UPDATE users SET last_ms=?').run(start)
-  play(db,1,{type:'create',name:'Hero',race:0,class:0,spec:0})
-  vi.mocked(Date.now).mockReturnValue(start+3600000)
-  const kills=play(db,1,{type:'state'}).heroes[0].state.kills
+  play(db,1,{type:'state'})
+  vi.mocked(Date.now).mockReturnValue(start+7200000)
+  const kills=play(db,1,{type:'state'}).state.kills
   expect(kills).toBeGreaterThanOrEqual(500)
   const xp=kills*policy.killPoints+[...policy.daily,...policy.weekly].filter(n=>kills>=n).length*policy.missionXP
   expect(await send(1,'view')).toMatchObject({pass:{xp},missions:[{count:kills,targets:policy.daily},{count:kills,targets:policy.weekly}]})

@@ -5,11 +5,11 @@ import {WebSocket} from 'ws'
 import request from 'supertest'
 import {openDB,type DB} from '../server/db'
 import {api} from '../server/api'
-import {World} from '../server/world'
+import {addHero,roster} from '../server/world'
 import {play} from '../server/game'
 import {economy} from '../server/economy'
 import {expire,offers} from '../server/auctions'
-import {gear} from '../server/combat'
+import {soul} from '../server/combat'
 import {day,getPass,policy,seasonAt,seasonMs,wallet} from '../server/ledger'
 import {webhook,type Gateway} from '../server/payments'
 
@@ -23,7 +23,7 @@ const listing=async(currency='credits')=>{
   return offers(db)[0]
 }
 const balance=(user:number)=>wallet(db,user)
-const items=(user:number)=>new World(db,user,Date.now()).items()
+const items=(user:number)=>roster(db,user).filter(h=>h.data.species>=0)
 beforeEach(()=>{
   db=openDB()
   vi.spyOn(Date,'now').mockReturnValue(start)
@@ -31,9 +31,9 @@ beforeEach(()=>{
     db.prepare("INSERT INTO users(email,hash,last_ms,role) VALUES(?,'test',?,?)")
       .run('player'+i,start,i===4?'ADMIN':'USER')
     db.prepare('INSERT INTO wallets(user,gold,gems,credits) VALUES(?,1000,1000,1000)').run(i)
-    play(db,i,{type:'create',name:'Hero',race:0,class:0,spec:0})
+    play(db,i,{type:'state'})
   }
-  item=new World(db,1,start).add(gear(10,5))
+  item=addHero(db,1,soul(5))
 })
 afterEach(()=>{db.close();vi.restoreAllMocks();vi.unstubAllGlobals()})
 
@@ -50,22 +50,23 @@ it('impede duas compras do mesmo item e reaplica a mesma resposta em reenvios',a
   expect(balance(1)).toMatchObject({credits:1000,escrow:440})
   expect(balance(2)).toMatchObject({credits:500,escrow:0})
   expect(balance(3).credits).toBe(1000)
-  play(db,2,{type:'equip',hero:2,item,version:2})
-  play(db,2,{type:'unequip',hero:2,item,version:3})
+  play(db,2,{type:'team',ids:[item]})
+  await expect(send(2,'list',{item,price:100,currency:'credits',version:3})).rejects.toThrow()
+  play(db,2,{type:'team',ids:[2]})
   await expect(send(2,'list',{item,price:1,currency:'credits',version:4})).rejects.toThrow()
 })
 
-it('bloqueia alteração de item em custódia, anúncio BoP, autocompra e cancelamento indevido',async()=>{
+it('bloqueia alteração de item em custódia, anúncio do recruta, autocompra e cancelamento indevido',async()=>{
   const {id,version}=await listing()
   const ref={id,version}
-  expect(play(db,1,{type:'state'}).inventory).toHaveLength(0)
-  for(const type of ['equip','enchant','disenchant']){
-    expect(()=>play(db,1,{type,hero:1,item,version:1})).toThrow()
+  expect(items(1).filter(h=>!h.listed)).toHaveLength(0)
+  for(const type of ['lock','release']){
+    expect(()=>play(db,1,{type,id:item,locked:true,version:1})).toThrow()
   }
   await expect(send(1,'buy',ref)).rejects.toThrow()
   await expect(send(3,'cancel',ref)).rejects.toThrow()
   await expect(send(1,'list',{item,price:1,version:1,currency:'gold'})).rejects.toThrow()
-  const bop=new World(db,1,start).add(gear(10,4,1),true)
+  const bop=roster(db,1)[0].id
   await expect(send(1,'list',{item:bop,price:100,version:0,currency:'gold'})).rejects.toThrow()
   await send(1,'cancel',ref)
   expect(items(1)[0].version).toBe(2)
@@ -161,10 +162,10 @@ it('não duplica VIP nem trilhas do passe e separa temporadas durante o período
   const boundary=(season+1)*seasonMs
   db.prepare('UPDATE users SET last_ms=? WHERE id=2').run(boundary-120000)
   vi.mocked(Date.now).mockReturnValue(boundary+120000)
-  const h=play(db,2,{type:'state'}).heroes[0]
+  const h=play(db,2,{type:'state'}).state
   const xp=[season,season+1].map(i=>getPass(db,2,i).xp)
   expect(Math.min(...xp)).toBeGreaterThan(0)
-  expect(xp[0]+xp[1]).toBe(h.state.kills*policy.killPoints)
+  expect(xp[0]+xp[1]).toBe(h.kills*policy.killPoints)
   await expect(send(1,'claim',free)).rejects.toThrow()
 })
 
@@ -276,7 +277,7 @@ it('serializa compradores em workers concorrentes com conexões WAL independente
     try{
       expect(wallet(final,1)).toMatchObject({credits:1000,escrow:440})
       expect(wallet(final,2).credits+wallet(final,3).credits).toBe(1500)
-      expect(final.prepare('SELECT count(*) n FROM inventory WHERE user IN (2,3)').get()).toEqual({n:1})
+      expect(final.prepare('SELECT count(*) n FROM heroes WHERE position IS NULL AND user IN (2,3)').get()).toEqual({n:1})
       expect(offers(final)).toHaveLength(0)
     }finally{final.close()}
   }finally{

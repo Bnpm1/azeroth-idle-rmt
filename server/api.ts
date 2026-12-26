@@ -115,9 +115,9 @@ export function api(db:DB,secret:string,g=gateway()){
       res.json(await admin(db,user,req.params.route??'metrics',read?req.query:req.body,read))
     }catch(e){const error=failure(e);res.status(error.status).json(error)}
   })
-  app.get('/api/ranking',(_req,res)=>res.json(db.prepare(`SELECT h.name,json_extract(u.perks,'$.title') title,
-    json_extract(h.state,'$.level') level FROM heroes h JOIN users u ON u.id=h.user
-    WHERE u.banned=0 ORDER BY level DESC,h.id LIMIT 100`).all()))
+  app.get('/api/ranking',(_req,res)=>res.json(db.prepare(`SELECT json_extract(r.data,'$.name') name,json_extract(u.perks,'$.title') title,
+    json_extract(h.state,'$.level') level FROM hunts h JOIN users u ON u.id=h.user
+    JOIN heroes r ON r.user=h.user AND r.position=0 WHERE u.banned=0 ORDER BY level DESC,h.user LIMIT 100`).all()))
   app.get('/api/metrics',(req,res)=>{
     try{
       const user=verify(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1])

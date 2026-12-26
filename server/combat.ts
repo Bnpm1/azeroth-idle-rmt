@@ -1,143 +1,138 @@
-import catalog from '../shared/data/azeroth-catalog.json'
-import balance from '../shared/data/balance-config.json'
-export {catalog as c, balance as b}
-const c = catalog, b = balance
-export const pick = <T>(list:T[]) => list[Math.floor(Math.random()*list.length)]
-export const curve = (pair:number[], level:number) => pair[0]+pair[1]*level
+import {dailyXPFactor} from '../shared/progression'
+import {randomInt} from 'node:crypto'
+import b from '../shared/data/balance-config.json'
+import c from '../shared/data/azeroth-catalog.json'
+export {b,c}
 
-export function initial(zone:number){
-  return {resource:null as number|null,zoneKills:{} as Record<number,number>,training:0,enchanted:false,repairBill:0,xpDay:-1,dailyKills:0,instanceWins:0,legendKills:0,durability:b.economy.durability,delay:0,zone,level:1,xp:0,rep:0,hp:curve(b.hp,1),shield:0,enemy:0,mob:'',kills:0,
-    pity:0,talents:[0,0,0],rotation:0,charge:0,buff:0,rest:0,skill:'',proc:''}
-}
-export type State = ReturnType<typeof initial>
-export type Hero = {id:number,user:number,name:string,race:number,class:number,spec:number,state:State}
-export type Gear = {name:string,rarity:number,stats:number[],tier:number,legend:number}
-export type Item = {id:number,user:number,slot:number,data:Gear,plus:number,version:number,
-  binding:'BoE'|'BoP',bound:number,equipped:number|null}
-
-export function gear(level:number, rarity:number, tier=0, legend=-1){
-  const slot = legend>=0 ? c.slots.length-1 : Math.floor(Math.random()*c.slots.length)
-  const stats = c.stats.map(()=>0)
-  const power = Math.ceil(level*b.statPerLevel*b.quality[rarity])
-  stats[pick([0,1,2])] = power
-  stats[pick([3,4,5,6])] = Math.ceil(power*b.secondary)
-  let name = c.slots[slot]
-  if(rarity===2){
-    const suffix=pick(c.suffixes)
-    name+=' '+suffix.name
-    for(const i of suffix.stats) stats[i]+=Math.ceil(power*b.suffix)
+export type Genes={p:number,purity:number,ivs:number[],nature:number}
+export type Soul=Genes & {species:number,name:string,rarity:number,shiny:boolean,band:number,total:number,score:number}
+export type Hero={id:number,user:number,data:Soul,hp:number,position:number|null,locked:number,version:number,listed:number}
+export const band=(value:number)=>b.purityMin.filter(min=>value>=min).length-1
+const sum=(values:number[])=>values.reduce((n,v)=>n+v,0)
+export type Draw=(max:number)=>number
+function weighted(weights:number[]){
+  const units=weights.map(w=>Math.round(w*10000))
+  const total=sum(units)
+  return (draw:Draw)=>{
+    let ticket=draw(total)
+    for(let i=0;i<units.length;i++)if((ticket-=units[i])<0)return i
+    throw Error('Sorteio fora da tabela')
   }
-  if(tier) name+=' T'+tier+' '+c.sets[tier-1].name
-  if(legend>=0) name=c.legends[legend].name
-  return {slot,data:{name,rarity,stats,tier,legend}}
 }
+const purityRoll=weighted(b.purityWeights)
+const awakeningRoll=weighted(b.awakening.map(x=>x.probability))
+const spawnRoll=c.zones.map(z=>weighted(z.spawnTable.map(x=>x.weight)))
+export function score({p,purity,ivs,nature}:Genes){
+  const total=sum(ivs)
+  const components=[b.scoreP[p-1],purity/100,total/124,b.scoreNature[nature>=13?2:nature>=10?1:0]]
+  const raw=sum(components.map((v,i)=>v*b.scoreWeights[i]))*10
+  const elite=p===5&&band(purity)===5&&total>=b.eliteIV&&nature>=13
+  return Math.min(elite?10:(Math.round(b.eliteFloor*100)-1)/100,Math.round(raw*100)/100)
+}
+export function roll(draw:Draw=randomInt):Genes{
+  const i=purityRoll(draw),min=b.purityMin[i]*10
+  return {p:1+awakeningRoll(draw),
+    purity:(min+draw((b.purityMin[i+1]??100.1)*10-min))/10,
+    ivs:Array.from({length:4},()=>draw(32)),
+    nature:draw(10000)<b.sovereign*10000?13+draw(3):draw(13)}
+}
+export function soul(species:number,shiny=false,genes=roll()):Soul{
+  const def=c.heroes[species]
+  return {...genes,species,shiny,name:def.name,rarity:def.rarity,score:score(genes),band:band(genes.purity),total:sum(genes.ivs)}
+}
+export const starter={...soul(0,false,{p:1,purity:50,ivs:[14,14,14,14],nature:10}),
+  name:c.starter,species:-1,score:3.5}
 
-export function attributes(h:Hero,items:Item[]){
-  const s=h.state, spec=c.classes[h.class].specs[h.spec]
-  const passive=(key:keyof typeof b.racial)=>c.races[h.race].passives.includes(key)?b.racial[key]:0
-  const stats=c.stats.map(()=>0)
-  const counts=new Map<number,number>()
-  let proc=''
-  for(const item of items){
-    const {tier,legend}=item.data
-    if(tier) counts.set(tier,(counts.get(tier)??0)+1)
-    if(legend>=0) proc=c.legends[legend].proc
-    item.data.stats.forEach((v,i)=>stats[i]+=v*(1+b.upgradePower*item.plus))
-  }
-  let bonus=0
-  for(const [tier,n] of counts) c.sets[tier-1].pieces.forEach((p,i)=>{
-    if(n>=p) bonus+=b.setPower[i]
+export function stats(d:Soul,level:number){
+  const n=c.natures[d.nature]
+  return b.base.map((v,i)=>{
+    const sign=n.up===i?(n.down<0?b.sovereignBonus:b.natureBonus):n.down===i?-b.natureBonus:0
+    return Math.round((v+b.growth[i]*level*b.awakening[d.p-1].growth)*
+      (1+d.rarity*b.rarityPower+d.ivs[i]/31*b.ivPower+d.purity/100*b.purityPower)*
+      (1+sign)*(d.shiny?1+b.shiny.bonus:1))
   })
-  const [str,agi,int,sta,crit,haste,armor]=stats
-  const hp=Math.round((curve(b.hp,s.level)+sta*b.staminaHp)*(1+s.talents[1]*b.talentHealth+passive('health')))
-  const power=(1+(s.training??0)*b.economy.trainingBonus)*(s.durability===0?b.economy.brokenPower:1)*(curve(b.attack,s.level)+(spec.magic?int:str+agi))*
-    (1+bonus+s.talents[0]*b.talentPower+(spec.magic?0:passive('physical')))
-  const resourceType=c.resources[h.class] as keyof typeof b.resourceCycle
-  return {resourceType,spec,hp,power,stats,gearScore:Math.round(stats.reduce((x,y)=>x+y,0)),proc,
-    crit:b.crit+crit*b.rating+s.talents[2]*b.talentCrit+(spec.magic?passive('spellCrit'):0),
-    haste:Math.min(b.hasteCap,haste*b.rating),dodge:passive('dodge'),leech:passive('leech'),
-    healing:1+passive('healing'),mining:1+passive('mining'),xp:1+passive('xp'),rep:1+passive('reputation'),
-    taken:(spec.role==='tank'?b.tankDamageTaken:1)/(1+armor*(1+passive('armor'))/b.armorScale)}
 }
-export type Hit={skill:string,damage:number,critical:boolean,healing:number,proc:string}
-export type Fighter={report?:(hit:Hit)=>void,s:State,a:ReturnType<typeof attributes>}
-export function heal(f:Fighter,value:number){
-  f.s.hp=Math.min(f.a.hp,f.s.hp+value*f.a.healing)
+export function shinyChance(vip:boolean,event:number){
+  return Math.min(b.shiny.maxMultiplier,event+(vip?b.shiny.vipBonus:0))/b.shiny.denominator
 }
-export function resource({a,s}:Fighter){
-  if(s.resource!=null)return s.resource
-  // Recover the current cycle for heroes saved before resource bars existed.
-  const cycle=b.resourceCycle[a.resourceType]
-  const start=cycle[0]>0?0:b.resourceMax
-  return cycle.slice(0,s.rotation).reduce((n,delta)=>n+delta,start)
+export function encounter(zone:number,level:number,vip:boolean,event:number,draw:Draw=randomInt){
+  const table=c.zones[zone].spawnTable
+  const species=table[spawnRoll[zone](draw)].hero
+  const shiny=draw(b.shiny.denominator*100)<shinyChance(vip,event)*b.shiny.denominator*100
+  const scale=b.danger[c.heroes[species].rarity]*(shiny?1+b.shiny.bonus:1)
+  const curve=([base,linear,square]:number[])=>Math.round((base+linear*level+square*level**2)*scale)
+  const max=curve(b.enemyHP)
+  return {species,shiny,hp:max,max,damage:curve(b.enemyAttack)}
 }
-function hit(f:Fighter,target:Fighter,fraction:number,solo=true){
-  const {s,a}=f
-  const i=s.rotation
-  const delta=b.resourceCycle[a.resourceType][i]
-  s.resource=Math.max(0,Math.min(b.resourceMax,resource(f)+delta))
-  s.skill=a.spec.rotation[i]
-  s.rotation=(i+1)%a.spec.rotation.length
-  const before=target.s.hp,critical=Math.random()<a.crit
-  let damage=a.power*b.skills[i]*(s.buff?1+b.buffPower:1)*(critical?b.critMultiplier:1)
-  if(a.spec.role==='healer'){
-    heal(target,damage*b.heal*a.healing)
-    damage*=solo?b.soloHealerDamage:b.healerDamage
+export function initial(){
+  return {zone:0,level:1,xp:0,xpDay:-1,dailyKills:0,kills:0,zoneKills:{} as Record<number,number>,rest:0,cooldown:0,
+    enemy:null as ReturnType<typeof encounter>|null,potion:0,orb:0,minRarity:0,threshold:50,
+    potions:b.potions.map((_,i)=>i?0:b.startingPotions),orbs:b.orbs.map((_,i)=>i?0:b.startingOrbs),
+    templeUntil:0,last:'Caçada iniciada'}
+}
+export type Hunt=ReturnType<typeof initial>
+export type Fighter=Hero & {stats:number[]}
+export function fight(s:Hunt,team:Fighter[]){
+  const enemy=s.enemy!
+  if(s.cooldown)s.cooldown--
+  const front=team.find(h=>h.hp>0)!
+  front.hp=Math.max(0,front.hp-Math.max(1,enemy.damage-Math.floor(front.stats[2]*b.defenseScale)))
+  if(front.hp&&front.hp*100<front.stats[0]*s.threshold&&!s.cooldown&&s.potions[s.potion]){
+    s.potions[s.potion]--
+    s.cooldown=b.cooldown
+    front.hp=Math.min(front.stats[0],front.hp+b.potions[s.potion].heal)
   }
-  const triggered=a.proc && Math.random()<b.procRate
-  if(triggered){
-    s.proc=a.proc
-    switch(a.proc){
-      case 'damage': damage+=a.power*b.procDamage; break
-      case 'shield': s.shield=a.hp*b.procShield; break
-      case 'combo': damage*=1+b.procCombo; break
-      case 'heal': heal(target,a.power*b.procHealing); break
-      case 'execute': if(fraction<=b.executeThreshold) damage*=b.procExecute
-    }
+  let attack=0
+  for(const h of team)if(h.hp)attack+=Math.round(h.stats[1]*(1+h.stats[3]/b.speedScale))
+  if(!attack){
+    s.enemy=null
+    s.rest=b.respawn
+    s.last='Derrota · recuo ao acampamento'
+    return false
   }
-  heal(f,damage*a.leech)
-  f.report?.({skill:s.skill,damage,critical,healing:target.s.hp-before,proc:triggered?a.proc:''})
-  return damage
-}
-export function strike(f:Fighter,target:Fighter,fraction:number,solo=true){
-  f.s.charge+=1+f.a.haste
-  f.s.proc=''
-  let total=0
-  while(f.s.charge>=1){
-    total+=hit(f,target,fraction,solo)
-    f.s.charge--
-  }
-  return total
-}
-export function receive({s,a}:Fighter,damage:number){
-  if(Math.random()<a.dodge) return
-  const incoming=damage*a.taken
-  s.hp=Math.max(0,s.hp-Math.max(0,incoming-s.shield))
-  s.shield=Math.max(0,s.shield-incoming)
+  enemy.hp=Math.max(0,enemy.hp-attack)
+  return enemy.hp===0
 }
 
-export function encounter(team:Fighter[],level:number,raid:boolean){
-  const average=team.reduce((n,f)=>n+f.a.gearScore,0)/team.length
-  const penalty=average<recommended(level)&&(!raid||c.instances.some(d=>d.level===level&&d.type==='raid')||team.every(f=>f.s.level<=level))?b.progression.bossPenalty:1
-  const max=curve(b.mobHp,level)*(raid?b.instanceHp:b.bossHp)*penalty
-  const damage=curve(b.mobAttack,level)*(raid?b.instanceAttack:b.bossAttack)
-  const limit=raid?b.instanceEnrage:b.zoneEnrage
-  const timeline=[max]
-  let hp=max
-  for(let second=1;second<=limit;second++){
-    const alive=team.filter(f=>f.s.hp>0)
-    const target=alive.find(f=>f.a.spec.role==='tank')??alive[0]
-    if(!target) return {timeline,win:false,reason:'defeat',second}
-    for(const f of alive){
-      hp-=strike(f,target,hp/max,!raid)
-      if(hp<=0)break
-    }
-    timeline.push(Math.max(0,hp))
-    if(hp<=0)return {timeline,win:true,reason:'victory',second}
-    receive(target,damage)
+const baseXP=(level:number)=>b.xpKill[0]+level*b.xpKill[1]
+// Interpolate kill counts, then convert to XP at the level being completed.
+const thresholds=Array.from({length:b.levelCap+1},(_,level)=>{
+  const anchors=b.progression.killsByLevel
+  if(level===0||level===b.levelCap)return 0
+  const i=anchors.findIndex(([start])=>start>=level)
+  const [end,high]=anchors[i]
+  if(level===end)return baseXP(level)*high
+  const [start,low]=anchors[i-1]
+  return Math.round(baseXP(level)*(low+(high-low)*(level-start)/(end-start)))
+})
+export const required=(level:number)=>thresholds[level]
+export const killGold=(level:number)=>b.goldKill[0]+level*b.goldKill[1]
+export function awardXP(s:Hunt,team:Fighter[],time:number,multiplier=1){
+  const max=c.zones[s.zone].max
+  if(s.level>=max)return 0
+  const curve=b.progression
+  if(s.level>=curve.fatigueLevel){
+    const day=Math.floor(time/86400000)
+    if(day!==s.xpDay){s.xpDay=day;s.dailyKills=0}
+    multiplier*=dailyXPFactor(++s.dailyKills)
   }
-  return {timeline,win:false,reason:'enrage',second:limit}
+  const xp=Math.round(baseXP(s.level)*multiplier*(time<s.templeUntil?1+b.temple.bonus:1))
+  s.xp+=xp
+  while(s.level<max&&s.xp>=required(s.level)){
+    s.xp-=required(s.level++)
+    for(const h of team)h.stats=stats(h.data,s.level)
+    if(s.level===b.levelCap)s.xp=0
+  }
+  return xp
 }
 
-export const recommended=(level:number)=>Math.ceil(level*b.progression.gearPerLevel)
-export const mobHealth=(level:number)=>Math.round(curve(b.mobHp,level)*(1+level*b.mobGrowth))
+export function capture(s:Hunt,enemy:ReturnType<typeof encounter>,count:number,capacity:number,event:number,draw:Draw=randomInt){
+  const def=c.heroes[enemy.species]
+  if(enemy.hp||(!enemy.shiny&&(def.rarity<s.minRarity||draw(1000000)>=b.manifest*event*1000000)))return
+  if(count>=capacity)return 'Box cheia'
+  if(!s.orbs[s.orb])return 'Sem orbes · '+def.name
+  s.orbs[s.orb]--
+  if(s.orb!==b.orbs.length-1&&draw(1000000)>=b.orbs[s.orb].chance*b.captureFactor[def.rarity]*1000000)
+    return 'Escapou · '+def.name
+  return soul(enemy.species,enemy.shiny,roll(draw))
+}

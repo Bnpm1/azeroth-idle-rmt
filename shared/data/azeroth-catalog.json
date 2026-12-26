@@ -1,661 +1,1299 @@
 {
-  "resources":["Fúria","Mana","Mana","Energia","Mana","Mana","Mana","Mana","Mana"],
-  "rarityColors":["#9d9d9d","#ffffff","#1eff00","#0070dd","#a335ee","#ff8000"],
-  "commerce":{"pass":"Crônicas de Azeroth","vip":"Bênção dos Titãs","title":"Guardião das Crônicas","lot":"Cofre de ouro","ore":"Minério","herbs":"Ervas","potion":"Poção","dust":"Pó encantado"},
-  "factions": [
+  "title": "Azeroth Idle",
+  "commerce": {
+    "pass": "Crônicas de Azeroth",
+    "vip": "Bênção dos Titãs",
+    "title": "Guardião das Crônicas",
+    "lot": "Cofre de ouro"
+  },
+  "starter": "Recruta de Ventobravo",
+  "heroes": [
     {
-      "name": "Aliança",
-      "start": 0
-    },
-    {
-      "name": "Horda",
-      "start": 1
-    }
-  ],
-  "races": [
-    {
-      "name": "Humano",
-      "faction": 0,
-      "passives": [
-        "xp",
-        "reputation"
+      "id": 0,
+      "name": "Elden do Carvalho",
+      "rarity": 0,
+      "portrait": 0,
+      "normalPalette": [
+        "#981b1b",
+        "#eabe8a"
+      ],
+      "shinyPalette": [
+        "#67e4d5",
+        "#c7f5ce"
       ]
     },
     {
-      "name": "Anão",
-      "faction": 0,
-      "passives": [
-        "armor",
-        "mining"
+      "id": 1,
+      "name": "Liora do Pomar",
+      "rarity": 0,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b3f98",
+        "#a28aea"
+      ],
+      "shinyPalette": [
+        "#e4b167",
+        "#f5c7cd"
       ]
     },
     {
-      "name": "Elfo Noturno",
-      "faction": 0,
-      "passives": [
-        "dodge"
+      "id": 2,
+      "name": "Bram Lenhador",
+      "rarity": 0,
+      "portrait": 2,
+      "normalPalette": [
+        "#64981b",
+        "#8eea8a"
+      ],
+      "shinyPalette": [
+        "#8c67e4",
+        "#c7daf5"
       ]
     },
     {
-      "name": "Draenei",
-      "faction": 0,
-      "passives": [
-        "healing"
+      "id": 3,
+      "name": "Nina da Ponte",
+      "rarity": 0,
+      "portrait": 3,
+      "normalPalette": [
+        "#981b88",
+        "#ea8aaa"
+      ],
+      "shinyPalette": [
+        "#67e468",
+        "#e8f5c7"
       ]
     },
     {
-      "name": "Orc",
-      "faction": 1,
-      "passives": [
-        "physical"
+      "id": 4,
+      "name": "Téo Fagulha",
+      "rarity": 0,
+      "portrait": 4,
+      "normalPalette": [
+        "#1b9883",
+        "#8ac6ea"
+      ],
+      "shinyPalette": [
+        "#e4678b",
+        "#f5c7f5"
       ]
     },
     {
-      "name": "Morto-Vivo",
-      "faction": 1,
-      "passives": [
-        "leech"
+      "id": 5,
+      "name": "Urga Sangreia",
+      "rarity": 0,
+      "portrait": 5,
+      "normalPalette": [
+        "#985e1b",
+        "#e3ea8a"
+      ],
+      "shinyPalette": [
+        "#67b0e4",
+        "#c7f5e7"
       ]
     },
     {
-      "name": "Tauren",
-      "faction": 1,
-      "passives": [
-        "health"
+      "id": 6,
+      "name": "Drek das Dunas",
+      "rarity": 0,
+      "portrait": 6,
+      "normalPalette": [
+        "#3a1b98",
+        "#d68aea"
+      ],
+      "shinyPalette": [
+        "#d4e467",
+        "#f5dac7"
       ]
     },
     {
-      "name": "Elfo Sangrento",
-      "faction": 1,
-      "passives": [
-        "spellCrit"
-      ]
-    }
-  ],
-  "classes": [
-    {
-      "name": "Guerreiro",
-      "specs": [
-        {
-          "name": "Armas",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Estocada",
-            "Impacto do aço",
-            "Fenda profunda"
-          ],
-          "talents": [
-            "Maestria em Fenda profunda",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "broadsword",
-            "axe-swing",
-            "broken-shield"
-          ]
-        },
-        {
-          "name": "Fúria",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Estocada",
-            "Impacto do aço",
-            "Talhos gêmeos"
-          ],
-          "talents": [
-            "Maestria em Talhos gêmeos",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "broadsword",
-            "axe-swing",
-            "crossed-swords"
-          ]
-        },
-        {
-          "name": "Proteção",
-          "magic": false,
-          "role": "tank",
-          "rotation": [
-            "Estocada",
-            "Impacto do aço",
-            "Muralha"
-          ],
-          "talents": [
-            "Maestria em Muralha",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "broadsword",
-            "axe-swing",
-            "heavy-shield"
-          ]
-        }
+      "id": 7,
+      "name": "Zura dos Espinhos",
+      "rarity": 0,
+      "portrait": 7,
+      "normalPalette": [
+        "#20981b",
+        "#8aeaba"
+      ],
+      "shinyPalette": [
+        "#d067e4",
+        "#ccc7f5"
       ]
     },
     {
-      "name": "Paladino",
-      "specs": [
-        {
-          "name": "Sagrado",
-          "magic": true,
-          "role": "healer",
-          "rotation": [
-            "Martelo",
-            "Luz do farol",
-            "Bênção solar"
-          ],
-          "talents": [
-            "Maestria em Bênção solar",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "hammer",
-            "sunbeams",
-            "sun"
-          ]
-        },
-        {
-          "name": "Proteção",
-          "magic": false,
-          "role": "tank",
-          "rotation": [
-            "Martelo",
-            "Luz do farol",
-            "Bastião"
-          ],
-          "talents": [
-            "Maestria em Bastião",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "hammer",
-            "sunbeams",
-            "bolt-shield"
-          ]
-        },
-        {
-          "name": "Retribuição",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Martelo",
-            "Luz do farol",
-            "Voto de justiça"
-          ],
-          "talents": [
-            "Maestria em Voto de justiça",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "hammer",
-            "sunbeams",
-            "gavel"
-          ]
-        }
+      "id": 8,
+      "name": "Kal Machado",
+      "rarity": 0,
+      "portrait": 0,
+      "normalPalette": [
+        "#981b45",
+        "#ea9e8a"
+      ],
+      "shinyPalette": [
+        "#67e4ab",
+        "#cff5c7"
       ]
     },
     {
-      "name": "Caçador",
-      "specs": [
-        {
-          "name": "Domínio das Feras",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Disparo",
-            "Flecha espiral",
-            "Matilha"
-          ],
-          "talents": [
-            "Maestria em Matilha",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "archer",
-            "arrow-cluster",
-            "wolf-head"
-          ]
-        },
-        {
-          "name": "Precisão",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Disparo",
-            "Flecha espiral",
-            "Flecha longa"
-          ],
-          "talents": [
-            "Maestria em Flecha longa",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "archer",
-            "arrow-cluster",
-            "supersonic-arrow"
-          ]
-        },
-        {
-          "name": "Sobrevivência",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Disparo",
-            "Flecha espiral",
-            "Armadilha"
-          ],
-          "talents": [
-            "Maestria em Armadilha",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "archer",
-            "arrow-cluster",
-            "bear-trap"
-          ]
-        }
+      "id": 9,
+      "name": "Grun Batedor",
+      "rarity": 0,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b6998",
+        "#8a92ea"
+      ],
+      "shinyPalette": [
+        "#e48767",
+        "#f5c7dc"
       ]
     },
     {
-      "name": "Ladino",
-      "specs": [
-        {
-          "name": "Assassinato",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Corte",
-            "Finta",
-            "Peçonha"
-          ],
-          "talents": [
-            "Maestria em Peçonha",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "daggers",
-            "player-dodge",
-            "dripping-blade"
-          ]
-        },
-        {
-          "name": "Combate",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Corte",
-            "Finta",
-            "Dança de lâminas"
-          ],
-          "talents": [
-            "Maestria em Dança de lâminas",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "daggers",
-            "player-dodge",
-            "spinning-sword"
-          ]
-        },
-        {
-          "name": "Subterfúgio",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Corte",
-            "Finta",
-            "Emboscada"
-          ],
-          "talents": [
-            "Maestria em Emboscada",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "daggers",
-            "player-dodge",
-            "hood"
-          ]
-        }
+      "id": 10,
+      "name": "Iris Ceifeira",
+      "rarity": 0,
+      "portrait": 2,
+      "normalPalette": [
+        "#8e981b",
+        "#afea8a"
+      ],
+      "shinyPalette": [
+        "#676ce4",
+        "#c7eaf5"
       ]
     },
     {
-      "name": "Sacerdote",
-      "specs": [
-        {
-          "name": "Disciplina",
-          "magic": true,
-          "role": "healer",
-          "rotation": [
-            "Prece",
-            "Sentença",
-            "Selo protetor"
-          ],
-          "talents": [
-            "Maestria em Selo protetor",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "angel-wings",
-            "book",
-            "eye-shield"
-          ]
-        },
-        {
-          "name": "Sagrado",
-          "magic": true,
-          "role": "healer",
-          "rotation": [
-            "Prece",
-            "Sentença",
-            "Hino"
-          ],
-          "talents": [
-            "Maestria em Hino",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "angel-wings",
-            "book",
-            "health"
-          ]
-        },
-        {
-          "name": "Sombra",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Prece",
-            "Sentença",
-            "Pesadelo"
-          ],
-          "talents": [
-            "Maestria em Pesadelo",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "angel-wings",
-            "book",
-            "bleeding-eye"
-          ]
-        }
+      "id": 11,
+      "name": "Remo do Cais",
+      "rarity": 0,
+      "portrait": 3,
+      "normalPalette": [
+        "#7d1b98",
+        "#ea8acb"
+      ],
+      "shinyPalette": [
+        "#91e467",
+        "#f5f3c7"
       ]
     },
     {
-      "name": "Xamã",
-      "specs": [
-        {
-          "name": "Elemental",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Faísca",
-            "Ruptura",
-            "Trovão"
-          ],
-          "talents": [
-            "Maestria em Trovão",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "lightning",
-            "groundbreaker",
-            "lightning-storm"
-          ]
-        },
-        {
-          "name": "Aperfeiçoamento",
-          "magic": false,
-          "role": "dps",
-          "rotation": [
-            "Faísca",
-            "Ruptura",
-            "Machado rúnico"
-          ],
-          "talents": [
-            "Maestria em Machado rúnico",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "lightning",
-            "groundbreaker",
-            "axe"
-          ]
-        },
-        {
-          "name": "Restauração",
-          "magic": true,
-          "role": "healer",
-          "rotation": [
-            "Faísca",
-            "Ruptura",
-            "Chuva vital"
-          ],
-          "talents": [
-            "Maestria em Chuva vital",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "lightning",
-            "groundbreaker",
-            "water-drop"
-          ]
-        }
+      "id": 12,
+      "name": "Lena Trigueira",
+      "rarity": 0,
+      "portrait": 4,
+      "normalPalette": [
+        "#1b9859",
+        "#8ae7ea"
+      ],
+      "shinyPalette": [
+        "#e467b5",
+        "#e5c7f5"
       ]
     },
     {
-      "name": "Mago",
-      "specs": [
-        {
-          "name": "Arcano",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Centelha",
-            "Orbe",
-            "Pulso etéreo"
-          ],
-          "talents": [
-            "Maestria em Pulso etéreo",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "small-fire",
-            "crystal-ball",
-            "crystal-wand"
-          ]
-        },
-        {
-          "name": "Fogo",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Centelha",
-            "Orbe",
-            "Chuva de brasas"
-          ],
-          "talents": [
-            "Maestria em Chuva de brasas",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "small-fire",
-            "crystal-ball",
-            "burning-meteor"
-          ]
-        },
-        {
-          "name": "Gelo",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Centelha",
-            "Orbe",
-            "Estilhaço polar"
-          ],
-          "talents": [
-            "Maestria em Estilhaço polar",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "small-fire",
-            "crystal-ball",
-            "snowflake"
-          ]
-        }
+      "id": 13,
+      "name": "Tino Lamparina",
+      "rarity": 0,
+      "portrait": 5,
+      "normalPalette": [
+        "#98341b",
+        "#ead28a"
+      ],
+      "shinyPalette": [
+        "#67dae4",
+        "#c7f5d8"
       ]
     },
     {
-      "name": "Bruxo",
-      "specs": [
-        {
-          "name": "Suplício",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Maldição",
-            "Dreno",
-            "Agonia"
-          ],
-          "talents": [
-            "Maestria em Agonia",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "skull",
-            "droplet",
-            "broken-heart"
-          ]
-        },
-        {
-          "name": "Demonologia",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Maldição",
-            "Dreno",
-            "Pacto abissal"
-          ],
-          "talents": [
-            "Maestria em Pacto abissal",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "skull",
-            "droplet",
-            "dragon"
-          ]
-        },
-        {
-          "name": "Destruição",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Maldição",
-            "Dreno",
-            "Cataclismo"
-          ],
-          "talents": [
-            "Maestria em Cataclismo",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "skull",
-            "droplet",
-            "fire"
-          ]
-        }
+      "id": 14,
+      "name": "Eda do Moinho",
+      "rarity": 0,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b2698",
+        "#b68aea"
+      ],
+      "shinyPalette": [
+        "#e4ca67",
+        "#f5cac7"
       ]
     },
     {
-      "name": "Druida",
-      "specs": [
-        {
-          "name": "Equilíbrio",
-          "magic": true,
-          "role": "dps",
-          "rotation": [
-            "Espinho",
-            "Raízes",
-            "Eclipse"
-          ],
-          "talents": [
-            "Maestria em Eclipse",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "thorny-vine",
-            "sprout",
-            "sun-symbol"
-          ]
-        },
-        {
-          "name": "Feral",
-          "magic": false,
-          "role": "tank",
-          "rotation": [
-            "Espinho",
-            "Raízes",
-            "Garras de pedra"
-          ],
-          "talents": [
-            "Maestria em Garras de pedra",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "thorny-vine",
-            "sprout",
-            "bird-claw"
-          ]
-        },
-        {
-          "name": "Restauração",
-          "magic": true,
-          "role": "healer",
-          "rotation": [
-            "Espinho",
-            "Raízes",
-            "Primavera"
-          ],
-          "talents": [
-            "Maestria em Primavera",
-            "Resiliência",
-            "Precisão"
-          ],
-          "glyphs": [
-            "thorny-vine",
-            "sprout",
-            "leaf"
-          ]
-        }
+      "id": 15,
+      "name": "Kora Casco Leve",
+      "rarity": 0,
+      "portrait": 7,
+      "normalPalette": [
+        "#4a981b",
+        "#8aea99"
+      ],
+      "shinyPalette": [
+        "#a667e4",
+        "#c7d1f5"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Yago da Estepe",
+      "rarity": 0,
+      "portrait": 0,
+      "normalPalette": [
+        "#981b6f",
+        "#ea8a97"
+      ],
+      "shinyPalette": [
+        "#67e481",
+        "#def5c7"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Rok dos Ventos",
+      "rarity": 0,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b9398",
+        "#8ab3ea"
+      ],
+      "shinyPalette": [
+        "#e46772",
+        "#f5c7ec"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Nara Arqueira",
+      "rarity": 0,
+      "portrait": 2,
+      "normalPalette": [
+        "#98781b",
+        "#cfea8a"
+      ],
+      "shinyPalette": [
+        "#6796e4",
+        "#c7f5f1"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Mina Barril",
+      "rarity": 0,
+      "portrait": 3,
+      "normalPalette": [
+        "#531b98",
+        "#ea8aea"
+      ],
+      "shinyPalette": [
+        "#bbe467",
+        "#f5e3c7"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Seren do Lago",
+      "rarity": 1,
+      "portrait": 4,
+      "normalPalette": [
+        "#1b982f",
+        "#8aeacd"
+      ],
+      "shinyPalette": [
+        "#e467df",
+        "#d5c7f5"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Galen Vigia",
+      "rarity": 1,
+      "portrait": 5,
+      "normalPalette": [
+        "#981b2b",
+        "#eab18a"
+      ],
+      "shinyPalette": [
+        "#67e4c5",
+        "#c7f5c8"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Tor Presa Curva",
+      "rarity": 1,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b5098",
+        "#958aea"
+      ],
+      "shinyPalette": [
+        "#e4a067",
+        "#f5c7d3"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Nuri das Pedras",
+      "rarity": 1,
+      "portrait": 7,
+      "normalPalette": [
+        "#74981b",
+        "#9bea8a"
+      ],
+      "shinyPalette": [
+        "#7c67e4",
+        "#c7e0f5"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Kaela da Colina",
+      "rarity": 1,
+      "portrait": 0,
+      "normalPalette": [
+        "#971b98",
+        "#ea8ab7"
+      ],
+      "shinyPalette": [
+        "#77e467",
+        "#eef5c7"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Idris da Costa",
+      "rarity": 1,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b9872",
+        "#8ad3ea"
+      ],
+      "shinyPalette": [
+        "#e4679c",
+        "#efc7f5"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Runa das Trilhas",
+      "rarity": 1,
+      "portrait": 2,
+      "normalPalette": [
+        "#984e1b",
+        "#eae58a"
+      ],
+      "shinyPalette": [
+        "#67c0e4",
+        "#c7f5e1"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Boro Trovão",
+      "rarity": 1,
+      "portrait": 3,
+      "normalPalette": [
+        "#291b98",
+        "#c98aea"
+      ],
+      "shinyPalette": [
+        "#e4e467",
+        "#f5d3c7"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Faelar das Copas",
+      "rarity": 1,
+      "portrait": 4,
+      "normalPalette": [
+        "#31981b",
+        "#8aeaad"
+      ],
+      "shinyPalette": [
+        "#bf67e4",
+        "#c7c7f5"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Tala Dardo Verde",
+      "rarity": 1,
+      "portrait": 5,
+      "normalPalette": [
+        "#981b55",
+        "#ea918a"
+      ],
+      "shinyPalette": [
+        "#67e49b",
+        "#d5f5c7"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Vesper Lutuosa",
+      "rarity": 1,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b7a98",
+        "#8a9fea"
+      ],
+      "shinyPalette": [
+        "#e47667",
+        "#f5c7e2"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Orin das Criptas",
+      "rarity": 1,
+      "portrait": 7,
+      "normalPalette": [
+        "#98911b",
+        "#bbea8a"
+      ],
+      "shinyPalette": [
+        "#677de4",
+        "#c7f0f5"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Aren da Areia",
+      "rarity": 1,
+      "portrait": 0,
+      "normalPalette": [
+        "#6d1b98",
+        "#ea8ad7"
+      ],
+      "shinyPalette": [
+        "#a1e467",
+        "#f5edc7"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Sila Maré Alta",
+      "rarity": 1,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b9848",
+        "#8aeae1"
+      ],
+      "shinyPalette": [
+        "#e467c6",
+        "#dfc7f5"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Thoren da Forja",
+      "rarity": 1,
+      "portrait": 2,
+      "normalPalette": [
+        "#98241b",
+        "#eac58a"
+      ],
+      "shinyPalette": [
+        "#67e4de",
+        "#c7f5d1"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Ura Fuligem",
+      "rarity": 1,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b3698",
+        "#a98aea"
+      ],
+      "shinyPalette": [
+        "#e4ba67",
+        "#f5c7c9"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Aster do Claustro",
+      "rarity": 1,
+      "portrait": 4,
+      "normalPalette": [
+        "#5b981b",
+        "#8aea8d"
+      ],
+      "shinyPalette": [
+        "#9567e4",
+        "#c7d7f5"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Nerys da Vigília",
+      "rarity": 1,
+      "portrait": 5,
+      "normalPalette": [
+        "#981b7f",
+        "#ea8aa3"
+      ],
+      "shinyPalette": [
+        "#67e471",
+        "#e5f5c7"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Presa Rachada",
+      "rarity": 2,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b988c",
+        "#8ac0ea"
+      ],
+      "shinyPalette": [
+        "#e46782",
+        "#f5c7f2"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Ferrão Rubro",
+      "rarity": 2,
+      "portrait": 7,
+      "normalPalette": [
+        "#98671b",
+        "#dcea8a"
+      ],
+      "shinyPalette": [
+        "#67a7e4",
+        "#c7f5ea"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Bico de Ferro",
+      "rarity": 2,
+      "portrait": 0,
+      "normalPalette": [
+        "#431b98",
+        "#dd8aea"
+      ],
+      "shinyPalette": [
+        "#cbe467",
+        "#f5ddc7"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Casco Cinzento",
+      "rarity": 2,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b981e",
+        "#8aeac1"
+      ],
+      "shinyPalette": [
+        "#d967e4",
+        "#cfc7f5"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Garra Esmeralda",
+      "rarity": 2,
+      "portrait": 2,
+      "normalPalette": [
+        "#981b3c",
+        "#eaa58a"
+      ],
+      "shinyPalette": [
+        "#67e4b4",
+        "#cbf5c7"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Dália da Selva",
+      "rarity": 2,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b6098",
+        "#8a8bea"
+      ],
+      "shinyPalette": [
+        "#e49067",
+        "#f5c7d9"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "O Cirurgião",
+      "rarity": 2,
+      "portrait": 4,
+      "normalPalette": [
+        "#85981b",
+        "#a8ea8a"
+      ],
+      "shinyPalette": [
+        "#6b67e4",
+        "#c7e7f5"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Mira da Névoa",
+      "rarity": 2,
+      "portrait": 5,
+      "normalPalette": [
+        "#861b98",
+        "#ea8ac4"
+      ],
+      "shinyPalette": [
+        "#88e467",
+        "#f4f5c7"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Capitã Sargaço",
+      "rarity": 2,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b9862",
+        "#8ae0ea"
+      ],
+      "shinyPalette": [
+        "#e467ac",
+        "#e8c7f5"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Zarek Inventor",
+      "rarity": 2,
+      "portrait": 7,
+      "normalPalette": [
+        "#983d1b",
+        "#ead98a"
+      ],
+      "shinyPalette": [
+        "#67d1e4",
+        "#c7f5db"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Mestre da Escória",
+      "rarity": 2,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b1d98",
+        "#bc8aea"
+      ],
+      "shinyPalette": [
+        "#e4d367",
+        "#f5cdc7"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Silas Martelo",
+      "rarity": 2,
+      "portrait": 1,
+      "normalPalette": [
+        "#41981b",
+        "#8aeaa0"
+      ],
+      "shinyPalette": [
+        "#af67e4",
+        "#c7cef5"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Prior Carmesim",
+      "rarity": 2,
+      "portrait": 2,
+      "normalPalette": [
+        "#981b66",
+        "#ea8a90"
+      ],
+      "shinyPalette": [
+        "#67e48a",
+        "#dbf5c7"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Elrian Penitente",
+      "rarity": 2,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b8a98",
+        "#8aacea"
+      ],
+      "shinyPalette": [
+        "#e46769",
+        "#f5c7e9"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Almirante Bruma",
+      "rarity": 2,
+      "portrait": 4,
+      "normalPalette": [
+        "#98811b",
+        "#c8ea8a"
+      ],
+      "shinyPalette": [
+        "#678de4",
+        "#c7f5f4"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Mãe dos Esporos",
+      "rarity": 2,
+      "portrait": 5,
+      "normalPalette": [
+        "#5c1b98",
+        "#ea8ae4"
+      ],
+      "shinyPalette": [
+        "#b2e467",
+        "#f5e6c7"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Lys da Prata",
+      "rarity": 3,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b9838",
+        "#8aead4"
+      ],
+      "shinyPalette": [
+        "#e467d6",
+        "#d9c7f5"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Daros Juramentado",
+      "rarity": 3,
+      "portrait": 7,
+      "normalPalette": [
+        "#981b22",
+        "#eab88a"
+      ],
+      "shinyPalette": [
+        "#67e4ce",
+        "#c7f5cb"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Iria das Cinzas",
+      "rarity": 3,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b4798",
+        "#9c8aea"
+      ],
+      "shinyPalette": [
+        "#e4a967",
+        "#f5c7d0"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Asa de Obsidiana",
+      "rarity": 3,
+      "portrait": 1,
+      "normalPalette": [
+        "#6b981b",
+        "#94ea8a"
+      ],
+      "shinyPalette": [
+        "#8567e4",
+        "#c7ddf5"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Bruna do Magma",
+      "rarity": 3,
+      "portrait": 2,
+      "normalPalette": [
+        "#981b90",
+        "#ea8ab0"
+      ],
+      "shinyPalette": [
+        "#6ee467",
+        "#ebf5c7"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Kor Trincaço",
+      "rarity": 3,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b987b",
+        "#8accea"
+      ],
+      "shinyPalette": [
+        "#e46793",
+        "#f2c7f5"
+      ]
+    },
+    {
+      "id": 60,
+      "name": "General do Vazio",
+      "rarity": 3,
+      "portrait": 4,
+      "normalPalette": [
+        "#98571b",
+        "#e8ea8a"
+      ],
+      "shinyPalette": [
+        "#67b7e4",
+        "#c7f5e4"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Sora do Abismo",
+      "rarity": 3,
+      "portrait": 5,
+      "normalPalette": [
+        "#321b98",
+        "#d08aea"
+      ],
+      "shinyPalette": [
+        "#dce467",
+        "#f5d7c7"
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Varek da Fenda",
+      "rarity": 3,
+      "portrait": 6,
+      "normalPalette": [
+        "#28981b",
+        "#8aeab4"
+      ],
+      "shinyPalette": [
+        "#c867e4",
+        "#c9c7f5"
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Quebra-ilhas",
+      "rarity": 3,
+      "portrait": 7,
+      "normalPalette": [
+        "#981b4c",
+        "#ea988a"
+      ],
+      "shinyPalette": [
+        "#67e4a4",
+        "#d2f5c7"
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Aru dos Céus",
+      "rarity": 3,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b7198",
+        "#8a98ea"
+      ],
+      "shinyPalette": [
+        "#e47f67",
+        "#f5c7df"
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Torga Lâmina Azul",
+      "rarity": 3,
+      "portrait": 1,
+      "normalPalette": [
+        "#95981b",
+        "#b4ea8a"
+      ],
+      "shinyPalette": [
+        "#6774e4",
+        "#c7edf5"
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Ylva do Gelo",
+      "rarity": 3,
+      "portrait": 2,
+      "normalPalette": [
+        "#761b98",
+        "#ea8ad1"
+      ],
+      "shinyPalette": [
+        "#98e467",
+        "#f5f0c7"
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Arauto do Ocaso",
+      "rarity": 3,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b9851",
+        "#8aeae8"
+      ],
+      "shinyPalette": [
+        "#e467bd",
+        "#e2c7f5"
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Asha Noite Rubra",
+      "rarity": 4,
+      "portrait": 4,
+      "normalPalette": [
+        "#982d1b",
+        "#eacc8a"
+      ],
+      "shinyPalette": [
+        "#67e1e4",
+        "#c7f5d5"
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Kaor da Lua Partida",
+      "rarity": 4,
+      "portrait": 5,
+      "normalPalette": [
+        "#1b2d98",
+        "#b08aea"
+      ],
+      "shinyPalette": [
+        "#e4c367",
+        "#f5c7c7"
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Nelar das Sombras",
+      "rarity": 4,
+      "portrait": 6,
+      "normalPalette": [
+        "#52981b",
+        "#8aea94"
+      ],
+      "shinyPalette": [
+        "#9e67e4",
+        "#c7d4f5"
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Niva Aurora",
+      "rarity": 4,
+      "portrait": 7,
+      "normalPalette": [
+        "#981b76",
+        "#ea8a9c"
+      ],
+      "shinyPalette": [
+        "#67e47a",
+        "#e1f5c7"
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Sael da Neve",
+      "rarity": 4,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b9895",
+        "#8ab9ea"
+      ],
+      "shinyPalette": [
+        "#e46779",
+        "#f5c7ef"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Bren dos Fiordes",
+      "rarity": 4,
+      "portrait": 1,
+      "normalPalette": [
+        "#98701b",
+        "#d5ea8a"
+      ],
+      "shinyPalette": [
+        "#679ee4",
+        "#c7f5ee"
+      ]
+    },
+    {
+      "id": 74,
+      "name": "Vala das Serpes",
+      "rarity": 4,
+      "portrait": 2,
+      "normalPalette": [
+        "#4c1b98",
+        "#e48aea"
+      ],
+      "shinyPalette": [
+        "#c2e467",
+        "#f5e0c7"
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Torun Escamado",
+      "rarity": 4,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b9827",
+        "#8aeac8"
+      ],
+      "shinyPalette": [
+        "#e267e4",
+        "#d3c7f5"
+      ]
+    },
+    {
+      "id": 76,
+      "name": "A Ossada",
+      "rarity": 4,
+      "portrait": 4,
+      "normalPalette": [
+        "#981b33",
+        "#eaab8a"
+      ],
+      "shinyPalette": [
+        "#67e4bd",
+        "#c8f5c7"
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Elyra dos Portais",
+      "rarity": 4,
+      "portrait": 5,
+      "normalPalette": [
+        "#1b5798",
+        "#8f8aea"
+      ],
+      "shinyPalette": [
+        "#e49967",
+        "#f5c7d6"
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Ilan da Espiral",
+      "rarity": 4,
+      "portrait": 6,
+      "normalPalette": [
+        "#7c981b",
+        "#a1ea8a"
+      ],
+      "shinyPalette": [
+        "#7467e4",
+        "#c7e3f5"
+      ]
+    },
+    {
+      "id": 79,
+      "name": "Rainha de Âmbar",
+      "rarity": 4,
+      "portrait": 7,
+      "normalPalette": [
+        "#8f1b98",
+        "#ea8abd"
+      ],
+      "shinyPalette": [
+        "#7fe467",
+        "#f1f5c7"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Imperatriz do Gelo",
+      "rarity": 5,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b986b",
+        "#8ad9ea"
+      ],
+      "shinyPalette": [
+        "#e467a3",
+        "#ecc7f5"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Sentinela Glacial",
+      "rarity": 5,
+      "portrait": 1,
+      "normalPalette": [
+        "#98461b",
+        "#eae08a"
+      ],
+      "shinyPalette": [
+        "#67c8e4",
+        "#c7f5de"
+      ]
+    },
+    {
+      "id": 82,
+      "name": "Titã da Brasa",
+      "rarity": 5,
+      "portrait": 2,
+      "normalPalette": [
+        "#221b98",
+        "#c38aea"
+      ],
+      "shinyPalette": [
+        "#e4dc67",
+        "#f5d1c7"
+      ]
+    },
+    {
+      "id": 83,
+      "name": "Sol Negro",
+      "rarity": 5,
+      "portrait": 3,
+      "normalPalette": [
+        "#38981b",
+        "#8aeaa7"
+      ],
+      "shinyPalette": [
+        "#b867e4",
+        "#c7caf5"
+      ]
+    },
+    {
+      "id": 84,
+      "name": "Rei de Basalto",
+      "rarity": 5,
+      "portrait": 4,
+      "normalPalette": [
+        "#981b5d",
+        "#ea8b8a"
+      ],
+      "shinyPalette": [
+        "#67e493",
+        "#d8f5c7"
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Sombra dos Mil Olhos",
+      "rarity": 5,
+      "portrait": 5,
+      "normalPalette": [
+        "#1b8198",
+        "#8aa5ea"
+      ],
+      "shinyPalette": [
+        "#e46f67",
+        "#f5c7e5"
+      ]
+    },
+    {
+      "id": 86,
+      "name": "Yara do Eclipse",
+      "rarity": 5,
+      "portrait": 6,
+      "normalPalette": [
+        "#988a1b",
+        "#c1ea8a"
+      ],
+      "shinyPalette": [
+        "#6784e4",
+        "#c7f3f5"
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Khar Devorador",
+      "rarity": 5,
+      "portrait": 7,
+      "normalPalette": [
+        "#651b98",
+        "#ea8add"
+      ],
+      "shinyPalette": [
+        "#a9e467",
+        "#f5eac7"
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Dragoa de Ônix",
+      "rarity": 5,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b9841",
+        "#8aeadb"
+      ],
+      "shinyPalette": [
+        "#e467cd",
+        "#dcc7f5"
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Arauto da Ruína",
+      "rarity": 5,
+      "portrait": 1,
+      "normalPalette": [
+        "#981c1b",
+        "#eabf8a"
+      ],
+      "shinyPalette": [
+        "#67e4d7",
+        "#c7f5cf"
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Oráculo Cego",
+      "rarity": 5,
+      "portrait": 2,
+      "normalPalette": [
+        "#1b3e98",
+        "#a38aea"
+      ],
+      "shinyPalette": [
+        "#e4b267",
+        "#f5c7cc"
+      ]
+    },
+    {
+      "id": 91,
+      "name": "A Última Estrela",
+      "rarity": 5,
+      "portrait": 3,
+      "normalPalette": [
+        "#62981b",
+        "#8dea8a"
+      ],
+      "shinyPalette": [
+        "#8e67e4",
+        "#c7daf5"
       ]
     }
   ],
@@ -663,586 +1301,798 @@
     {
       "id": 0,
       "name": "Floresta de Elwynn",
+      "scene": 0,
       "min": 1,
       "max": 10,
-      "mobs": [
-        "Kobolds",
-        "Javalis",
-        "Defias"
-      ],
-      "boss": "Presa Rachada",
-      "enrage": "zoneEnrage",
-      "next": [
-        2,
-        3
-      ],
-      "scene": 0,
-      "region": "Reinos do Leste"
+      "spawnTable": [
+        {
+          "hero": 0,
+          "weight": 1000
+        },
+        {
+          "hero": 1,
+          "weight": 1000
+        },
+        {
+          "hero": 2,
+          "weight": 1000
+        },
+        {
+          "hero": 3,
+          "weight": 1000
+        },
+        {
+          "hero": 4,
+          "weight": 1000
+        },
+        {
+          "hero": 20,
+          "weight": 250
+        },
+        {
+          "hero": 21,
+          "weight": 250
+        },
+        {
+          "hero": 38,
+          "weight": 3
+        }
+      ]
     },
     {
       "id": 1,
       "name": "Durotar",
+      "scene": 1,
       "min": 1,
       "max": 10,
-      "mobs": [
-        "Javalis",
-        "Escorpiões"
-      ],
-      "boss": "Ferrão Rubro",
-      "enrage": "zoneEnrage",
-      "next": [
-        2,
-        3
-      ],
-      "scene": 1,
-      "region": "Kalimdor"
+      "spawnTable": [
+        {
+          "hero": 5,
+          "weight": 1000
+        },
+        {
+          "hero": 6,
+          "weight": 1000
+        },
+        {
+          "hero": 7,
+          "weight": 1000
+        },
+        {
+          "hero": 8,
+          "weight": 1000
+        },
+        {
+          "hero": 9,
+          "weight": 1000
+        },
+        {
+          "hero": 22,
+          "weight": 250
+        },
+        {
+          "hero": 23,
+          "weight": 250
+        },
+        {
+          "hero": 39,
+          "weight": 3
+        }
+      ]
     },
     {
       "id": 2,
       "name": "Cerro Oeste",
+      "scene": 0,
       "min": 10,
       "max": 20,
-      "mobs": [
-        "Gnolls",
-        "Defias"
-      ],
-      "boss": "Bico de Ferro",
-      "enrage": "zoneEnrage",
-      "next": [
-        4,
-        5
-      ],
-      "scene": 0,
-      "region": "Reinos do Leste"
+      "spawnTable": [
+        {
+          "hero": 10,
+          "weight": 1000
+        },
+        {
+          "hero": 11,
+          "weight": 1000
+        },
+        {
+          "hero": 12,
+          "weight": 1000
+        },
+        {
+          "hero": 13,
+          "weight": 1000
+        },
+        {
+          "hero": 14,
+          "weight": 1000
+        },
+        {
+          "hero": 24,
+          "weight": 250
+        },
+        {
+          "hero": 25,
+          "weight": 250
+        },
+        {
+          "hero": 40,
+          "weight": 3
+        }
+      ]
     },
     {
       "id": 3,
       "name": "Sertões",
+      "scene": 1,
       "min": 10,
       "max": 20,
-      "mobs": [
-        "Centauros",
-        "Harpias"
-      ],
-      "boss": "Casco Cinzento",
-      "enrage": "zoneEnrage",
-      "next": [
-        4,
-        5
-      ],
-      "scene": 1,
-      "region": "Kalimdor"
+      "spawnTable": [
+        {
+          "hero": 15,
+          "weight": 1000
+        },
+        {
+          "hero": 16,
+          "weight": 1000
+        },
+        {
+          "hero": 17,
+          "weight": 1000
+        },
+        {
+          "hero": 18,
+          "weight": 1000
+        },
+        {
+          "hero": 19,
+          "weight": 1000
+        },
+        {
+          "hero": 26,
+          "weight": 250
+        },
+        {
+          "hero": 27,
+          "weight": 250
+        },
+        {
+          "hero": 41,
+          "weight": 3
+        }
+      ]
     },
     {
       "id": 4,
       "name": "Selva do Espinhaço",
+      "scene": 0,
       "min": 20,
       "max": 35,
-      "mobs": [
-        "Tigres",
-        "Trolls Sanguescalpo"
-      ],
-      "boss": "Garra Esmeralda",
-      "enrage": "zoneEnrage",
-      "next": [
-        6,
-        7
-      ],
-      "scene": 0,
-      "region": "Reinos do Leste"
+      "spawnTable": [
+        {
+          "hero": 28,
+          "weight": 250
+        },
+        {
+          "hero": 29,
+          "weight": 250
+        },
+        {
+          "hero": 42,
+          "weight": 80
+        },
+        {
+          "hero": 43,
+          "weight": 80
+        }
+      ]
     },
     {
       "id": 5,
       "name": "Vila Sombria",
+      "scene": 2,
       "min": 20,
       "max": 35,
-      "mobs": [
-        "Aberrações",
-        "Espectros"
-      ],
-      "boss": "O Cirurgião",
-      "enrage": "zoneEnrage",
-      "next": [
-        6,
-        7
-      ],
-      "scene": 2,
-      "region": "Reinos do Leste"
+      "spawnTable": [
+        {
+          "hero": 30,
+          "weight": 250
+        },
+        {
+          "hero": 31,
+          "weight": 250
+        },
+        {
+          "hero": 44,
+          "weight": 80
+        },
+        {
+          "hero": 45,
+          "weight": 80
+        }
+      ]
     },
     {
       "id": 6,
       "name": "Tanaris",
-      "min": 35,
-      "max": 50,
-      "mobs": [
-        "Piratas",
-        "Elementais de Fogo"
-      ],
-      "boss": "Capitã Sargaço",
-      "enrage": "zoneEnrage",
-      "next": [
-        8,
-        9
-      ],
       "scene": 1,
-      "region": "Kalimdor"
+      "min": 35,
+      "max": 45,
+      "spawnTable": [
+        {
+          "hero": 32,
+          "weight": 250
+        },
+        {
+          "hero": 33,
+          "weight": 250
+        },
+        {
+          "hero": 46,
+          "weight": 80
+        },
+        {
+          "hero": 47,
+          "weight": 80
+        }
+      ]
     },
     {
       "id": 7,
       "name": "Garganta Abrasadora",
-      "min": 35,
-      "max": 50,
-      "mobs": [
-        "Ferro Negro",
-        "Elementais de Fogo"
-      ],
-      "boss": "Mestre da Escória",
-      "enrage": "zoneEnrage",
-      "next": [
-        8,
-        9
-      ],
       "scene": 3,
-      "region": "Reinos do Leste"
+      "min": 40,
+      "max": 50,
+      "spawnTable": [
+        {
+          "hero": 34,
+          "weight": 250
+        },
+        {
+          "hero": 35,
+          "weight": 250
+        },
+        {
+          "hero": 48,
+          "weight": 80
+        },
+        {
+          "hero": 49,
+          "weight": 80
+        }
+      ]
     },
     {
       "id": 8,
       "name": "Terras Pestilentas",
+      "scene": 2,
       "min": 50,
       "max": 60,
-      "mobs": [
-        "Flagelo",
-        "Carniçais"
-      ],
-      "boss": "Mãe dos Esporos",
-      "enrage": "zoneEnrage",
-      "next": [
-        10
-      ],
-      "scene": 2,
-      "region": "Reinos do Leste"
+      "spawnTable": [
+        {
+          "hero": 53,
+          "weight": 80
+        },
+        {
+          "hero": 54,
+          "weight": 20
+        },
+        {
+          "hero": 55,
+          "weight": 20
+        },
+        {
+          "hero": 56,
+          "weight": 20
+        }
+      ]
     },
     {
       "id": 9,
       "name": "Montanha Rocha Negra",
+      "scene": 3,
       "min": 50,
       "max": 60,
-      "mobs": [
-        "Dragões Negros",
-        "Dracos"
-      ],
-      "boss": "Asa de Obsidiana",
-      "enrage": "zoneEnrage",
-      "next": [
-        10
-      ],
-      "scene": 3,
-      "region": "Reinos do Leste"
+      "spawnTable": [
+        {
+          "hero": 48,
+          "weight": 80
+        },
+        {
+          "hero": 57,
+          "weight": 20
+        },
+        {
+          "hero": 58,
+          "weight": 20
+        },
+        {
+          "hero": 59,
+          "weight": 20
+        }
+      ]
     },
     {
       "id": 10,
       "name": "Península Fogo do Inferno",
-      "min": 60,
-      "max": 64,
-      "mobs": [
-        "Legião Ardente",
-        "Invasores"
-      ],
-      "boss": "General do Vazio",
-      "enrage": "zoneEnrage",
-      "next": [
-        11
-      ],
       "scene": 3,
-      "region": "Terralém"
+      "min": 60,
+      "max": 65,
+      "spawnTable": [
+        {
+          "hero": 49,
+          "weight": 80
+        },
+        {
+          "hero": 60,
+          "weight": 20
+        },
+        {
+          "hero": 61,
+          "weight": 20
+        },
+        {
+          "hero": 62,
+          "weight": 20
+        }
+      ]
     },
     {
       "id": 11,
       "name": "Nagrand",
-      "min": 64,
-      "max": 67,
-      "mobs": [
-        "Ogros",
-        "Legião Ardente"
-      ],
-      "boss": "Quebra-ilhas",
-      "enrage": "zoneEnrage",
-      "next": [
-        12
-      ],
       "scene": 4,
-      "region": "Terralém"
+      "min": 62,
+      "max": 68,
+      "spawnTable": [
+        {
+          "hero": 43,
+          "weight": 80
+        },
+        {
+          "hero": 63,
+          "weight": 20
+        },
+        {
+          "hero": 64,
+          "weight": 20
+        },
+        {
+          "hero": 65,
+          "weight": 20
+        }
+      ]
     },
     {
       "id": 12,
       "name": "Vale da Lua Negra",
-      "min": 67,
-      "max": 70,
-      "mobs": [
-        "Legião Ardente",
-        "Íncubos"
-      ],
-      "boss": "Arauto do Ocaso",
-      "enrage": "zoneEnrage",
-      "next": [
-        13
-      ],
       "scene": 4,
-      "region": "Terralém"
+      "min": 68,
+      "max": 76,
+      "spawnTable": [
+        {
+          "hero": 62,
+          "weight": 20
+        },
+        {
+          "hero": 67,
+          "weight": 20
+        },
+        {
+          "hero": 68,
+          "weight": 0.08
+        },
+        {
+          "hero": 69,
+          "weight": 0.08
+        },
+        {
+          "hero": 70,
+          "weight": 0.08
+        }
+      ]
     },
     {
       "id": 13,
       "name": "Tundra Boreana",
-      "min": 70,
-      "max": 74,
-      "mobs": [
-        "Flagelo de Arthas",
-        "Lobos"
-      ],
-      "boss": "Canino Branco",
-      "enrage": "zoneEnrage",
-      "next": [
-        14
-      ],
       "scene": 5,
-      "region": "Nortúndria"
+      "min": 68,
+      "max": 74,
+      "spawnTable": [
+        {
+          "hero": 64,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 71,
+          "weight": 0.08
+        },
+        {
+          "hero": 72,
+          "weight": 0.08
+        },
+        {
+          "hero": 73,
+          "weight": 0.08
+        }
+      ]
     },
     {
       "id": 14,
       "name": "Ermo das Serpes",
-      "min": 74,
-      "max": 77,
-      "mobs": [
-        "Serpes",
-        "Flagelo de Arthas"
-      ],
-      "boss": "A Ossada",
-      "enrage": "zoneEnrage",
-      "next": [
-        15
-      ],
       "scene": 5,
-      "region": "Nortúndria"
+      "min": 72,
+      "max": 76,
+      "spawnTable": [
+        {
+          "hero": 55,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 74,
+          "weight": 0.08
+        },
+        {
+          "hero": 75,
+          "weight": 0.08
+        },
+        {
+          "hero": 76,
+          "weight": 0.08
+        }
+      ]
     },
     {
       "id": 15,
       "name": "Coroa de Gelo",
-      "min": 77,
-      "max": 80,
-      "mobs": [
-        "Flagelo de Arthas",
-        "Carniçais"
-      ],
-      "boss": "Sentinela Glacial",
-      "enrage": "zoneEnrage",
-      "next": [],
       "scene": 5,
-      "region": "Nortúndria"
-    }
-  ],
-  "instances": [
-    {
-      "name": "Minas Mortas",
-      "type": "dungeon",
-      "level": 10,
-      "boss": "Almirante Bruma",
-      "enrage": "instanceEnrage",
-      "tiers": [
-        1
-      ],
-      "legend": -1
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 55,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 80,
+          "weight": 0.015
+        },
+        {
+          "hero": 81,
+          "weight": 0.015
+        }
+      ]
     },
     {
+      "id": 16,
       "name": "Monastério Escarlate",
-      "type": "dungeon",
-      "level": 35,
-      "boss": "Prior Carmesim",
-      "enrage": "instanceEnrage",
-      "tiers": [
-        2
-      ],
-      "legend": 0
+      "scene": 4,
+      "min": 30,
+      "max": 45,
+      "spawnTable": [
+        {
+          "hero": 36,
+          "weight": 250
+        },
+        {
+          "hero": 37,
+          "weight": 250
+        },
+        {
+          "hero": 50,
+          "weight": 80
+        },
+        {
+          "hero": 51,
+          "weight": 80
+        }
+      ]
     },
     {
+      "id": 17,
+      "name": "Minas Mortas",
+      "scene": 5,
+      "min": 15,
+      "max": 20,
+      "spawnTable": [
+        {
+          "hero": 24,
+          "weight": 250
+        },
+        {
+          "hero": 25,
+          "weight": 250
+        },
+        {
+          "hero": 40,
+          "weight": 3
+        },
+        {
+          "hero": 52,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Dalaran",
+      "scene": 0,
+      "min": 68,
+      "max": 76,
+      "spawnTable": [
+        {
+          "hero": 56,
+          "weight": 20
+        },
+        {
+          "hero": 65,
+          "weight": 20
+        },
+        {
+          "hero": 77,
+          "weight": 0.08
+        },
+        {
+          "hero": 78,
+          "weight": 0.08
+        },
+        {
+          "hero": 79,
+          "weight": 0.08
+        }
+      ]
+    },
+    {
+      "id": 19,
       "name": "Núcleo Derretido",
-      "type": "raid",
-      "level": 60,
-      "boss": "Titã da Brasa",
-      "enrage": "instanceEnrage",
-      "tiers": [
-        3,
-        4
-      ],
-      "legend": 1
+      "scene": 1,
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 58,
+          "weight": 20
+        },
+        {
+          "hero": 59,
+          "weight": 20
+        },
+        {
+          "hero": 82,
+          "weight": 0.015
+        },
+        {
+          "hero": 83,
+          "weight": 0.015
+        },
+        {
+          "hero": 84,
+          "weight": 0.015
+        }
+      ]
     },
     {
-      "name": "Covil Asa Negra",
-      "type": "raid",
-      "level": 60,
-      "boss": "Dragoa de Ônix",
-      "enrage": "instanceEnrage",
-      "tiers": [
-        5,
-        6
-      ],
-      "legend": 2
-    },
-    {
+      "id": 20,
       "name": "Templo Negro",
-      "type": "raid",
-      "level": 70,
-      "boss": "Oráculo Cego",
-      "enrage": "instanceEnrage",
-      "tiers": [
-        7,
-        8
-      ],
-      "legend": 3
+      "scene": 2,
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 61,
+          "weight": 20
+        },
+        {
+          "hero": 67,
+          "weight": 20
+        },
+        {
+          "hero": 85,
+          "weight": 0.015
+        },
+        {
+          "hero": 86,
+          "weight": 0.015
+        },
+        {
+          "hero": 87,
+          "weight": 0.015
+        }
+      ]
     },
     {
-      "name": "Cidadela da Coroa de Gelo",
-      "type": "raid",
-      "level": 80,
-      "boss": "Imperatriz do Gelo",
-      "enrage": "instanceEnrage",
-      "tiers": [
-        9,
-        10
-      ],
-      "legend": 4
+      "id": 21,
+      "name": "Grim Batol",
+      "scene": 3,
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 57,
+          "weight": 20
+        },
+        {
+          "hero": 63,
+          "weight": 20
+        },
+        {
+          "hero": 88,
+          "weight": 0.015
+        },
+        {
+          "hero": 89,
+          "weight": 0.015
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Ulduar",
+      "scene": 4,
+      "min": 80,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 65,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 90,
+          "weight": 0.015
+        },
+        {
+          "hero": 91,
+          "weight": 0.015
+        }
+      ]
     }
-  ],
-  "slots": [
-    "Cabeça",
-    "Ombros",
-    "Peito",
-    "Costas",
-    "Pulsos",
-    "Mãos",
-    "Cintura",
-    "Pernas",
-    "Pés",
-    "Anel",
-    "Amuleto",
-    "Arma"
-  ],
-  "stats": [
-    "Força",
-    "Agilidade",
-    "Intelecto",
-    "Vigor",
-    "Crítico",
-    "Aceleração",
-    "Armadura"
   ],
   "rarities": [
-    {
-      "name": "Sucata",
-      "color": "cinza"
-    },
-    {
-      "name": "Comum",
-      "color": "branco"
-    },
-    {
-      "name": "Incomum",
-      "color": "verde"
-    },
-    {
-      "name": "Raro",
-      "color": "azul"
-    },
-    {
-      "name": "Épico",
-      "color": "roxo"
-    },
-    {
-      "name": "Lendário",
-      "color": "laranja"
-    }
+    "Comum",
+    "Incomum",
+    "Raro",
+    "Épico",
+    "Lendário",
+    "Mítico"
   ],
-  "suffixes": [
-    {
-      "name": "do Tigre",
-      "stats": [
-        0,
-        1
-      ]
-    },
-    {
-      "name": "do Urso",
-      "stats": [
-        0,
-        3
-      ]
-    },
-    {
-      "name": "da Coruja",
-      "stats": [
-        2,
-        3
-      ]
-    }
+  "rarityColors": [
+    "#ffffff",
+    "#1eff00",
+    "#0070dd",
+    "#a335ee",
+    "#ff8000",
+    "#ff5266"
   ],
-  "sets": [
+  "stats": [
+    "Vigor",
+    "Poder",
+    "Guarda",
+    "Celeridade"
+  ],
+  "awakening": [
+    "Mortal",
+    "Forjado",
+    "Heroico",
+    "Dracônico",
+    "Titânico"
+  ],
+  "purity": [
+    "Estilhaçada",
+    "Mortal",
+    "Honrada",
+    "Reverenciada",
+    "Exaltada",
+    "Primordial"
+  ],
+  "potions": [
+    "Poção de Cura Menor",
+    "Poção de Cura Inferior",
+    "Poção de Cura Maior",
+    "Poção de Cura Superior",
+    "Poção de Cura Vil",
+    "Poção de Cura Rúnica"
+  ],
+  "orbs": [
+    "Orbe de Alma Comum",
+    "Grande Orbe Rúnico",
+    "Ultra Orbe Arcano",
+    "Orbe Mestre"
+  ],
+  "natures": [
     {
-      "name": "Aurora",
-      "tier": 1,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Sede de Sangue",
+      "up": 1,
+      "down": 2
+    },
+    {
+      "name": "Muralha de Ferro",
+      "up": 2,
+      "down": 3
+    },
+    {
+      "name": "Vento Etéreo",
+      "up": 3,
+      "down": 0
+    },
+    {
+      "name": "Foco Arcano",
+      "up": 1,
+      "down": 0
+    },
+    {
+      "name": "Punho de Pedra",
+      "up": 2,
+      "down": 1
+    },
+    {
+      "name": "Passo Silente",
+      "up": 3,
+      "down": 2
     },
     {
       "name": "Vigília",
-      "tier": 2,
-      "pieces": [
-        2,
-        4
-      ]
+      "up": 0,
+      "down": 1
     },
     {
-      "name": "Brasa",
-      "tier": 3,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Devoção",
+      "up": 0,
+      "down": 3
     },
     {
-      "name": "Vulcão",
-      "tier": 4,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Ímpeto",
+      "up": 1,
+      "down": 3
     },
     {
-      "name": "Ônix",
-      "tier": 5,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Resistência",
+      "up": 0,
+      "down": 2
     },
     {
-      "name": "Escamas",
-      "tier": 6,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Equilíbrio Cenariano",
+      "up": -1,
+      "down": -1
     },
     {
-      "name": "Abismo",
-      "tier": 7,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Serenidade",
+      "up": -1,
+      "down": -1
     },
     {
-      "name": "Eclipse",
-      "tier": 8,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Calma",
+      "up": -1,
+      "down": -1
     },
     {
-      "name": "Geada",
-      "tier": 9,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Bênção dos Aspectos",
+      "up": 0,
+      "down": -1
     },
     {
-      "name": "Silêncio",
-      "tier": 10,
-      "pieces": [
-        2,
-        4
-      ]
+      "name": "Fúria Imortal",
+      "up": 1,
+      "down": -1
+    },
+    {
+      "name": "Soberania dos Titãs",
+      "up": 2,
+      "down": -1
     }
-  ],
-  "legends": [
-    {
-      "name": "Thunderfury",
-      "proc": "damage"
-    },
-    {
-      "name": "Sulfuras",
-      "proc": "shield"
-    },
-    {
-      "name": "Warglaives of Azzinoth",
-      "proc": "combo"
-    },
-    {
-      "name": "Thori'dal",
-      "proc": "heal"
-    },
-    {
-      "name": "Shadowmourne",
-      "proc": "execute"
-    }
-  ],
-  "mounts": [
-    "Lince lunar",
-    "Grifo da aurora"
-  ],
-  "professions": [
-    "Mineração",
-    "Herborismo",
-    "Ferraria",
-    "Alquimia",
-    "Encantamento"
-  ],
-  "names": [
-    "Elden",
-    "Kaela",
-    "Thoren",
-    "Liora",
-    "Aren",
-    "Seren",
-    "Faelar",
-    "Nerys",
-    "Elrian",
-    "Varok",
-    "Elyra",
-    "Aster",
-    "Idris",
-    "Orin",
-    "Vesper",
-    "Galen"
-  ],
-  "title": "Azeroth Idle",
-  "monsters": [
-    "Kobolds",
-    "Javalis",
-    "Defias",
-    "Escorpiões",
-    "Gnolls",
-    "Centauros",
-    "Harpias",
-    "Tigres",
-    "Trolls Sanguescalpo",
-    "Aberrações",
-    "Espectros",
-    "Piratas",
-    "Elementais de Fogo",
-    "Ferro Negro",
-    "Flagelo",
-    "Carniçais",
-    "Dragões Negros",
-    "Dracos",
-    "Legião Ardente",
-    "Invasores",
-    "Ogros",
-    "Íncubos",
-    "Flagelo de Arthas",
-    "Lobos",
-    "Serpes"
   ]
 }

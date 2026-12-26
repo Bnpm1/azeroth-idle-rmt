@@ -32,7 +32,7 @@ try{
     const id=i+1
     db.prepare("INSERT INTO users(email,hash,role,last_ms) VALUES(?,'load',?,?)").run('u'+i,i===0?'ADMIN':'USER',Date.now())
     db.prepare('INSERT INTO wallets(user) VALUES(?)').run(id)
-    for(let j=0;j<5;j++) play(db,id,{type:'create',race:i%8,class:(i+j)%9,spec:j%3,name:'Hero'+j})
+    play(db,id,{type:'state'})
     if(i%2) db.prepare('INSERT INTO vip(user,expires_ms) VALUES(?,?)').run(id,Date.now()+day)
     return jwt.sign({sub:String(id)},secret,{expiresIn:'5m'})
   })
@@ -57,7 +57,7 @@ try{
     socket.send(JSON.stringify({type:'auth',token}))
     const [raw]=await once(socket,'message',{signal:AbortSignal.timeout(30000)})
     const result=JSON.parse(String(raw))
-    if(result.type!=='auth'||result.heroes.length!==5) throw Error('Falha de autenticação')
+    if(result.type!=='auth'||result.heroes.filter((h:{position:number|null})=>h.position!==null).length!==1) throw Error('Falha de autenticação')
     if(i<offline){
       if(result.progress.seconds!==(i%2?b.offlineHours.vip:b.offlineHours.free)*3600) throw Error('Teto incorreto')
       reconnect.push(performance.now()-start)
@@ -81,7 +81,7 @@ try{
     await delay(1000)
   }
   const metrics=await get(0,'metrics')
-  const report={users,heroes:users*5,elapsedMs:Math.round(performance.now()-start),failures,
+  const report={users,heroes:users,elapsedMs:Math.round(performance.now()-start),failures,
     http:stats(times),offline:stats(reconnect),tickInterval:stats(tickIntervals),minTicks:Math.min(...ticks),metrics}
   console.log(report)
   writeFileSync('reports/load.json',JSON.stringify(report,null,2)+'\n')

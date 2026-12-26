@@ -6,7 +6,7 @@ O build de produção foi testado no Chromium em computador e celular, com cria�
 
 ### Monte Carlo
 
-Execute `npm run simulate` para calibrar os coeficientes e gerar o [relatório de 30 dias](BALANCE_REPORT.md). Consulte o [README](README.md) para interpretar a execução e configurar o servidor. O arquivo `reports/simulation.json` é histórico e descreve a calibração de classes anterior.
+Na Fase 5, `npm run simulate` gera o [relatório de 30 dias](BALANCE_REPORT.md) e `npm run simulate:quality` mede a distribuição das notas. Consulte o [README](README.md) para configurar o servidor e migrar o banco.
 
 ### Desempenho
 

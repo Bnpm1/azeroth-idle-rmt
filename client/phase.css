@@ -2,33 +2,6 @@
 .game footer{position:fixed;z-index:4;bottom:0;inset-inline:0;border-top:1px solid #cea865}
 footer .meter{margin:0;height:10px}
 .meter.xp span{background:linear-gradient(90deg,#6741be,#a945ec,#4087fd);box-shadow:inset 0 2px 3px #ffffff52}
-.resource span{background:linear-gradient(#6ebdff,#0c4fce)}
-.resource.r0 span{background:linear-gradient(#f75441,#a01306)}
-.resource.r3 span{background:linear-gradient(#ffda30,#d28807)}
-.herald{width:44px;filter:drop-shadow(0 2px 3px #000);margin:auto}
-.versus .herald{position:absolute;top:-23px;right:4px;width:36px}
-dialog .herald{width:120px}
-.cast{position:relative;text-align:center;border:1px solid #805c31;margin-top:10px;background:#08090b;isolation:isolate;font-size:14px;text-shadow:1px 1px 1px black}
-.cast:before{content:"";position:absolute;inset:0;z-index:-1;transform-origin:left;background:linear-gradient(#efa431,#803805);animation:channel 1s linear}
-@keyframes channel{from{transform:scaleX(0)}}
-.floaters{z-index:1;position:absolute;inset:0;pointer-events:none}
-.floaters strong{position:absolute;right:23%;bottom:46%;font:700 27px var(--serif);text-shadow:1px 2px 2px black;animation:float 1.15s both}
-[data-kind="Ataque"]{color:white}
-[data-kind="Crítico"]{color:#ffdf39}
-.floaters [data-kind="Crítico"]{font-size:38px}
-[data-kind="Lendário"]{color:#ff9b33}
-.floaters [data-kind="Lendário"]{right:38%;font-size:20px}
-[data-kind="Cura"]{color:#60fa7c}
-.floaters [data-kind="Cura"]{left:21%;right:auto}
-@keyframes float{0%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:translateY(-20px) scale(1.2)}100%{opacity:0;transform:translateY(-76px)}}
-.log{margin-top:12px;height:152px;overflow:auto;background:#060810ce;padding:10px 14px;font:14px/1.7 Alegreya,sans-serif;border:1px solid #574939}
-.log time{color:#aca6a0;font-variant-numeric:tabular-nums;margin-right:8px}
-.tree{display:grid;gap:26px;max-width:620px;margin:auto;width:100%}
-.tree .panel{position:relative}
-.tree .panel+.panel:before{content:"◆";text-align:center;position:absolute;bottom:100%;left:50%;height:27px;line-height:27px;color:#ddac56;background:linear-gradient(90deg,transparent 42%,#ac8150 42% 55%,transparent 55%)}
-.itemTip{position:fixed;background:#05051cf7;border:2px solid;padding:13px;width:min(280px,95vw);z-index:9;pointer-events:none;box-shadow:0 6px 24px #000,inset 0 0 0 1px #fff2;border-radius:5px;font:14px/1.45 Arial,sans-serif;color:white}
-.itemTip strong{font-size:16px}
-.itemTip b{display:block;color:#ffd100}
 dialog{max-height:90svh;overflow:auto}
 dialog .line:first-child{margin-bottom:12px}
 dialog .panel{padding:12px}
@@ -36,13 +9,18 @@ dialog .line{flex-wrap:wrap}
 dialog select{max-width:100%}
 .game a{color:var(--gold)}
 @media(max-width:620px){
- .versus .herald{width:25px;right:1px;top:-14px}
- .floaters strong{bottom:40%;font-size:21px}
- .floaters [data-kind="Crítico"]{font-size:29px}
  .game h1{font-size:25px}
  .game h3{font-size:18px}
- .bag .row{flex-wrap:wrap}
- .bag select{max-width:100%}
  dialog{padding:15px}
 }
-@media(prefers-reduced-motion:reduce){.floaters,.cast:before{display:none}}
+.gateway{min-height:100vh;display:grid;place-items:center;background:linear-gradient(90deg,#03070e44,#03070ebb),url(/limiar.webp) center/cover}
+.gateway form.panel{width:min(92vw,420px);padding:36px;background:#101620ed;border-color:#99764a}
+.collection{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+.avatar{width:66px;flex:none;filter:drop-shadow(0 4px 5px #0009)}
+.heroes .avatar{width:44px}
+.arena{position:relative;isolation:isolate;overflow:hidden;border:1px solid #96744a;border-radius:8px;padding:20px;display:grid;align-content:space-between;gap:12px;min-height:330px;text-align:center;text-shadow:0 2px 3px black;font-weight:bold}
+.arena .avatar{display:block;width:min(145px,30vw);margin:0 auto 8px}
+.arena .line>div{width:43%;background:linear-gradient(transparent 45%,#060911c9);border-radius:8px;padding:8px}
+.ruler{position:relative;height:10px;margin:8px 0;background:linear-gradient(90deg,#826868,#c6c5bd 25%,#429c75 50%,#508bc4 70%,#a069e3 85%,#f3ab31 96%)}
+.ruler i,.ruler strong{position:absolute;width:2px;height:100%;background:#141821}
+.ruler strong{height:18px;width:4px;background:white;top:-4px;box-shadow:0 0 5px black}

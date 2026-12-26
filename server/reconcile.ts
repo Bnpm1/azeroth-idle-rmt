@@ -36,9 +36,9 @@ export function reconcile(db:DB){
         UNION ALL SELECT user,amount,0 FROM withdrawals WHERE state IN ('processing','pending'))
       SELECT w.user ref FROM wallets w LEFT JOIN obligations o USING(user)
       GROUP BY w.user HAVING w.escrow<>coalesce(sum(o.credits),0) OR w.heldGold<>coalesce(sum(o.gold),0)`)
-    inspect('auction',`SELECT a.id ref FROM auctions a JOIN inventory i ON i.id=a.item
-      WHERE a.itemVersion<>i.version OR a.seller<>i.user OR i.bound<>0 OR i.equipped IS NOT NULL
-        OR i.binding<>'BoE' OR a.seller=a.bidder OR (a.bidder IS NULL)<>(a.bid=0)`)
+    inspect('auction',`SELECT a.id ref FROM auctions a JOIN heroes i ON i.id=a.item
+      WHERE a.itemVersion<>i.version OR a.seller<>i.user OR i.locked<>0 OR i.position IS NOT NULL
+        OR json_extract(i.data,'$.species')<0 OR a.seller=a.bidder OR (a.bidder IS NULL)<>(a.bid=0)`)
     inspect('payment',`
       WITH deposits AS (SELECT json_extract(details,'$.ref') id,user,
         json_extract(details,'$.delta.credits') credits,json_extract(details,'$.delta.gems') gems

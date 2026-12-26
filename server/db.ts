@@ -1,3 +1,4 @@
+import {move,audit} from './ledger'
 import {createHash} from 'node:crypto'
 import Database from 'better-sqlite3'
 
@@ -22,29 +23,6 @@ export function openDB(file = ':memory:') {
     CREATE TABLE IF NOT EXISTS vip(user INTEGER PRIMARY KEY REFERENCES users, expires_ms INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS battle_pass(user INTEGER REFERENCES users, season INTEGER, xp INTEGER DEFAULT 0,
       premium INTEGER DEFAULT 0, claimed TEXT DEFAULT '[]', PRIMARY KEY(user,season));
-    CREATE TABLE IF NOT EXISTS heroes(
-      id INTEGER PRIMARY KEY, user INTEGER NOT NULL REFERENCES users, name TEXT NOT NULL,
-      race INTEGER NOT NULL, class INTEGER NOT NULL, spec INTEGER NOT NULL,
-      state TEXT NOT NULL CHECK(json_valid(state)), UNIQUE(user,name), UNIQUE(user,id));
-    CREATE TABLE IF NOT EXISTS inventory(
-      id INTEGER PRIMARY KEY AUTOINCREMENT, user INTEGER NOT NULL REFERENCES users,
-      data TEXT NOT NULL CHECK(json_valid(data)), slot INTEGER NOT NULL,
-      binding TEXT NOT NULL CHECK(binding IN ('BoP','BoE')), bound INTEGER NOT NULL,
-      equipped INTEGER, plus INTEGER NOT NULL DEFAULT 0 CHECK(plus BETWEEN 0 AND 15),
-      version INTEGER NOT NULL DEFAULT 0, UNIQUE(equipped,slot),
-      FOREIGN KEY(user,equipped) REFERENCES heroes(user,id),
-      CHECK(bound=1 OR (binding='BoE' AND equipped IS NULL)));
-    CREATE INDEX IF NOT EXISTS bag ON inventory(user);
-    CREATE TABLE IF NOT EXISTS zones(hero INTEGER REFERENCES heroes, zone INTEGER,
-      cleared INTEGER DEFAULT 0, PRIMARY KEY(hero,zone));
-    CREATE TABLE IF NOT EXISTS dungeons(user INTEGER REFERENCES users, instance INTEGER,
-      day INTEGER, attempts INTEGER, wins INTEGER, PRIMARY KEY(user,instance));
-    CREATE TABLE IF NOT EXISTS professions(hero INTEGER PRIMARY KEY REFERENCES heroes,
-      job INTEGER DEFAULT 0, elapsed INTEGER DEFAULT 0, ore INTEGER DEFAULT 0, herbs INTEGER DEFAULT 0,
-      dust INTEGER DEFAULT 0, scrolls INTEGER DEFAULT 0);
-    CREATE TABLE IF NOT EXISTS auctions(id INTEGER PRIMARY KEY, seller INTEGER REFERENCES users,
-      item INTEGER UNIQUE REFERENCES inventory, price INTEGER CHECK(price>0),
-      currency TEXT CHECK(currency IN ('gold','credits')), expires_ms INTEGER, version INTEGER DEFAULT 0);
     CREATE TABLE IF NOT EXISTS transaction_logs(
       id INTEGER PRIMARY KEY, user INTEGER NOT NULL REFERENCES users, at_ms INTEGER NOT NULL,
       action TEXT NOT NULL, details TEXT NOT NULL);
@@ -62,9 +40,10 @@ export function openDB(file = ':memory:') {
     }
     for(const table of ['battle_pass','vip']) add(table,'version','INTEGER NOT NULL DEFAULT 0')
     add('wallets','heldGold','INTEGER NOT NULL DEFAULT 0 CHECK(heldGold>=0)')
+    add('users','revision','INTEGER NOT NULL DEFAULT 0')
     add('users','banned','INTEGER NOT NULL DEFAULT 0')
     add('users','perks',`TEXT NOT NULL DEFAULT '{}'`)
-    add('auctions','lot','INTEGER NOT NULL DEFAULT 0')
+
     add('transaction_logs','previous',"TEXT NOT NULL DEFAULT ''")
     add('transaction_logs','hash',"TEXT NOT NULL DEFAULT ''")
     if(db.prepare("SELECT 1 FROM transaction_logs WHERE hash='' LIMIT 1").get()){
@@ -75,10 +54,50 @@ export function openDB(file = ':memory:') {
       }
       db.exec("CREATE TRIGGER immutable_update BEFORE UPDATE ON transaction_logs BEGIN SELECT RAISE(ABORT,'immutable'); END")
     }
-    add('auctions','bidder','INTEGER REFERENCES users')
-    add('auctions','bid','INTEGER NOT NULL DEFAULT 0')
-    add('auctions','buyout','INTEGER')
-    add('auctions','itemVersion','INTEGER NOT NULL DEFAULT 0')
+    const legacy=!!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='inventory'").get()
+    if(legacy){
+      for(const table of ['auctions','inventory','heroes','zones','professions','dungeons']){
+        if(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(table))
+          db.exec('ALTER TABLE '+table+' RENAME TO legacy_'+table)
+      }
+      db.exec('DROP INDEX IF EXISTS expirations')
+    }
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS hunts(user INTEGER PRIMARY KEY REFERENCES users,
+        state TEXT NOT NULL CHECK(json_valid(state)),version INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS heroes(id INTEGER PRIMARY KEY AUTOINCREMENT,user INTEGER NOT NULL REFERENCES users,
+        data TEXT NOT NULL CHECK(json_valid(data)),hp INTEGER NOT NULL CHECK(hp>=0),
+        position INTEGER CHECK(position BETWEEN 0 AND 5),locked INTEGER NOT NULL DEFAULT 0,
+        version INTEGER NOT NULL DEFAULT 0,UNIQUE(user,position));
+      CREATE INDEX IF NOT EXISTS box ON heroes(user);
+      CREATE UNIQUE INDEX IF NOT EXISTS recruit ON heroes(user) WHERE json_extract(data,'$.species')=-1;
+      CREATE TRIGGER IF NOT EXISTS permanent BEFORE UPDATE OF data ON heroes
+        BEGIN SELECT RAISE(ABORT,'immutable'); END;
+      CREATE TRIGGER IF NOT EXISTS collection_insert AFTER INSERT ON heroes
+        BEGIN UPDATE users SET revision=revision+1 WHERE id=NEW.user; END;
+      CREATE TRIGGER IF NOT EXISTS collection_update AFTER UPDATE OF version,user ON heroes
+        BEGIN UPDATE users SET revision=revision+1 WHERE id IN (OLD.user,NEW.user); END;
+      CREATE TRIGGER IF NOT EXISTS collection_delete AFTER DELETE ON heroes
+        BEGIN UPDATE users SET revision=revision+1 WHERE id=OLD.user; END;
+      CREATE TABLE IF NOT EXISTS auctions(id INTEGER PRIMARY KEY,seller INTEGER REFERENCES users,
+        item INTEGER UNIQUE REFERENCES heroes,price INTEGER CHECK(price>0),
+        currency TEXT CHECK(currency IN ('gold','credits')),expires_ms INTEGER,version INTEGER DEFAULT 0,
+        lot INTEGER DEFAULT 0,bidder INTEGER REFERENCES users,bid INTEGER DEFAULT 0,buyout INTEGER,itemVersion INTEGER DEFAULT 0);
+    `)
+    if(legacy){
+      add('legacy_auctions','lot','INTEGER DEFAULT 0')
+      add('legacy_auctions','bidder','INTEGER REFERENCES users')
+      add('legacy_auctions','bid','INTEGER DEFAULT 0')
+      add('legacy_auctions','buyout','INTEGER')
+      db.exec(`INSERT INTO auctions(id,seller,price,currency,expires_ms,version,lot,bidder,bid,buyout)
+        SELECT id,seller,price,currency,expires_ms,version,lot,bidder,bid,buyout FROM legacy_auctions WHERE lot>0`)
+      for(const a of db.prepare<[],{id:number,seller:number,bidder:number|null,bid:number,currency:string}>(
+        'SELECT * FROM legacy_auctions WHERE lot=0').all()){
+        if(a.bidder)move(db,a.bidder,a.currency==='gold'?{heldGold:-a.bid,gold:a.bid}:{escrow:-a.bid,credits:a.bid},'release',a.id)
+        audit(db,a.seller,'legacy_cancel',{id:a.id})
+      }
+      db.prepare('UPDATE users SET last_ms=?').run(Date.now())
+    }
     db.exec(`
       CREATE TABLE IF NOT EXISTS holds(id INTEGER PRIMARY KEY,user INTEGER REFERENCES users,amount INTEGER,until INTEGER);
       CREATE INDEX IF NOT EXISTS maturity ON holds(until);

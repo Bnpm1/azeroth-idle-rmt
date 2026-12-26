@@ -1,6 +1,7 @@
+import {matches,type Filters} from '../../shared/filters'
 import {z} from 'zod'
 import type {DB} from '../db'
-import {b,c,type Gear} from '../combat'
+import {b,c,type Soul} from '../combat'
 import {audit,check,move,policy} from '../ledger'
 
 export const index=z.number().int().nonnegative().safe()
@@ -16,13 +17,14 @@ export const auctionActions=[
 type Request=z.infer<typeof auctionActions[number]>
 type Auction={lot:number,id:number,seller:number,item:number,itemVersion:number,price:number,buyout:number|null,
   currency:'gold'|'credits',expires_ms:number,version:number,bidder:number|null,bid:number}
-type Offer=Auction & {data:string,slot:number,plus:number}
+type Offer=Auction & {data:string}
 const stale='Oferta alterada ou encerrada. Atualize a lista.'
 
-export function offers(db:DB){
-  return db.prepare<[],Offer>(`SELECT a.*,coalesce(i.slot,-1) slot,i.data,coalesce(i.plus,0) plus FROM auctions a
-    LEFT JOIN inventory i ON i.id=a.item ORDER BY a.expires_ms,a.id`).all()
-    .map(o=>({...o,data:o.lot?{name:c.commerce.lot+' '+o.lot,stats:[],tier:0,legend:-1,rarity:3}:JSON.parse(o.data) as Gear}))
+export function offers(db:DB,f:Filters={}){
+  return db.prepare<[],Offer>(`SELECT a.*,i.data FROM auctions a
+    LEFT JOIN heroes i ON i.id=a.item ORDER BY a.expires_ms,a.id`).all()
+    .map(o=>({...o,data:o.lot?null:JSON.parse(o.data) as Soul}))
+    .filter(o=>matches(o.data,f))
 }
 
 function reserve(db:DB,a:Auction,user:number,amount:number){
@@ -39,8 +41,8 @@ function close(db:DB,a:Auction,reason:'sale'|'cancel'|'expired'){
   if(a.lot){
     move(db,a.seller,{heldGold:-a.lot},'lot_close',a.id)
     move(db,owner,{gold:a.lot},'lot_delivery',a.id)
-  }else check(db.prepare(`UPDATE inventory SET user=?,version=version+1 WHERE id=? AND user=? AND version=?
-    AND bound=0 AND binding='BoE' AND equipped IS NULL`).run(owner,a.item,a.seller,a.itemVersion).changes,stale)
+  }else check(db.prepare(`UPDATE heroes SET user=?,version=version+1 WHERE id=? AND user=? AND version=?
+    AND locked=0 AND json_extract(data,'$.species')>=0 AND position IS NULL`).run(owner,a.item,a.seller,a.itemVersion).changes,stale)
   const vip=db.prepare('SELECT 1 FROM vip WHERE user=? AND expires_ms>?').get(a.seller,Date.now())
   const fee=auctionFee(a.bid,a.currency==='credits',!!vip)
   if(a.bidder!==null){
@@ -51,7 +53,7 @@ function close(db:DB,a:Auction,reason:'sale'|'cancel'|'expired'){
       move(db,a.seller,{escrow:a.bid-fee},'proceeds',a.id)
     }else move(db,a.seller,{gold:a.bid-fee},'proceeds',a.id)
   }
-  const name=a.lot?c.commerce.lot+' '+a.lot:db.prepare("SELECT json_extract(data,'$.name') FROM inventory WHERE id=?").pluck().get(a.item)
+  const name=a.lot?c.commerce.lot+' '+a.lot:db.prepare("SELECT json_extract(data,'$.name') FROM heroes WHERE id=?").pluck().get(a.item)
   audit(db,a.seller,reason,{name,id:a.id,item:a.item,buyer:a.bidder,currency:a.currency,price:a.bid,fee})
 }
 export function expire(db:DB){
@@ -67,16 +69,9 @@ export function expire(db:DB){
 }
 
 function bounds(db:DB,item:number,currency:string){
-  const i=db.prepare<[number],{slot:number,r:number,plus:number}>(
-    "SELECT slot,json_extract(data,'$.rarity') r,plus FROM inventory WHERE id=?").get(item)
-  check(i)
-  if(currency==='gold'){
-    check(i.slot!==-1)
-    return [1,policy.goldLimitByRarity[i.r]*(1+i.plus)]
-  }
-  check(i.slot===-1?i.r===3:i.slot>=0&&[4,5].includes(i.r),'Exige montaria rara ou BoE épico/lendário')
-  const range=i.slot===-1?policy.bounds.mount:i.r===5?policy.bounds.legend:policy.bounds.epic
-  return range.map(n=>n*(1+i.plus))
+  const rarity=db.prepare("SELECT json_extract(data,'$.rarity') FROM heroes WHERE id=?").pluck().get(item)
+  check(typeof rarity==='number')
+  return currency==='gold'?[1,policy.goldLimitByRarity[rarity]]:policy.heroCredits
 }
 
 export function trade(db:DB,user:number,x:Request,now:number){
@@ -97,10 +92,10 @@ export function trade(db:DB,user:number,x:Request,now:number){
     check(!x.buyout||x.buyout>=x.price,'Compra imediata abaixo do lance mínimo')
     check(db.prepare<[number],{n:number}>('SELECT COUNT(*) n FROM auctions WHERE seller=?')
       .get(user)!.n<policy.maxListings,'Limite de anúncios atingido')
-    check(db.prepare(`UPDATE inventory SET version=version+1 WHERE id=? AND user=? AND version=?
-      AND bound=0 AND binding='BoE' AND equipped IS NULL AND NOT EXISTS
-      (SELECT 1 FROM auctions WHERE item=inventory.id)`).run(x.item,user,x.version).changes,
-      'Item vinculado, anunciado ou desatualizado')
+    check(db.prepare(`UPDATE heroes SET version=version+1 WHERE id=? AND user=? AND version=?
+      AND locked=0 AND json_extract(data,'$.species')>=0 AND position IS NULL AND NOT EXISTS
+      (SELECT 1 FROM auctions WHERE item=heroes.id)`).run(x.item,user,x.version).changes,
+      'Herói ativo, protegido, anunciado ou desatualizado')
     // Log IDs are never reused, including when the last listing closes.
     const id=audit(db,user,'list',x)
     db.prepare(`INSERT INTO auctions(id,seller,item,itemVersion,price,buyout,currency,expires_ms)

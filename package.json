@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "simulate": "tsx scripts/simulate-and-balance.ts",
+    "simulate:quality": "tsx scripts/quality.ts",
     "load": "tsx scripts/load.ts",
     "reconcile": "tsx scripts/reconcile.ts",
     "backup": "tsx scripts/backup.ts",

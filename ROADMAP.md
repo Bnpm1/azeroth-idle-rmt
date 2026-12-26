@@ -1,5 +1,17 @@
 # Azeroth Idle
 
+## Fase 5 · Coleção de heróis
+
+- [x] Migrar as contas e substituir equipamentos por caçada, Box, auto-poções e orbes.
+- [x] Integrar 92 espécies originais em 23 mapas, quatro pilares, cores astrais e Templo dos Titãs.
+- [x] Validar progressão de 1 a 80, mercado de heróis, escrow, passe e VIP.
+- [x] Recalibrar poções, orbes e Templo com 300 trajetórias de 30 dias e [comparar os preços e a rota de espera](reports/phase5-prices.md).
+- [x] Recalibrar a curva de XP com metas da Fase 4 e [comparar 300 jogadores com e sem Templo em 30 dias](BALANCE_REPORT.md).
+- [x] Substituir o corte diário de XP por redução linear, mostrar a taxa do próximo abate e repetir a simulação com e sem Templo.
+- [ ] Conferir com dados reais a velocidade de progressão e a frequência de rituais antes do nível máximo.
+
+## Histórico
+
 - [x] **Geração de tiles.** `npm run tileset` converte imagens de `client/public/sprites` e `public/sprites` em PNGs de 48×48 e atlas em `client/public/assets`. O mapa também é salvo em `public/assets/tileset.json`. O script usa os nomes dos arquivos e três aliases locais para preservar os nomes publicados, sem acessar o catálogo.
 - [x] **Fase 1 — Fundação e motor.** Catálogo compartilhado, balanceamento em JSON, SQLite com WAL, JWT, Warband, combate online e offline, instâncias, loot, profissões, encantamento, API REST e WebSocket, cliente mínimo e testes.
 - [x] **Fase 2 — Cliente jogável.** Cadastro e login, Warband, seleção de facção e raça, mapas, combate idle, instâncias, inventário, talentos, profissões e resumo offline em React com REST e WebSocket.
@@ -13,7 +25,7 @@ A fase 2 usa ilustrações e chefes originais com a nomenclatura de raças, clas
 
 - [x] Redistribuir a queima de ouro entre reparos, encantamentos e profissões e testar a participação de cada despesa nos dias 1–30 e 15–30.
 
-- [x] Simular 30 dias com 210 F2P, 60 VIP e 30 Whales, validar os KPIs e gerar [BALANCE_REPORT.md](BALANCE_REPORT.md).
+- [x] Simular 30 dias com 210 F2P, 60 VIP e 30 Whales, validar os KPIs e gerar o [relatório histórico](reports/phase4-balance.md).
 - [x] Validar por HTTP o cadastro, o combate, a venda de um drop BoE, a custódia, o rake, o VIP, o passe e a leitura administrativa.
 - [x] Documentar comandos, conta de demonstração e configuração dos provedores.
 - [x] Teste de carga local e disputa por item em conexões WAL independentes.

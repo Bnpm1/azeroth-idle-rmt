@@ -10,8 +10,8 @@ import {reconcile} from '../server/reconcile'
 import {api} from '../server/api'
 import {play} from '../server/game'
 import {economy} from '../server/economy'
-import {gear,initial,attributes,b,strike} from '../server/combat'
-import {World} from '../server/world'
+import {soul,c} from '../server/combat'
+import {addHero} from '../server/world'
 import {Quotas} from '../server/operations'
 import {move} from '../server/ledger'
 
@@ -21,7 +21,7 @@ beforeEach(()=>{
   for(let id=1;id<=2;id++){
     db.prepare("INSERT INTO users(email,hash,last_ms) VALUES(?,'seed',?)").run('account'+id,Date.now())
     db.prepare('INSERT INTO wallets(user) VALUES(?)').run(id)
-    play(db,id,{type:'create',name:'Eli',race:0,class:0,spec:1})
+    play(db,id,{type:'state'})
   }
 })
 afterEach(()=>{db.close();vi.unstubAllEnvs();vi.restoreAllMocks()})
@@ -53,19 +53,11 @@ it('valida a origem e limita requisições sem retornar pilhas de erro',async()=
   expect(()=>limiter.take('other',1)).not.toThrow()
 })
 
-it('mantém o dano de curadores em grupo separado do ajuste solo',()=>{
-  const hero={id:1,user:1,name:'Eli',race:0,class:4,spec:0,state:initial(0)}
-  const fighter=()=>({s:initial(0),a:attributes(hero,[])})
-  vi.spyOn(Math,'random').mockReturnValue(.99)
-  const solo=strike(fighter(),fighter(),1,true)
-  const raid=strike(fighter(),fighter(),1,false)
-  expect(solo/raid).toBeCloseTo(b.soloHealerDamage/b.healerDamage)
-})
 it('concilia ganhos, reservas, lances e vendas e detecta divergências',async()=>{
   db.exec('UPDATE users SET last_ms=last_ms-600000')
   play(db,1,{type:'state'})
   play(db,2,{type:'state'})
-  const item=new World(db,1,Date.now()).add(gear(10,2))
+  const item=addHero(db,1,soul(2))
   const send=(user:number,action:string,data:object)=>economy(db,user,{action,key:randomUUID(),...data})
   const listed=await send(1,'list',{item,version:0,currency:'gold',price:1,buyout:2})
   if(!('id' in listed)) throw Error()
@@ -86,7 +78,7 @@ it('restaura uma cópia independente e preserva a carteira e o histórico',async
     const copy=openDB(file)
     try{
       expect(reconcile(copy)).toEqual(reconcile(db))
-      expect(play(copy,1,{type:'state'}).heroes[0].name).toBe('Eli')
+      expect(play(copy,1,{type:'state'}).heroes[0].data.name).toBe(c.starter)
       expect(()=>copy.exec('DELETE FROM transaction_logs')).toThrow()
     }finally{copy.close()}
   }finally{rmSync(dir,{recursive:true})}

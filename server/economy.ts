@@ -1,3 +1,4 @@
+import {filters,type Filters} from '../shared/filters'
 import {isDemo} from './seed'
 import {extras,extra,perks,grant,missions} from './perks'
 import {createHash} from 'node:crypto'
@@ -44,7 +45,7 @@ function review(db:DB,user:number,x:Extract<Command,{action:'review'}>){
 
 function execute(db:DB,user:number,x:Command,now:number){
   switch(x.action){
-    case 'shop':case 'filter':case 'use':case 'redeem':return extra(db,user,x,now)
+    case 'shop':case 'use':case 'redeem':return extra(db,user,x)
     case 'withdraw':{
       const gross=Math.floor(x.amount*policy.centsPerCredit/policy.unitsPerCredit)
       const cents=Math.floor(gross*Math.round((1-policy.withdrawFee)*10000)/10000)
@@ -98,7 +99,7 @@ function execute(db:DB,user:number,x:Command,now:number){
   }
 }
 
-function snapshot(db:DB,user:number,g?:Gateway){
+function snapshot(db:DB,user:number,g?:Gateway,f:Filters={}){
   const now=Date.now(),season=seasonAt(now),p=getPass(db,user,season)
   const admin=isAdmin(db,user)
   const queue=admin?db.prepare<[],Withdrawal>(
@@ -116,7 +117,7 @@ function snapshot(db:DB,user:number,g?:Gateway){
     perks:perks(db,user),missions:missions(perks(db,user),now),
     providers:[...(g?['stripe']:[]),...(process.env.MP_TOKEN&&process.env.MP_WEBHOOK_SECRET?['mp']:[]),
       ...(process.env.ASAAS_KEY&&process.env.ASAAS_WEBHOOK_TOKEN&&process.env['ASAAS_CUSTOMER_'+user]?['asaas']:[])],
-    user,admin,queue,now,wallet:{...wallet(db,user),...db.prepare<[number],{available_balance:number,escrow_balance:number}>('SELECT available_balance,escrow_balance FROM rmt_wallets WHERE user=?').get(user)!},vip:vip(db,user),offers:offers(db),paymentsEnabled:!!g,
+    user,admin,queue,now,wallet:{...wallet(db,user),...db.prepare<[number],{available_balance:number,escrow_balance:number}>('SELECT available_balance,escrow_balance FROM rmt_wallets WHERE user=?').get(user)!},vip:vip(db,user),offers:offers(db,f),paymentsEnabled:!!g,
     pass:{...p,claimed:JSON.parse(p.claimed) as string[],ends:(season+1)*seasonMs},
     orders:db.prepare<[number],Omit<Order,'url'|'session'>>(`SELECT id,user,cents,credits,gems,provider,state,version,created
       FROM payments WHERE user=? ORDER BY created DESC LIMIT 30`).all(user),
@@ -129,7 +130,7 @@ export type Economy=ReturnType<typeof snapshot>
 export async function economy(db:DB,user:number,body:unknown,g?:Gateway){
   const base=z.object({action:z.string(),key:z.string().uuid().optional()}).parse(body)
   expire(db)
-  if(base.action==='view') return db.transaction(()=>snapshot(db,user,g))()
+  if(base.action==='view') return db.transaction(()=>snapshot(db,user,g,z.object({filters:filters.optional()}).parse(body).filters))()
   if(base.action==='resume'){
     check(g,'Pagamentos indisponíveis')
     return checkout(db,user,z.object({id:z.string().uuid()}).parse(body).id,g)
@@ -140,7 +141,7 @@ export async function economy(db:DB,user:number,body:unknown,g?:Gateway){
   if(x.action==='checkout') check(g,'Pagamentos indisponíveis')
   const payload=createHash('sha256').update(JSON.stringify(x)).digest('hex')
   const now=Date.now()
-  if(['claim','premium','vip','elite','use','filter'].includes(x.action)) db.transaction(()=>new World(db,user,now).settle()).immediate()
+  if(['claim','premium','vip','elite','use'].includes(x.action)) db.transaction(()=>new World(db,user,now).settle()).immediate()
   const result=db.transaction(()=>{
     const existing=db.prepare<[number,string],{payload:string,response:string}>(
       'SELECT payload,response FROM requests WHERE user=? AND key=?').get(user,key)

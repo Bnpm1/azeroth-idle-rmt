@@ -1,12 +1,10 @@
 import {createRoot} from 'react-dom/client'
 import {useRealm} from './store'
 import {Admin} from './Admin'
-import {Replay} from './Battle'
-import {Plus,LogOut,Coins,Gem,CircleDollarSign,Crown,Clock} from 'lucide-react'
-import {b,c,fmt,role,useSession,type Live,type Summary} from './session'
-import {Portrait,Modal,Meter} from './ui'
-import {Combat,Maps,Instances,Talents,Jobs,type Page} from './Adventure'
-import {Inventory} from './Inventory'
+import {LogOut,Coins,Gem,CircleDollarSign,Crown,Clock} from 'lucide-react'
+import {b,c,fmt,useSession,type Live,type Summary} from './session'
+import {Modal,Meter} from './ui'
+import {Combat,Maps,Box,Shop,Temple,Avatar,type Page} from './Adventure'
 import Create from './Create'
 import {Market,Pass,Wallet,VIP} from './Economy'
 import {Glyph} from './Glyph'
@@ -14,12 +12,12 @@ import './style.css'
 import './realm.css'
 import './phase.css'
 
-const pages={Combate:Combat,Mapas:Maps,'Instâncias':Instances,'Inventário':Inventory,Talentos:Talents,'Profissões':Jobs,Mercado:Market,Passe:Pass,Carteira:Wallet,VIP}
-const icons=['crossed-swords','compass','castle-emblem','vest','rune-stone','anvil','gavel','trophy','gold-bar','sun-symbol']
+const pages={Combate:Combat,Mapas:Maps,Box,Alquimia:Shop,Templo:Temple,Mercado:Market,Passe:Pass,Carteira:Wallet,VIP}
+const icons=['crossed-swords','compass','castle-emblem','droplet','rune-stone','gavel','trophy','gold-bar','sun-symbol']
 function Game({live:t}:{live:Live}){
   const {page,go}=useRealm()
-  const Panel=pages[page],w=t.game.wallet,h=t.hero
-  return <div className="game" data-faction={c.races[h.race].faction}>
+  const Panel=pages[page],w=t.game.wallet,h=t.hero,s=t.game.state,team=t.game.heroes.filter(v=>v.position!==null)
+  return <div className="game">
     <header><div className="line">
       <div className="wordmark"><Glyph name="dragon"/>{c.title}</div>
       <div className="row wallet">
@@ -31,30 +29,27 @@ function Game({live:t}:{live:Live}){
     </div></header>
     <div className="layout">
       <aside>
-        <div className="line"><h3><Crown size={21}/> Warband</h3><small>{t.game.heroes.length} / {t.game.capacity}</small></div>
-        <div className="heroes">{t.game.heroes.map(v=>
-          <button key={v.id} aria-pressed={v.id===h.id} onClick={()=>{t.select(v.id);t.setReport('')}}>
-            <Portrait id={v.race}/><div><strong>{v.name} · {v.state.level}</strong>
-              <small>{c.classes[v.class].name} · {role(v.spec.role)}</small><Meter value={v.state.hp} max={v.hp} color="green"/></div>
+        <div className="line"><h3><Crown size={21}/> Warband</h3><small>{team.length} / 6</small></div>
+        <div className="heroes">{team.map(v=>
+          <button key={v.id} aria-pressed={v.id===h.id} onClick={()=>{t.select(v.id)}}>
+            <Avatar species={v.data.species} shiny={v.data.shiny}/><div><strong>{v.data.name}</strong>
+              <small>P{v.data.p} · {v.data.score.toFixed(2)} · {v.hp} HP</small><Meter value={v.hp} max={v.stats[0]} color="green"/></div>
           </button>)}
-          {t.game.heroes.length<t.game.capacity&&<button onClick={()=>t.setCreating(true)}><Plus size={17}/>Novo herói</button>}
         </div>
         {t.game.admin&&<a href="/admin" className="link">Administração</a>}
         <nav>{(Object.keys(pages) as Page[]).map((name,i)=>{
-          return <button key={name} aria-current={page===name?'page':undefined} onClick={()=>{go(name);t.setReport('')}}><Glyph name={icons[i]}/>{name}</button>
+          return <button key={name} aria-current={page===name?'page':undefined} onClick={()=>{go(name)}}><Glyph name={icons[i]}/>{name}</button>
         })}</nav>
       </aside>
       <main>
-        <div className="line page"><div><span className="eyebrow">{h.name} · {h.spec.name}</span><h1>{page}</h1></div>
+        <div className="line page"><div><span className="eyebrow">{c.zones[s.zone].name} · Nv. {s.level}</span><h1>{page}</h1></div>
           <small className={t.online?'connected':''}>{t.online?'● Online':'Reconectando…'}</small>
         </div>
         {(t.game.events.xp>1||t.game.events.drops>1)&&<p className="ornament">Evento · XP ×{t.game.events.xp} · Drop ×{t.game.events.drops}</p>}
-        {t.report&&<div className="line panel" role="status">{t.report}<button onClick={()=>t.setReport('')}>Fechar</button></div>}
-        <fieldset disabled={!t.online||t.busy}><Panel key={h.id} live={t} go={go}/></fieldset>
+        <fieldset disabled={!t.online||t.busy}><Panel live={t} go={go}/></fieldset>
       </main>
     </div>
-    <footer title={fmt(h.state.xp)+' / '+fmt(h.nextXp)+' XP'}><Meter value={h.state.level>=c.zones[h.state.zone].max?h.nextXp:h.state.xp} max={h.nextXp} color="xp"/></footer>
-    <Replay done={t.setReport}/>
+    <footer title={t.game.nextXp?fmt(s.xp)+' / '+fmt(t.game.nextXp)+' XP':'Nível máximo'}><Meter value={t.game.nextXp?s.xp:1} max={t.game.nextXp||1} color="xp"/></footer>
   </div>
 }
 
@@ -62,13 +57,9 @@ function Recap({data,close}:{data:Summary,close:()=>void}){
   const n=data.seconds
   return <Modal title="Progresso offline" close={close}>
     <p>Ausência de {fmt(data.elapsed)} s · {Math.floor(n/3600)}h {Math.floor(n/60)%60}min {n%60}s de progresso · Limite de {data.cap/3600}h</p>
-    <div className="stack"><h3>+{fmt(data.gold)} ouro · {fmt(data.drops)} itens</h3>
-      {data.changes.map(v=><div className="panel" key={v.id}>
-        <div className="line"><b>{v.name}</b><span>{fmt(v.kills)} abates</span></div>
-        <b>+{fmt(v.gainedXP)} XP</b><small>Nv. {v.level} ({v.xp} XP) → Nv. {v.finalLevel} ({v.finalXp} XP)</small>
-        <small>{[v.ore,v.herbs,v.dust,v.scrolls].map((x,i)=>x?(x>0?'+':'')+fmt(x)+' '+['minério','ervas','pó','pergaminhos'][i]:'').filter(Boolean).join(' · ')}</small>
-      </div>)}
-      {data.loot.map(([name,count])=><small key={name}>{count} × {name}</small>)}
+    <div className="stack"><h3>+{fmt(data.gold)} ouro · {fmt(data.drops)} capturas</h3>
+      <p>{data.kills} abates · +{data.gainedXP} XP · {data.wipes} recuos</p>
+      <p>{data.potions} poções e {data.attempts} orbes consumidos</p>
       {n===data.cap&&data.cap===b.offlineHours.free*3600&&<button className="link" onClick={()=>{useRealm.getState().go('VIP');close()}}>Limite atingido · Conheça o VIP de {b.offlineHours.vip}h</button>}
       <button className="primary" onClick={close}>Continuar aventura</button></div>
   </Modal>
@@ -79,7 +70,7 @@ function App(){
   return <>
     {t.token&&!t.game?<main className="waiting"><h2>Conectando à Warband…</h2><button onClick={t.logout}>Voltar</button></main>:
       t.game&&location.pathname.replace(/\/$/,'')==='/admin'?<Admin session={t}/>:
-      !t.hero||t.creating?<Create session={t}/>:<Game live={t as Live}/>}
+      !t.hero?<Create session={t}/>:<Game live={t as Live}/>}
     {t.summary&&t.game&&location.pathname==='/'&&<Recap data={t.summary} close={()=>t.setSummary(undefined)}/>}
     {t.notice&&<button className="toast" role="status" onClick={()=>t.setNotice('')}>{t.notice}</button>}
   </>
