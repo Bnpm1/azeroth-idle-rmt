@@ -6,7 +6,7 @@ export const pick = <T>(list:T[]) => list[Math.floor(Math.random()*list.length)]
 export const curve = (pair:number[], level:number) => pair[0]+pair[1]*level
 
 export function initial(zone:number){
-  return {zone,level:1,xp:0,rep:0,hp:curve(b.hp,1),shield:0,enemy:0,mob:'',kills:0,
+  return {training:0,durability:b.economy.durability,delay:0,zone,level:1,xp:0,rep:0,hp:curve(b.hp,1),shield:0,enemy:0,mob:'',kills:0,
     pity:0,talents:[0,0,0],rotation:0,charge:0,buff:0,rest:0,skill:'',proc:''}
 }
 export type State = ReturnType<typeof initial>
@@ -50,7 +50,7 @@ export function attributes(h:Hero,items:Item[]){
   })
   const [str,agi,int,sta,crit,haste,armor]=stats
   const hp=Math.round((curve(b.hp,s.level)+sta*b.staminaHp)*(1+s.talents[1]*b.talentHealth+passive('health')))
-  const power=(curve(b.attack,s.level)+(spec.magic?int:str+agi))*
+  const power=(1+(s.training??0)*b.economy.trainingBonus)*(s.durability===0?b.economy.brokenPower:1)*(curve(b.attack,s.level)+(spec.magic?int:str+agi))*
     (1+bonus+s.talents[0]*b.talentPower+(spec.magic?0:passive('physical')))
   return {spec,hp,power,stats,gearScore:Math.round(stats.reduce((x,y)=>x+y,0)),proc,
     crit:b.crit+crit*b.rating+s.talents[2]*b.talentCrit+(spec.magic?passive('spellCrit'):0),

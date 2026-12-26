@@ -1,4 +1,5 @@
 {
+  "commerce":{"pass":"Crônicas de Azeroth","vip":"Bênção dos Titãs","title":"Guardião das Crônicas","lot":"Cofre de ouro","ore":"Minério","herbs":"Ervas","potion":"Poção","dust":"Pó encantado"},
   "factions": [
     {
       "name": "Aliança",

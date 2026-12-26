@@ -27,3 +27,11 @@ Consulte o [relatório e guia de operação](RELEASE.md).
 - [x] Fontes e ícones locais com [créditos e referências](VISUAL.md).
 
 - [ ] Fazer a revisão visual final com o usuário antes de fechar a versão.
+
+## Fase 2 comercial · integração sobre 65f1fc4
+
+- [x] Mercados separados, lotes de ouro, custódia de 24h e taxas por moeda e VIP.
+- [x] Passe de 50 níveis, Elite, metas diárias e semanais, loja e automação VIP.
+- [x] Auditoria SHA-256, conciliação, cupons, eventos e revisão administrativa.
+- [x] Disputas WAL com 20 conexões, reenvios HMAC e validação local dos adaptadores Pix.
+- [ ] Homologar Mercado Pago, Asaas e Stripe com contas de teste antes de liberar dinheiro real. O pagamento de saques continua manual.

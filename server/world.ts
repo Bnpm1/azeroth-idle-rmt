@@ -1,13 +1,18 @@
+import {missions,perks,store,type Perks} from './perks'
 import type {DB} from './db'
 import {attributes,b,c,curve,gear,heal,pick,receive,strike,type Hero,type Item} from './combat'
 
-import {check,getPass,savePass,policy,seasonAt,type Wallet} from './ledger'
+import {audit,check,getPass,savePass,policy,seasonAt,type Wallet} from './ledger'
 export {check,RuleError} from './ledger'
 type Job={hero:number,job:number,elapsed:number,ore:number,herbs:number,dust:number,scrolls:number}
 type StoredHero=Omit<Hero,'state'>&{state:string}
 type StoredItem=Omit<Item,'data'>&{data:string}
 
 export class World {
+  perks:Perks
+  vip:boolean
+  events:{xp:number,drops:number}
+  bagCount:number
   heroes:Hero[]
   equipped:Item[]
   wallet:Wallet
@@ -16,6 +21,10 @@ export class World {
   drops=0
   gold=0
   constructor(readonly db:DB,readonly user:number,readonly now:number){
+    this.perks=perks(db,user)
+    this.vip=!!db.prepare('SELECT 1 FROM vip WHERE user=? AND expires_ms>?').get(user,now)
+    this.events=db.prepare<[],{xp:number,drops:number}>('SELECT * FROM events').get()!
+    this.bagCount=Number(db.prepare('SELECT count(*) FROM inventory WHERE user=?').pluck().get(user))
     this.heroes=db.prepare<[number],StoredHero>('SELECT * FROM heroes WHERE user=?').all(user)
       .map(h=>({...h,state:JSON.parse(h.state)}))
     this.equipped=this.items('AND equipped IS NOT NULL')
@@ -31,25 +40,37 @@ export class World {
   }
   job(h:Hero){return this.jobs.find(j=>j.hero===h.id)!}
   log(action:string,details:unknown){
-    this.db.prepare('INSERT INTO transaction_logs(user,at_ms,action,details) VALUES(?,?,?,?)')
-      .run(this.user,this.now,action,JSON.stringify(details))
+    audit(this.db,this.user,action,details)
   }
   add(item:ReturnType<typeof gear>,bound=false){
+    this.bagCount++
     this.drops++
     return Number(this.db.prepare('INSERT INTO inventory(user,data,slot,binding,bound) VALUES(?,?,?,?,?)')
       .run(this.user,JSON.stringify(item.data),item.slot,bound?'BoP':'BoE',Number(bound)).lastInsertRowid)
   }
-  loot(s:Hero['state'],level:number){
+  loot(h:Hero,level:number){
+    const s=h.state
+    const collect=(item:ReturnType<typeof gear>)=>{
+      const p=this.perks,score=item.data.stats.reduce((a,v)=>a+v,0)
+      const filter=this.vip&&p.mode!=='keep'&&item.data.rarity<=p.rarity&&score<=p.score
+      if(item.slot>=0&&item.data.rarity<5&&(filter||this.bagCount>=policy.bag+p.bag)){
+        if(filter?p.mode==='salvage':p.pet)this.job(h).dust++
+        else this.gold+=b.scrapGold
+      }else this.add(item)
+    }
     if(++s.pity>=b.pity || Math.random()<b.legendRate){
       s.pity=0
-      this.add(gear(level,5,0,Math.floor(Math.random()*c.legends.length)))
+      collect(gear(level,5,0,Math.floor(Math.random()*c.legends.length)))
     } else if(Math.random()<b.mountRate){
-      this.add({slot:-1,data:{name:pick(c.mounts),rarity:3,tier:0,legend:-1,stats:[]}})
+      collect({slot:-1,data:{name:pick(c.mounts),rarity:3,tier:0,legend:-1,stats:[]}})
     } else if(Math.random()<b.dropRate){
       let roll=Math.random()*b.rarityWeights.reduce((v,w)=>v+w,0)
       const rarity=b.rarityWeights.findIndex(w=>(roll-=w)<0)
-      if(rarity<=0) this.gold+=b.scrapGold
-      else this.add(gear(level,rarity,rarity===4?Math.ceil(level*c.sets.length/b.levelCap):0))
+      if(rarity<=0){
+        if(this.perks.pet)this.job(h).dust++
+        else this.gold+=b.scrapGold
+      }
+      else collect(gear(level,rarity,rarity===4?Math.ceil(level*c.sets.length/b.levelCap):0))
     }
   }
   work(h:Hero,j:Job,f:ReturnType<World['fighter']>){
@@ -78,6 +99,10 @@ export class World {
   }
   advance(h:Hero,seconds:number,start=this.now-seconds*1000){
     const s=h.state,z=c.zones[s.zone],j=this.job(h)
+    const history=this.db.prepare<[number,number],{at:number,xp:number,drops:number}>(
+      'SELECT * FROM event_history WHERE at>? AND at<=? ORDER BY at').all(start,this.now)
+    let event=history.length?this.db.prepare<[number],{xp:number,drops:number}>(
+      'SELECT * FROM event_history WHERE at<=? ORDER BY at DESC LIMIT 1').get(start)??{xp:1,drops:1}:this.events
     let f=this.fighter(h)
     s.hp=Math.min(s.hp,f.a.hp)
     for(let t=0;t<seconds;t++){
@@ -90,6 +115,7 @@ export class World {
         if(!--s.rest) s.hp=f.a.hp
         continue
       }
+      if(s.delay>=1&&!this.perks.mount){s.delay--;continue}
       const level=Math.min(z.max,s.level)
       const hp=curve(b.mobHp,level)
       if(!s.enemy){
@@ -106,13 +132,23 @@ export class World {
         continue
       }
       s.kills++
-      const season=seasonAt(start+(t+1)*1000)
+      s.delay=this.perks.mount?0:(s.delay??0)+policy.delay
+      if(s.kills%policy.wearEvery===0){
+        s.durability=Math.max(0,(s.durability??policy.durability)-1)
+        if(!s.durability)f=this.fighter(h)
+      }
+      const time=start+(t+1)*1000,season=seasonAt(time)
+      while(history.length&&history[0].at<=time)event=history.shift()!
+      for(const m of missions(this.perks,time)){
+        this.perks.missions[m.key]=m.count+1
+        if(m.targets.includes(m.count+1))this.points.set(season,(this.points.get(season)??0)+policy.missionXP)
+      }
       this.points.set(season,(this.points.get(season)??0)+policy.killPoints)
       this.gold+=curve(b.goldKill,level)
       s.rep+=Math.round(b.repKill*f.a.rep)
-      this.loot(s,level)
+      for(let i=0;i<event.drops;i++)this.loot(h,level)
       if(s.level<z.max){
-        s.xp+=Math.round(curve(b.xpKill,level)*f.a.xp)
+        s.xp+=Math.round(curve(b.xpKill,level)*f.a.xp*event.xp*(time<this.perks.boost?1+policy.boost:1))
         while(s.level<z.max && s.xp>=curve(b.xpRequired,s.level)){
           s.xp-=curve(b.xpRequired,s.level++)
           f=this.fighter(h)
@@ -146,6 +182,9 @@ export class World {
         savePass(this.db,this.user,pass)
       }
       if(this.gold||this.drops) this.log('rewards',{seconds,gold:this.gold,drops:this.drops,points:[...this.points]})
+      const active=missions(this.perks,this.now)
+      this.perks.missions=Object.fromEntries(active.map(m=>[m.key,m.count]))
+      store(this.db,this.user,this.perks)
       this.points.clear()
       const result={seconds,gold:this.gold,drops:this.drops,changes,cap}
       this.save()

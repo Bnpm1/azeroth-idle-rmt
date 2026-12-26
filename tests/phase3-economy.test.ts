@@ -33,7 +33,7 @@ beforeEach(()=>{
     db.prepare('INSERT INTO wallets(user,gold,gems,credits) VALUES(?,1000,1000,1000)').run(i)
     play(db,i,{type:'create',name:'Hero',race:0,class:0,spec:0})
   }
-  item=new World(db,1,start).add(gear(10,2))
+  item=new World(db,1,start).add(gear(10,5))
 })
 afterEach(()=>{db.close();vi.restoreAllMocks();vi.unstubAllGlobals()})
 
@@ -47,7 +47,7 @@ it('impede duas compras do mesmo item e reaplica a mesma resposta em reenvios',a
   await expect(send(2,'buy',{id,version:2},key)).rejects.toThrow('Chave')
   expect(items(2)).toMatchObject([{id:item,user:2,version:2}])
   expect(items(1)).toHaveLength(0)
-  expect(balance(1).credits).toBe(1475)
+  expect(balance(1)).toMatchObject({credits:1000,escrow:440})
   expect(balance(2)).toMatchObject({credits:500,escrow:0})
   expect(balance(3).credits).toBe(1000)
   play(db,2,{type:'equip',hero:2,item,version:2})
@@ -88,7 +88,7 @@ it.each(['gold','credits'] as const)('devolve lance superado e liquida %s apenas
   expire(db)
   expect(items(3)[0].id).toBe(item)
   expect(balance(3)[held]).toBe(0)
-  expect(balance(1)[currency]).toBe(1190)
+  expect(balance(1)).toMatchObject(currency==='gold'?{gold:1170}:{credits:1000,escrow:176})
   expect(balance(3)[currency]).toBe(800)
 })
 
@@ -274,7 +274,7 @@ it('serializa compradores em workers concorrentes com conexões WAL independente
     expect(results.some(s=>s.includes('encerrada'))).toBe(true)
     const final=openDB(file)
     try{
-      expect(wallet(final,1).credits).toBe(1475)
+      expect(wallet(final,1)).toMatchObject({credits:1000,escrow:440})
       expect(wallet(final,2).credits+wallet(final,3).credits).toBe(1500)
       expect(final.prepare('SELECT count(*) n FROM inventory WHERE user IN (2,3)').get()).toEqual({n:1})
       expect(offers(final)).toHaveLength(0)

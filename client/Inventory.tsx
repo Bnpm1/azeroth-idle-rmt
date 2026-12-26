@@ -44,7 +44,7 @@ export function Inventory({live:{game,hero:h,send},go}:View){
       {i.slot>=0&&<div className="metrics">{i.data.stats.map((v,k)=>v>0&&<span key={k}>{c.stats[k]} base <b>+{v}</b></span>)}</div>}
       {i.data.legend>=0&&<p>{Math.round(b.procRate*100)}% de chance · {effects[c.legends[i.data.legend].proc]}</p>}
       {i.data.tier>0&&<small>Conjunto T{i.data.tier} · {count} peças equipadas · {c.sets[i.data.tier-1].pieces.map((n,k)=>n+' peças +'+b.setPower[k]*100+'% poder').join(' · ')}</small>}
-      {other&&other.id!==i.id?
+      {i.slot===-2?<button onClick={()=>go('Passe')}>Usar em conveniências</button>:other&&other.id!==i.id?
         <button onClick={()=>send('unequip',{item:other.id,version:other.version})}>Remover {label(other)} primeiro</button>:
         <button className="primary" onClick={()=>send(i.equipped?'unequip':'equip',data)}>{i.equipped?'Desequipar':i.bound?'Equipar':'Equipar e vincular'}</button>}
       {i.slot>=0&&(j.job!==4?<button onClick={()=>go('Profissões')}>Ver profissão de encantamento</button>:<>

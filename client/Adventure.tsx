@@ -90,6 +90,7 @@ export function Instances({live:{game,hero,send}}:View){
         <button disabled={!ready||!keys} onClick={()=>send('instance',{team,instance:i})}>
           {!keys?'Sem chave hoje':!ready?'Equipe indisponível':'Entrar · 1 chave'}
         </button>
+        {game.vip&&<button disabled={!ready||!keys} onClick={()=>send('instance',{team,instance:i,loop:true})}>Repetir até derrota ou fim das chaves</button>}
       </div>
     })}</div>
   </div>

@@ -9,12 +9,12 @@ const p=b.economy
 type PanelProps={data:Economy,live:Live,act:(action:string,fields:object,message:string)=>Promise<boolean>}
 const date=(ms:number)=>new Date(ms).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})
 const brl=(n:number)=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
-const currency=(s:string)=>s==='gold'?'ouro':'créditos'
+const currency=(s:string)=>s==='gold'?'ouro':'centésimos de crédito'
 const status={paid:'Pago',expired:'Expirado',creating:'Iniciado',open:'Aguardando pagamento',pending:'Em análise',processing:'Em processamento',rejected:'Recusado'}
 const labels:Record<string,string>={reserve:'Reserva de lance',release:'Lance devolvido',purchase:'Compra',proceeds:'Venda líquida',
   premium_purchase:'Passe premium',vip_purchase:'VIP',pass_reward:'Recompensa',withdrawal_request:'Reserva para saque',
   withdrawal_rejected:'Saque devolvido',withdrawal_paid:'Saque pago',deposit:'Recarga'}
-const units:Record<string,string>={credits:'créditos',escrow:'em reserva',gold:'ouro',heldGold:'ouro reservado',gems:'gemas'}
+const units:Record<string,string>={credits:'centésimos de crédito',escrow:'centésimos em reserva',gold:'ouro',heldGold:'ouro reservado',gems:'gemas'}
 
 function section(Panel:ComponentType<PanelProps>){
   return function Section({live}:View){
@@ -26,7 +26,7 @@ function section(Panel:ComponentType<PanelProps>){
     const retry=useRef<{payload:string,key:string}>()
     const token=live.token
     const request=useCallback(async(payload?:object)=>{
-      const response=await fetch('/api/economy',{
+      const response=await fetch(payload&&'provider' in payload?'/api/checkout':'/api/economy',{
         method:payload?'POST':'GET',body:payload?JSON.stringify(payload):undefined,
         headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
         signal:AbortSignal.timeout(18000),cache:'no-store'
@@ -79,7 +79,7 @@ function section(Panel:ComponentType<PanelProps>){
 export const Market=section(function Market({data:d,act,live}){
   const [tab,setTab]=useState('Ofertas')
   const [search,setSearch]=useState('')
-  const [unit,setUnit]=useState('')
+  const [unit,setUnit]=useState('gold')
   const [selected,setSelected]=useState(0)
   const [confirmation,confirm]=useState<{action:string,body:object,text:string}>()
   const items=live.game.inventory.filter(i=>!i.bound&&!i.equipped&&i.binding==='BoE'&&!d.offers.some(a=>a.item===i.id)).reverse()
@@ -88,13 +88,24 @@ export const Market=section(function Market({data:d,act,live}){
     (!unit||a.currency===unit)&&a.data.name.toLowerCase().includes(search.trim().toLowerCase()))
   return <div className="stack">
     <div className="panel vault"><h2><Gavel/> Casa de leilões</h2>
-      <p>Itens BoE da comunidade · Taxa de {b.auctionFee*100}% na venda</p>
-      <span><LockKeyhole size={15}/> Em reserva · {fmt(d.wallet.escrow)} créditos e {fmt(d.wallet.heldGold)} ouro</span>
+      <p>Ouro · {b.auctionFee*100}% ou {p.vipFee*100}% VIP · RMT · {p.rake*100}% e custódia por {p.holdHours}h</p>
+      <span><LockKeyhole size={15}/> Em reserva · {(d.wallet.escrow/p.unitsPerCredit).toFixed(2)} créditos e {fmt(d.wallet.heldGold)} ouro</span>
     </div>
     <div className="switches">{['Ofertas','Meus negócios','Anunciar'].map(t=>
-      <button key={t} aria-pressed={tab===t} onClick={()=>{setTab(t);setSearch('');setUnit('')}}>{t}</button>)}</div>
+      <button key={t} aria-pressed={tab===t} onClick={()=>{setTab(t);setSearch('')}}>{t}</button>)}</div>
     {tab==='Anunciar'?<div className="panel stack">
+      <h3>Pacote fechado de ouro</h3>
+      <form className="line wrap" onSubmit={e=>{
+        e.preventDefault()
+        const f=new FormData(e.currentTarget),lot=Number(f.get('lot')),price=Number(f.get('price'))
+        confirm({action:'lot',body:{lot,price},text:'Reservar '+lot+' ouro por '+price+' centésimos de crédito?'})
+      }}>
+        <select name="lot">{[10000,50000,100000].map(n=><option key={n} value={n}>{n} ouro</option>)}</select>
+        <input name="price" required type="number" min={1} placeholder="Centésimos de crédito"/>
+        <button>Anunciar lote</button>
+      </form>
       <h3>Novo anúncio</h3>
+      <small>RMT em centésimos de crédito · Somente épicos, lendários e montarias raras.</small>
       {!item?<p>Obtenha um item BoE sem vínculo em combate ou pela ferraria.</p>:
         <form className="stack" onSubmit={e=>{
           e.preventDefault()
@@ -115,9 +126,8 @@ export const Market=section(function Market({data:d,act,live}){
         </form>}
     </div>:<>
       <div className="row"><input type="search" aria-label="Buscar item" placeholder="Buscar item" value={search} onChange={e=>setSearch(e.target.value)}/>
-        <select aria-label="Moeda" value={unit} onChange={e=>setUnit(e.target.value)}>
-          <option value="">Todas as moedas</option><option value="gold">Ouro</option><option value="credits">Créditos RMT</option>
-        </select></div>
+        <button aria-pressed={unit==='gold'} onClick={()=>setUnit('gold')}>Leilão de Ouro</button>
+        <button aria-pressed={unit==='credits'} onClick={()=>setUnit('credits')}>Mercado RMT</button></div>
       {!matches.length&&<div className="panel"><h3>Nenhuma oferta encontrada</h3><p>Confira os filtros ou anuncie um item da mochila.</p></div>}
       {matches.map(a=>{
         const own=a.seller===d.user,high=a.bidder===d.user
@@ -151,24 +161,46 @@ export const Market=section(function Market({data:d,act,live}){
   </div>
 })
 
-export const Pass=section(function Pass({data:d,act}){
+export const Pass=section(function Pass({data:d,act,live}){
   const pass=d.pass,level=Math.min(p.freeGems.length,Math.floor(pass.xp/p.pointsPerTier))
+  const prizes:Record<string,string>={pet:'Mascote',mount:'Montaria',scroll:'Pergaminho',title:'Título',chest:'Baú',boost:'XP +15%'}
+  const hero=live.hero.id
   function reward(tier:number,premium:boolean){
     const taken=pass.claimed.includes((premium?'premium':'free')+tier)
     const locked=level<=tier||premium&&!pass.premium
     return <button disabled={taken||locked} aria-label={(premium?'Premium':'Livre')+' nível '+(tier+1)}
       onClick={()=>act('claim',{season:pass.season,tier,premium},'Recompensa recebida')}>
       {taken?<Check size={16}/>:locked?<LockKeyhole size={14}/>:<Gem size={15}/>}
-      {taken?'Coletado':(premium?p.premiumGemsByTier:p.freeGems)[tier]+' gemas'}</button>
+      {taken?'Coletado':(premium?p.premiumGemsByTier:p.freeGems)[tier]+' gemas · '+prizes[(premium?p.premiumRewards:p.freeRewards)[tier%5]]}</button>
   }
   return <div className="stack">
-    <div className="panel vault"><h2>Passe de batalha</h2>
+    <div className="panel vault"><h2>{c.commerce.pass}</h2>
+      {d.missions.map((m,i)=><div key={m.key}><b>{i?'Semanais':'Diárias'} · {p.missionXP} XP por meta</b>
+        <p>{m.targets.map(n=>Math.min(m.count,n)+'/'+n).join(' · ')} abates</p></div>)}
+      {pass.premium<2&&<button onClick={()=>act('elite',{season:pass.season},'Passe Elite ativo')}>Elite +15 níveis · {p.eliteGems-(pass.premium?p.premiumGems:0)} gemas</button>}
       <p>Temporada {pass.season} · Até {date(pass.ends)}</p>
       <div className="line"><b>Nível {level} / {p.freeGems.length}</b><span>{fmt(pass.xp)} pontos</span></div>
       <Meter value={pass.xp} max={p.pointsPerTier*p.freeGems.length}/>
       <small>{p.killPoints} ponto por abate da Warband · {p.pointsPerTier} por nível</small>
     </div>
-    <div className="panel line wrap"><div><h3><Crown/> VIP</h3>
+    <div className="panel stack"><h3>Loja e conveniências</h3>
+      <small>Mochila · {p.bag+d.perks.bag} espaços de coleta · Durabilidade {live.hero.state.durability??p.durability}/{p.durability} · Treino {live.hero.state.training??0}</small>
+      <small>{d.perks.pet?'Mascote ativo · ':''}{d.perks.mount?'Montaria ativa · ':''}{d.perks.title} {d.perks.boost>d.now?'XP +15% até '+date(d.perks.boost):''}</small>
+      <div className="line wrap">{(['hero','bag','scroll'] as const).map((product,i)=>
+        <button key={product} onClick={()=>act('shop',{product,hero},'Compra efetuada')}>{['Herói','Espaço de mochila','Pergaminho'][i]} · {[p.heroGems,p.bagGems,p.scrollGems][i]} gemas</button>)}</div>
+      <form className="line" onSubmit={e=>{e.preventDefault();act('redeem',{code:new FormData(e.currentTarget).get('code')},'Cupom aplicado')}}>
+        <input required name="code" placeholder="Cupom"/><button>Resgatar</button></form>
+      <div className="line wrap">{['chest','repair','train','ore','herbs','dust','potion'].map((resource,i)=>
+        <button key={resource} onClick={()=>act('use',{hero,resource},'Concluído')}>{['Abrir baú ('+d.perks.chests+')','Reparar · '+p.repair+' ouro','Treinar · '+p.training+' ouro','Embalar minério','Embalar ervas','Embalar pó','Criar poção · '+p.craft+' ouro'][i]}</button>)}</div>
+      {live.game.inventory.filter(i=>i.slot===-2).map(i=><button key={i.id} onClick={()=>act('use',{hero,item:i.id,version:i.version,resource:Object.keys(c.commerce).find(k=>c.commerce[k as keyof typeof c.commerce]===i.data.name)},'Consumido')}>Usar {i.data.name}</button>)}
+      {live.game.vip&&<form className="line wrap" onSubmit={e=>{
+        e.preventDefault();const f=new FormData(e.currentTarget)
+        act('filter',{mode:f.get('mode'),rarity:Number(f.get('rarity')),score:Number(f.get('score'))},'Filtro aplicado')
+      }}><select name="mode" defaultValue={d.perks.mode}><option value="keep">Manter</option><option value="sell">Auto-venda</option><option value="salvage">Auto-desencanto</option></select>
+        <select name="rarity" defaultValue={d.perks.rarity}>{c.rarities.map((r,i)=><option key={i} value={i}>Até {r.name}</option>)}</select>
+        <label>GS máximo<input name="score" type="number" min={0} defaultValue={d.perks.score}/></label><button>Salvar</button></form>}
+    </div>
+    <div className="panel line wrap"><div><h3><Crown/> {c.commerce.vip}</h3>
       <p>{b.offlineHours.vip}h offline · {d.vip.expires_ms>d.now?'Ativo até '+date(d.vip.expires_ms):'Inativo'}</p></div>
       <button className="primary" disabled={d.wallet.gems<p.vipGems} onClick={()=>{
         if(window.confirm('Usar '+p.vipGems+' gemas para adicionar '+p.vipDays+' dias de VIP?'))
@@ -188,31 +220,33 @@ export const Pass=section(function Pass({data:d,act}){
 
 export const Wallet=section(function Wallet({data:d,act}){
   const [tab,setTab]=useState('Recarga')
+  const [provider,setProvider]=useState(d.providers[0])
   const [amount,setAmount]=useState(p.withdrawMin)
   const w=d.wallet
-  const net=Math.floor(amount*p.centsPerCredit*Math.round((1-p.withdrawFee)*10000)/10000)
+  const net=Math.floor(amount*p.centsPerCredit/p.unitsPerCredit*Math.round((1-p.withdrawFee)*10000)/10000)
   return <div className="stack">
     <div className="panel vault">
       <h2>Saldo disponível</h2>
       <div className="metrics"><b><Coins/> {fmt(w.gold)} ouro</b><b><Gem/> {fmt(w.gems)} gemas</b>
-        <b><CircleDollarSign/> {fmt(w.credits)} créditos RMT</b></div>
-      <p><LockKeyhole size={14}/> Escrow · {fmt(w.escrow)} créditos e {fmt(w.heldGold)} ouro</p>
+        <b><CircleDollarSign/> {(w.credits/p.unitsPerCredit).toFixed(2)} créditos RMT</b></div>
+      <p><LockKeyhole size={14}/> Escrow · {(w.escrow/p.unitsPerCredit).toFixed(2)} créditos e {fmt(w.heldGold)} ouro</p>
     </div>
     <div className="switches">{['Recarga','Saque','Extrato',...(d.admin?['Revisão']:[])].map(t=>
       <button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {tab==='Recarga'&&<>
-      <small><ShieldCheck size={17}/> {d.paymentsEnabled?'Pagamento via Stripe. Saldo liberado após confirmação do pagamento.':'Recargas indisponíveis. O servidor ainda não está configurado para pagamentos.'}</small>
+      <small><ShieldCheck size={17}/> {d.providers.length?'Pagamento seguro. Saldo liberado após confirmação do pagamento.':'Recargas indisponíveis. O servidor ainda não está configurado para pagamentos.'}</small>
+      <select aria-label="Provedor" onChange={e=>setProvider(e.target.value)}>{d.providers.map(v=><option key={v} value={v}>{v==='mp'?'Pix · Mercado Pago':v==='asaas'?'Pix · Asaas':'Cartão · Stripe'}</option>)}</select>
       <div className="tiles">{p.packs.map((pack,idx)=>
-        <button className="panel line" key={idx} disabled={!d.paymentsEnabled} onClick={()=>act('checkout',{pack:idx},'Pedido atualizado')}>
+        <button className="panel line" key={idx} disabled={!provider} onClick={()=>act('checkout',{pack:idx,provider},'Pedido atualizado')}>
           {pack.credits?<CircleDollarSign/>:<Gem/>}
-          {fmt(pack.credits||pack.gems)} {pack.credits?'créditos':'gemas'}
-          <b>{brl(pack.cents)}</b><ArrowRight size={15}/>
+          {fmt(pack.credits/p.unitsPerCredit||pack.gems)} {pack.credits?'créditos':'gemas'}
+          <b>{brl(pack.credits?Math.round(pack.credits*p.centsPerCredit/p.unitsPerCredit):pack.cents)}</b><ArrowRight size={15}/>
         </button>)}</div>
       <h3>Pedidos recentes</h3>
       {!d.orders.length&&<small>Você ainda não fez uma recarga.</small>}
       {d.orders.map(o=><div className="panel line wrap" key={o.id}>
-        <div>{brl(o.cents)} · {o.credits||o.gems} {o.credits?'créditos':'gemas'}<small>{date(o.created)} · {status[o.state]}</small></div>
-        {d.paymentsEnabled&&(o.state==='open'||o.state==='creating')&&<button onClick={()=>act('resume',{id:o.id},'Pedido atualizado')}>Retomar</button>}
+        <div>{brl(o.cents)} · {o.credits/p.unitsPerCredit||o.gems} {o.credits?'créditos':'gemas'}<small>{date(o.created)} · {status[o.state]}</small></div>
+        {d.paymentsEnabled&&o.provider==='stripe'&&(o.state==='open'||o.state==='creating')&&<button onClick={()=>act('resume',{id:o.id},'Pedido atualizado')}>Retomar</button>}
       </div>)}
     </>}
     {tab==='Saque'&&<>
@@ -220,13 +254,13 @@ export const Wallet=section(function Wallet({data:d,act}){
         e.preventDefault()
         const form=e.currentTarget
         const pix=String(new FormData(form).get('pix')).trim()
-        if(window.confirm('Reservar '+fmt(amount)+' créditos para saque de '+brl(net)+' na chave '+pix+'?')&&
-          await act('withdraw',{amount,pix},'Saque enviado para análise')){form.reset();setAmount(p.withdrawMin)}
+        if(window.confirm('Reservar '+fmt(amount)+' centésimos de crédito para saque de '+brl(net)+' na chave '+pix+'?')&&
+          await act('withdraw',{amount,pix,method:new FormData(form).get('method')},'Saque enviado para análise')){form.reset();setAmount(p.withdrawMin)}
       }}>
-        <h3>Saque por Pix</h3>
+        <h3>Saque</h3><select name="method"><option value="pix">Pix</option><option value="transfer">Transferência</option></select>
         <small>A equipe verifica e paga o pedido manualmente. Em caso de recusa, os créditos retornam à carteira.</small>
-        <label>Créditos · mínimo {fmt(p.withdrawMin)}<input type="number" required min={p.withdrawMin} max={Math.min(w.credits,p.withdrawMax)} value={amount||''} onChange={e=>setAmount(Number(e.target.value))}/></label>
-        <label>Chave Pix<input name="pix" autoComplete="off" required minLength={5} maxLength={100} placeholder="E-mail, telefone, documento ou chave aleatória"/></label>
+        <label>Centésimos de crédito · mínimo {fmt(p.withdrawMin)}<input type="number" required min={p.withdrawMin} max={Math.min(w.credits,p.withdrawMax)} value={amount||''} onChange={e=>setAmount(Number(e.target.value))}/></label>
+        <label>Chave ou dados bancários<input name="pix" autoComplete="off" required minLength={5} maxLength={100} placeholder="E-mail, telefone, documento ou chave aleatória"/></label>
         <small>Taxa de {p.withdrawFee*100}% · Líquido {brl(Math.max(0,net))}</small>
         <button className="primary" disabled={w.credits<amount||amount<p.withdrawMin}>Solicitar saque</button>
       </form>
@@ -250,7 +284,7 @@ export const Wallet=section(function Wallet({data:d,act}){
         const review=(decision:string,proof?:string)=>act('review',{decision,proof,id:r.id,version:r.version},'Saque atualizado')
         return <div key={r.id} className="panel stack">
           <h3>#{r.id} · {brl(r.cents)} · {status[r.state]}</h3>
-          <span>Conta {r.user} · Pix {r.pix}</span><small>{date(r.created)} · {fmt(r.amount)} créditos</small>
+          <span>Conta {r.user} · {r.method} {r.pix}</span><small>{date(r.created)} · {(r.amount/p.unitsPerCredit).toFixed(2)} créditos</small>
           {r.user===d.user?<small>Outro administrador precisa revisar este saque.</small>:
             r.admin&&r.admin!==d.user?<small>Em análise por outro administrador.</small>:<>
               {r.state==='pending'?<button onClick={()=>review('processing')}>Assumir análise</button>:

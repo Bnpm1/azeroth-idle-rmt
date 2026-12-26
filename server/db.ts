@@ -1,8 +1,11 @@
+import {createHash} from 'node:crypto'
 import Database from 'better-sqlite3'
 
 export type DB = Database.Database
 export function openDB(file = ':memory:') {
   const db = new Database(file)
+  db.function('log_hash',(previous,user,time,action,details)=>createHash('sha256')
+    .update(JSON.stringify([previous,user,time,action,details])).digest('hex'))
   db.pragma('journal_mode = WAL')
   db.pragma('foreign_keys = ON')
   db.pragma('synchronous = FULL')
@@ -59,11 +62,32 @@ export function openDB(file = ':memory:') {
     }
     for(const table of ['battle_pass','vip']) add(table,'version','INTEGER NOT NULL DEFAULT 0')
     add('wallets','heldGold','INTEGER NOT NULL DEFAULT 0 CHECK(heldGold>=0)')
+    add('users','banned','INTEGER NOT NULL DEFAULT 0')
+    add('users','perks',`TEXT NOT NULL DEFAULT '{}'`)
+    add('auctions','lot','INTEGER NOT NULL DEFAULT 0')
+    add('transaction_logs','previous',"TEXT NOT NULL DEFAULT ''")
+    add('transaction_logs','hash',"TEXT NOT NULL DEFAULT ''")
+    if(db.prepare("SELECT 1 FROM transaction_logs WHERE hash='' LIMIT 1").get()){
+      db.exec('DROP TRIGGER immutable_update')
+      for(const {id} of db.prepare<[],{id:number}>("SELECT id FROM transaction_logs WHERE hash='' ORDER BY id").all()){
+        db.prepare(`UPDATE transaction_logs SET previous=@prev,hash=log_hash(@prev,user,at_ms,action,details)
+          WHERE id=@id`).run({id,prev:db.prepare('SELECT hash FROM transaction_logs WHERE id<? ORDER BY id DESC LIMIT 1').pluck().get(id)??''})
+      }
+      db.exec("CREATE TRIGGER immutable_update BEFORE UPDATE ON transaction_logs BEGIN SELECT RAISE(ABORT,'immutable'); END")
+    }
     add('auctions','bidder','INTEGER REFERENCES users')
     add('auctions','bid','INTEGER NOT NULL DEFAULT 0')
     add('auctions','buyout','INTEGER')
     add('auctions','itemVersion','INTEGER NOT NULL DEFAULT 0')
     db.exec(`
+      CREATE TABLE IF NOT EXISTS holds(id INTEGER PRIMARY KEY,user INTEGER REFERENCES users,amount INTEGER,until INTEGER);
+      CREATE INDEX IF NOT EXISTS maturity ON holds(until);
+      CREATE TABLE IF NOT EXISTS event_history(at INTEGER PRIMARY KEY,xp INTEGER,drops INTEGER);
+      CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY,xp INTEGER,drops INTEGER);
+      INSERT OR IGNORE INTO events VALUES(1,1,1);
+      CREATE TABLE IF NOT EXISTS coupons(code TEXT PRIMARY KEY,gems INTEGER);
+      CREATE TABLE IF NOT EXISTS redemptions(code TEXT REFERENCES coupons,user INTEGER REFERENCES users,PRIMARY KEY(code,user));
+      CREATE VIEW IF NOT EXISTS rmt_wallets AS SELECT user,credits available_balance,escrow escrow_balance,version FROM wallets;
       CREATE INDEX IF NOT EXISTS expirations ON auctions(expires_ms);
       CREATE TABLE IF NOT EXISTS requests(
         user INTEGER NOT NULL REFERENCES users, key TEXT NOT NULL, payload TEXT NOT NULL,
@@ -84,6 +108,13 @@ export function openDB(file = ':memory:') {
         proof TEXT UNIQUE, version INTEGER NOT NULL DEFAULT 0);
       CREATE INDEX IF NOT EXISTS orders_by_user ON payments(user,created);
       CREATE INDEX IF NOT EXISTS withdrawals_by_user ON withdrawals(user,created);
+    `)
+    add('withdrawals','method',"TEXT NOT NULL DEFAULT 'pix'")
+    add('withdrawals','fee','INTEGER NOT NULL DEFAULT 0')
+    add('payments','provider',"TEXT NOT NULL DEFAULT 'stripe'")
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS processed_webhooks(idempotency_key TEXT PRIMARY KEY,payment TEXT REFERENCES payments);
+      INSERT OR IGNORE INTO processed_webhooks SELECT id,payment FROM payment_events;
     `)
   }).immediate()
   return db

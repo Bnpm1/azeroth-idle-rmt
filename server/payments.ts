@@ -14,12 +14,14 @@ export function gateway():Gateway|undefined {
   }
   return {key,webhook,origin:u.origin}
 }
-export type Order={id:string,user:number,cents:number,credits:number,gems:number,
+export type Order={provider:string,id:string,user:number,cents:number,credits:number,gems:number,
   session:string|null,url:string|null,state:'creating'|'open'|'paid'|'expired',version:number,created:number}
 
 export function newOrder(db:DB,user:number,pack:number){
-  const p=policy.packs[pack]
-  check(db.inTransaction && p,'Pacote inválido')
+  const packData=policy.packs[pack]
+  check(db.inTransaction && packData,'Pacote inválido')
+  const p={...packData}
+  if(p.credits)p.cents=Math.round(p.credits*policy.centsPerCredit/policy.unitsPerCredit)
   const id=randomUUID()
   db.prepare(`INSERT INTO payments(id,user,cents,credits,gems,state,created) VALUES(?,?,?,?,?,'creating',?)`)
     .run(id,user,p.cents,p.credits,p.gems,Date.now())
@@ -27,7 +29,7 @@ export function newOrder(db:DB,user:number,pack:number){
   return {id}
 }
 export async function checkout(db:DB,user:number,id:string,g:Gateway){
-  const get=()=>db.prepare<[string,number],Order>('SELECT * FROM payments WHERE id=? AND user=?').get(id,user)
+  const get=()=>db.prepare<[string,number],Order>("SELECT * FROM payments WHERE id=? AND user=? AND provider='stripe'").get(id,user)
   const o=get()
   check(o,'Pedido inexistente')
   if(o.state!=='creating') return {id,url:o.state==='open'?o.url:null,state:o.state}
@@ -79,9 +81,10 @@ export function webhook(db:DB,g:Gateway,raw:Buffer,header:string){
     amount_total:z.number().int(),mode:z.literal('payment'),payment_status:z.string(),
     payment_intent:z.string().nullable().optional(),metadata:z.object({order:z.string()})}).parse(event.data.object)
   db.transaction(()=>{
-    if(db.prepare('SELECT 1 FROM payment_events WHERE id=?').get(event.id)) return
-    const o=db.prepare<[string],Order>('SELECT * FROM payments WHERE id=?').get(s.client_reference_id)
+    if(db.prepare('SELECT 1 FROM processed_webhooks WHERE idempotency_key=?').get(event.id)) return
+    const o=db.prepare<[string],Order>('SELECT * FROM payments WHERE id=? AND provider=\'stripe\'').get(s.client_reference_id)
     check(o&&s.metadata.order===o.id&&o.session===s.id&&o.cents===s.amount_total,'Pedido divergente')
+    db.prepare('INSERT INTO processed_webhooks VALUES(?,?)').run(event.id,o.id)
     db.prepare('INSERT INTO payment_events VALUES(?,?,?)').run(event.id,o.id,Date.now())
     audit(db,o.user,'webhook',{id:o.id,event:event.id,type:event.type})
     if(o.state!=='open'||(!expired&&s.payment_status!=='paid')) return

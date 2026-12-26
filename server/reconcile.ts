@@ -10,6 +10,9 @@ export function reconcile(db:DB){
     if(db.pragma('quick_check',{simple:true})!=='ok') problems.push({kind:'sqlite',ref:0})
     inspect('foreign_key','SELECT rowid ref FROM pragma_foreign_key_check')
     inspect('missing_wallet','SELECT id ref FROM users WHERE NOT EXISTS(SELECT 1 FROM wallets WHERE user=users.id)')
+    inspect('hash',`SELECT id ref FROM transaction_logs l WHERE
+      hash<>log_hash(previous,user,at_ms,action,details) OR
+      previous<>coalesce((SELECT hash FROM transaction_logs WHERE id<l.id ORDER BY id DESC LIMIT 1),'')`)
     inspect('ledger',`
       WITH sums AS (SELECT user,
         sum(coalesce(json_extract(details,'$.delta.gold'),0)
@@ -28,6 +31,8 @@ export function reconcile(db:DB){
       WITH obligations AS (
         SELECT bidder user,CASE WHEN currency='credits' THEN bid ELSE 0 END credits,
           CASE WHEN currency='gold' THEN bid ELSE 0 END gold FROM auctions WHERE bidder IS NOT NULL
+        UNION ALL SELECT user,amount,0 FROM holds
+        UNION ALL SELECT seller,0,lot FROM auctions WHERE lot>0
         UNION ALL SELECT user,amount,0 FROM withdrawals WHERE state IN ('processing','pending'))
       SELECT w.user ref FROM wallets w LEFT JOIN obligations o USING(user)
       GROUP BY w.user HAVING w.escrow<>coalesce(sum(o.credits),0) OR w.heldGold<>coalesce(sum(o.gold),0)`)

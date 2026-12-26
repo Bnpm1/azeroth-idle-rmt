@@ -18,7 +18,7 @@ const commands=z.discriminatedUnion('type',[
   item.extend({type:z.literal('unequip')}),
   item.extend({type:z.literal('disenchant')}),
   item.extend({type:z.literal('enchant'),protect:z.boolean().default(false)}),
-  z.object({type:z.literal('instance'),instance:index,team:z.array(index).min(1).max(5)})
+  z.object({type:z.literal('instance'),loop:z.boolean().optional(),instance:index,team:z.array(index).min(1).max(5)})
 ])
 type Command=z.infer<typeof commands>
 type Role=keyof typeof b.party
@@ -31,7 +31,7 @@ function find(w:World,id:number){
 function create(w:World,x:Extract<Command,{type:'create'}>){
   const race=c.races[x.race]
   check(race && c.classes[x.class]?.specs[x.spec])
-  check(w.heroes.length<5 && !w.heroes.some(h=>h.name===x.name),'Warband cheia ou nome em uso')
+  check(w.heroes.length<b.economy.warband+w.perks.hero+Number(w.vip) && !w.heroes.some(h=>h.name===x.name),'Warband cheia ou nome em uso')
   const zone=c.factions[race.faction].start
   const id=Number(w.db.prepare('INSERT INTO heroes(user,name,race,class,spec,state) VALUES(?,?,?,?,?,?)')
     .run(w.user,x.name,x.race,x.class,x.spec,JSON.stringify(initial(zone))).lastInsertRowid)
@@ -68,7 +68,7 @@ function modify(w:World,h:Hero,x:Extract<Command,{item:number}>){
   const i=w.items('AND id=? AND NOT EXISTS (SELECT 1 FROM auctions WHERE item=inventory.id)',[x.item])[0]
   check(i && i.version===x.version,'Item indisponível ou versão antiga')
   check(!i.equipped || i.equipped===h.id)
-  check(i.slot>=0 || x.type==='equip' || x.type==='unequip')
+  check(i.slot>=0 || (i.slot===-1&&(x.type==='equip'||x.type==='unequip')))
   const j=w.job(h)
   let success=true,cost=0
   switch(x.type){
@@ -109,7 +109,16 @@ function modify(w:World,h:Hero,x:Extract<Command,{item:number}>){
 function action(w:World,x:Command){
   if(x.type==='tick'||x.type==='state') return null
   if(x.type==='create') return create(w,x)
-  if(x.type==='instance') return instance(w,x)
+  if(x.type==='instance'){
+    check(!x.loop||w.vip)
+    let result=instance(w,x),runs=1
+    while(x.loop&&result.win&&runs<b.dailyKeys){
+      const attempts=w.db.prepare('SELECT attempts FROM dungeons WHERE user=? AND instance=?').pluck().get(w.user,x.instance)
+      if(attempts===b.dailyKeys)break
+      result=instance(w,x);runs++
+    }
+    return {...result,runs}
+  }
   const h=find(w,x.hero),s=h.state
   if('item' in x) return modify(w,h,x)
   switch(x.type){
@@ -172,6 +181,6 @@ export function play(db:DB,user:number,input:unknown){
     const revision=db.prepare<[number,number],{command:number,lastItem:number}>(`
       SELECT coalesce((SELECT max(id) FROM transaction_logs WHERE user=? AND action<>'rewards'),0) AS command,
              coalesce((SELECT max(id) FROM inventory WHERE user=? AND NOT EXISTS (SELECT 1 FROM auctions WHERE item=inventory.id)),0) AS lastItem`).get(user,user)!
-    return {progress,result,heroes,revision,wallet:w.wallet,equipped:current.equipped,day:Math.floor(now/86400000),vip,...state}
+    return {capacity:b.economy.warband+w.perks.hero+Number(vip),progress,result,heroes,revision,wallet:w.wallet,equipped:current.equipped,day:Math.floor(now/86400000),vip,...state}
   }).immediate()
 }

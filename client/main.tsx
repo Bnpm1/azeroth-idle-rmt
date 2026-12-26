@@ -21,20 +21,20 @@ function Game({live:t}:{live:Live}){
       <div className="wordmark"><Glyph name="dragon"/>{c.title}</div>
       <div className="row wallet">
         <span title="Ouro"><Coins/>{fmt(w.gold)}</span><span title="Gemas"><Gem/>{fmt(w.gems)}</span>
-        <span title={'Créditos · '+fmt(w.escrow)+' em reserva'}><CircleDollarSign/>{fmt(w.credits)}</span>
+        <span title={'Créditos · '+(w.escrow/b.economy.unitsPerCredit).toFixed(2)+' em reserva'}><CircleDollarSign/>{(w.credits/b.economy.unitsPerCredit).toFixed(2)}</span>
         <span title="Limite de progresso offline"><Clock/>{t.game.vip?'VIP '+b.offlineHours.vip:b.offlineHours.free}h</span>
         <button className="icon" title="Sair da conta" aria-label="Sair da conta" onClick={t.logout}><LogOut/></button>
       </div>
     </div></header>
     <div className="layout">
       <aside>
-        <div className="line"><h3><Crown size={21}/> Warband</h3><small>{t.game.heroes.length} / 5</small></div>
+        <div className="line"><h3><Crown size={21}/> Warband</h3><small>{t.game.heroes.length} / {t.game.capacity}</small></div>
         <div className="heroes">{t.game.heroes.map(v=>
           <button key={v.id} aria-pressed={v.id===h.id} onClick={()=>{t.select(v.id);t.setReport('')}}>
             <Portrait id={v.race}/><div><strong>{v.name} · {v.state.level}</strong>
               <small>{c.classes[v.class].name} · {role(v.spec.role)}</small><Meter value={v.state.hp} max={v.hp} color="green"/></div>
           </button>)}
-          {t.game.heroes.length<5&&<button onClick={()=>t.setCreating(true)}><Plus size={17}/>Novo herói</button>}
+          {t.game.heroes.length<t.game.capacity&&<button onClick={()=>t.setCreating(true)}><Plus size={17}/>Novo herói</button>}
         </div>
         <nav>{(Object.keys(pages) as Page[]).map((name,i)=>{
           return <button key={name} aria-current={page===name?'page':undefined} onClick={()=>{go(name);t.setReport('')}}><Glyph name={icons[i]}/>{name}</button>

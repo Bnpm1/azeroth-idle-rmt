@@ -18,21 +18,30 @@
  "professionSeconds":30,"gather":4,"oreCost":8,"herbCost":4,"buffSeconds":120,"buffPower":0.2,"potionHeal":0.25,"dustYield":3,"scrollDust":10,
  "upgradeGold":[10,20,35,55,80,110,145,185,230,280,340,410,490,580,700],
  "upgradeChance":[1,1,1,1,1,0.95,0.9,0.85,0.8,0.75,0.7,0.65,0.6,0.55,0.5],
- "upgradeDust":1,"failureLoss":1,"auctionFee":0.05,
+ "upgradeDust":1,"failureLoss":1,"auctionFee":0.15,
  "simulation":{"seed":42731,"rounds":2,"step":60,"maxHours":6,"soloCandidates":[0.65,0.85,0.95,1,1.05,1.1],"minCompletion":0.98,"maxMedianRatio":1.2},
  "economy":{
+   "rake":0.12,"vipFee":0.08,"holdHours":24,
+   "bounds":{"epic":[10,5000],"legend":[50,50000],"mount":[10,10000],"10000":[100,10000],"50000":[500,50000],"100000":[1000,100000]},
+   "goldLimitByRarity":[10000,20000,50000,100000,500000,1000000],
+   "freeRewards":["chest","scroll","boost","title","chest"],"premiumRewards":["pet","mount","boost","scroll","chest"],
+   "scrollGems":10,"delay":0.2,"wearEvery":100,"brokenPower":0.9,"warband":5,
+   "eliteGems":500,"eliteLevels":15,"daily":[100,250,500],"weekly":[1000,2000,3000,4000,5000],"missionXP":100,
+   "bag":500,"bagGems":25,"heroGems":200,"boost":0.15,"boostMinutes":60,"chestGold":500,
+   "repair":25,"training":100,"craft":20,"durability":100,"trainingBonus":0.01,
+
    "listingHours":24,"maxPrice":100000000,"maxListings":30,"bidIncrement":1,
    "vipDays":30,"vipGems":300,"premiumGems":200,
    "seasonDays":30,"killPoints":1,"pointsPerTier":100,
-   "freeGems":[10,15,20,25,30,35,40,45,50,60],
-   "premiumGemsByTier":[25,30,35,40,45,50,55,60,65,70],
+   "freeGems":[10,15,20,25,30,35,40,45,50,60,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],
+   "premiumGemsByTier":[25,30,35,40,45,50,55,60,65,70,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],
    "packs":[
      {"cents":1000,"credits":1000,"gems":0},
      {"cents":2500,"credits":2500,"gems":0},
      {"cents":1000,"credits":0,"gems":500},
      {"cents":2500,"credits":0,"gems":1400}
    ],
-   "withdrawMin":500,"withdrawMax":100000,"centsPerCredit":1,
+   "withdrawMin":500,"unitsPerCredit":100,"withdrawMax":100000,"centsPerCredit":100,
    "withdrawFee":0.05
  }
 }

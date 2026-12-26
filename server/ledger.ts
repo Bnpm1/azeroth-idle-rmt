@@ -13,8 +13,10 @@ export type Wallet={gold:number,credits:number,gems:number,heldGold:number,escro
 export type Pass={season:number,xp:number,premium:number,claimed:string,version:number}
 
 export function audit(db:DB,user:number,action:string,data:unknown){
-  return Number(db.prepare('INSERT INTO transaction_logs(user,at_ms,action,details) VALUES(?,?,?,?)')
-    .run(user,Date.now(),action,JSON.stringify(data)).lastInsertRowid)
+  return Number(db.prepare(`INSERT INTO transaction_logs(user,at_ms,action,details,previous,hash)
+    SELECT @user,@time,@action,@data,prev,log_hash(prev,@user,@time,@action,@data)
+    FROM (SELECT coalesce((SELECT hash FROM transaction_logs ORDER BY id DESC LIMIT 1),'') prev)`)
+    .run({user,time:Date.now(),action,data:JSON.stringify(data)}).lastInsertRowid)
 }
 export function wallet(db:DB,user:number){
   const row=db.prepare<[number],Wallet>('SELECT * FROM wallets WHERE user=?').get(user)

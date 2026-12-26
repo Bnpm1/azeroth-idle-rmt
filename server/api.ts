@@ -1,3 +1,5 @@
+import {pix,notification} from './pix'
+import {admin} from './admin'
 import express from 'express'
 import {createServer} from 'node:http'
 import {fileURLToPath} from 'node:url'
@@ -52,7 +54,7 @@ export function api(db:DB,secret:string,g=gateway()){
     if(typeof token==='string'){
       try {
         const payload=jwt.verify(token,secret,{algorithms:['HS256']})
-        if(typeof payload!=='string' && payload.sub) return Number(payload.sub)
+        if(typeof payload!=='string' && payload.sub && db.prepare('SELECT 1 FROM users WHERE id=? AND banned=0').get(payload.sub)) return Number(payload.sub)
       } catch(e){if(!(e instanceof jwt.JsonWebTokenError)) throw e}
     }
     throw new Unauthorized()
@@ -71,7 +73,7 @@ export function api(db:DB,secret:string,g=gateway()){
         return Number(r.lastInsertRowid)
       }).immediate()
     } else {
-      const row=db.prepare<[string],{id:number,hash:string}>('SELECT id,hash FROM users WHERE email=?').get(email)
+      const row=db.prepare<[string],{id:number,hash:string}>('SELECT id,hash FROM users WHERE email=? AND banned=0').get(email)
       if(!row){
         await bcrypt.hash(password,10)
         throw new Unauthorized()
@@ -82,6 +84,31 @@ export function api(db:DB,secret:string,g=gateway()){
     const role=db.prepare<[number],{role:string}>('SELECT role FROM users WHERE id=?').get(id)!.role
     return {token:jwt.sign({role},secret,{subject:String(id),expiresIn:'1d'}),...play(db,id,{type:'state'})}
   }
+  app.post('/api/pix/:provider/webhook',async(req,res)=>{
+    try{
+      await notification(db,req.params.provider,req.body,req.query['data.id'],key=>req.get(key)??'')
+      res.json({received:true})
+    }catch(e){const error=failure(e);res.status(error.status).json(error)}
+  })
+  app.post('/api/checkout',async(req,res)=>{
+    try{
+      const user=verify(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1])
+      quotas.take('pay:'+user,10)
+      res.json(req.body.provider==='stripe'?await economy(db,user,{...req.body,action:'checkout'},g):await pix(db,user,req.body))
+    }catch(e){const error=failure(e);res.status(error.status).json(error)}
+  })
+  app.all('/api/admin/:route',async(req,res)=>{
+    try{
+      const user=verify(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1])
+      if(!db.prepare("SELECT 1 FROM users WHERE id=? AND role='ADMIN'").get(user))return void res.sendStatus(403)
+      check(['GET','POST'].includes(req.method))
+      const read=req.method==='GET'
+      res.json(await admin(db,user,req.params.route,read?req.query:req.body,read))
+    }catch(e){const error=failure(e);res.status(error.status).json(error)}
+  })
+  app.get('/api/ranking',(_req,res)=>res.json(db.prepare(`SELECT h.name,json_extract(u.perks,'$.title') title,
+    json_extract(h.state,'$.level') level FROM heroes h JOIN users u ON u.id=h.user
+    WHERE u.banned=0 ORDER BY level DESC,h.id LIMIT 100`).all()))
   app.get('/api/metrics',(req,res)=>{
     try{
       const user=verify(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1])
