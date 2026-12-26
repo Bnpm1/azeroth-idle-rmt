@@ -3,11 +3,12 @@
 ## Fase 5 · Coleção de heróis
 
 - [x] Migrar as contas e substituir equipamentos por caçada, Box, auto-poções e orbes.
-- [x] Integrar 92 espécies originais em 23 mapas, quatro pilares, cores astrais e Templo dos Titãs.
+- [x] Integrar 92 unidades em 23 mapas, quatro pilares, cores astrais e Templo dos Titãs.
 - [x] Validar progressão de 1 a 80, mercado de heróis, escrow, passe e VIP.
 - [x] Recalibrar poções, orbes e Templo com 300 trajetórias de 30 dias e [comparar os preços e a rota de espera](reports/phase5-prices.md).
 - [x] Recalibrar a curva de XP com metas da Fase 4 e [comparar 300 jogadores com e sem Templo em 30 dias](BALANCE_REPORT.md).
 - [x] Substituir o corte diário de XP por redução linear, mostrar a taxa do próximo abate e repetir a simulação com e sem Templo.
+- [x] Corrigir os nomes das unidades e vincular os 43 sprites enviados, incluindo Renault Mograine no Monastério Escarlate e Darion Mograine nas Terras Pestilentas.
 - [ ] Conferir com dados reais a velocidade de progressão e a frequência de rituais antes do nível máximo.
 
 ## Histórico

@@ -1,3 +1,4 @@
+import {readdirSync} from 'node:fs'
 import {afterEach,beforeEach,it,expect,vi} from 'vitest'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
@@ -61,4 +62,16 @@ it('mostra a redução diária e fecha o altar no nível máximo',()=>{
   expect(renderToStaticMarkup(createElement(Combat,view))).toContain('52,5% da base')
   game.state.level=b.levelCap
   expect(renderToStaticMarkup(createElement(Temple,view))).toContain('Nível máximo atingido')
+})
+
+it('liga cada PNG enviado a uma unidade e recolore apenas a variante astral',()=>{
+  const files=readdirSync('client/public/sprites').filter(f=>f.endsWith('.png'))
+  const heroes=c.heroes.filter(h=>h.sprite)
+  expect(heroes.map(h=>h.sprite+'.png').sort()).toEqual(files.sort())
+  for(const h of heroes){
+    const render=(shiny:boolean)=>renderToStaticMarkup(createElement(Avatar,{species:h.id,shiny}))
+    expect(render(false)).toContain('/sprites/'+h.sprite+'.png')
+    expect(render(false)).not.toContain('feComponentTransfer')
+    expect(render(true)).toContain('feComponentTransfer')
+  }
 })

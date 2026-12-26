@@ -6,6 +6,13 @@ export {b,c}
 
 export type Genes={p:number,purity:number,ivs:number[],nature:number}
 export type Soul=Genes & {species:number,name:string,rarity:number,shiny:boolean,band:number,total:number,score:number}
+// Saved souls retain their immutable capture data. Display the current catalog name.
+export const heroName=(species:number)=>species===-1?c.starter:c.heroes[species].name
+export function readSoul(json:string):Soul{
+  const data:Soul=JSON.parse(json)
+  data.name=heroName(data.species)
+  return data
+}
 export type Hero={id:number,user:number,data:Soul,hp:number,position:number|null,locked:number,version:number,listed:number}
 export const band=(value:number)=>b.purityMin.filter(min=>value>=min).length-1
 const sum=(values:number[])=>values.reduce((n,v)=>n+v,0)

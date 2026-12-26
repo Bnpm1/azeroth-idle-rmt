@@ -1,7 +1,7 @@
 import {matches,type Filters} from '../../shared/filters'
 import {z} from 'zod'
 import type {DB} from '../db'
-import {b,c,type Soul} from '../combat'
+import {b,c,readSoul} from '../combat'
 import {audit,check,move,policy} from '../ledger'
 
 export const index=z.number().int().nonnegative().safe()
@@ -23,7 +23,7 @@ const stale='Oferta alterada ou encerrada. Atualize a lista.'
 export function offers(db:DB,f:Filters={}){
   return db.prepare<[],Offer>(`SELECT a.*,i.data FROM auctions a
     LEFT JOIN heroes i ON i.id=a.item ORDER BY a.expires_ms,a.id`).all()
-    .map(o=>({...o,data:o.lot?null:JSON.parse(o.data) as Soul}))
+    .map(o=>({...o,data:o.lot?null:readSoul(o.data)}))
     .filter(o=>matches(o.data,f))
 }
 
@@ -53,7 +53,7 @@ function close(db:DB,a:Auction,reason:'sale'|'cancel'|'expired'){
       move(db,a.seller,{escrow:a.bid-fee},'proceeds',a.id)
     }else move(db,a.seller,{gold:a.bid-fee},'proceeds',a.id)
   }
-  const name=a.lot?c.commerce.lot+' '+a.lot:db.prepare("SELECT json_extract(data,'$.name') FROM heroes WHERE id=?").pluck().get(a.item)
+  const name=a.lot?c.commerce.lot+' '+a.lot:readSoul(db.prepare<[number],{data:string}>('SELECT data FROM heroes WHERE id=?').get(a.item)!.data).name
   audit(db,a.seller,reason,{name,id:a.id,item:a.item,buyer:a.bidder,currency:a.currency,price:a.bid,fee})
 }
 export function expire(db:DB){

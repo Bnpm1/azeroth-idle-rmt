@@ -1,6 +1,6 @@
 import {missions,perks,store} from './perks'
 import type {DB} from './db'
-import {b,c,encounter,fight,initial,awardXP,killGold,capture,starter,stats,type Hero,type Soul,type Hunt} from './combat'
+import {b,c,readSoul,encounter,fight,initial,awardXP,killGold,capture,starter,stats,type Hero,type Soul,type Hunt} from './combat'
 import {audit,check,getPass,savePass,policy,seasonAt,move} from './ledger'
 export {check,RuleError} from './ledger'
 
@@ -12,7 +12,7 @@ export function addHero(db:DB,user:number,data:Soul,level=1){
 export function roster(db:DB,user:number,active=false){
   return db.prepare<[number],Omit<Hero,'data'>&{data:string}>(`SELECT h.*,EXISTS(SELECT 1 FROM auctions WHERE item=h.id) listed
     FROM heroes h WHERE user=? ${active?'AND position IS NOT NULL':''} ORDER BY position IS NULL,position,id`).all(user)
-    .map(row=>({...row,data:JSON.parse(row.data) as Soul}))
+    .map(row=>({...row,data:readSoul(row.data)}))
 }
 export class World {
   state:Hunt

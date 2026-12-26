@@ -23,7 +23,7 @@ Veja o [guia de lançamento e resultados da Fase 4](RELEASE.md) para Cloudflare 
 
 ## Caçada e coleção
 
-Ao entrar pela primeira vez, a conta recebe um Recruta de Ventobravo protegido, P1 com nota 3.50. O nível é compartilhado pela equipe. Em **Box**, ative de um a seis heróis, defina a frente e proteja exemplares contra venda, libertação e sacrifício. O cadastro das 92 espécies usa personagens originais e chefes do catálogo existente.
+Ao entrar pela primeira vez, a conta recebe um Recruta de Ventobravo protegido, P1 com nota 3.50. O nível é compartilhado pela equipe. Em **Box**, ative de um a seis heróis, defina a frente e proteja exemplares contra venda, libertação e sacrifício. O catálogo reúne 43 personagens com sprites enviados e 49 unidades regionais. Consulte **Mapas** para ver os encontros de cada zona. Jaina Proudmoore aparece em Dalaran e Illidan Tempesfúria no Templo Negro.
 
 A cada segundo o inimigo ataca o primeiro sobrevivente. A equipe contra-ataca e ganha ouro e XP por abate. Com todos derrotados, a equipe recua por 15 segundos. Em **Mapas**, escolha outra região ao alcançar o teto local. A lista de cada mapa mostra todas as espécies disponíveis nele.
 
@@ -32,6 +32,15 @@ Em **Alquimia**, compre suprimentos e escolha os tipos em uso. A auto-poção re
 A nota combina Despertar (35%), Pureza (25%), Sangue (30%) e Índole (10%). A partir de 9.80 exige P5, pureza de pelo menos 96%, soma de IVs a partir de 116 e índole soberana. O Templo consome dez reservas desbloqueadas com nota mínima 7.00 e 15.500 de ouro por quatro horas de XP +35%. O efeito acumula duração até 12 horas. No nível 80, o altar fecha para evitar sacrifícios sem benefício.
 
 Para aproveitar o bônus, viaje ao atingir o teto da zona. O contador do ritual continua offline. Se um jogador F2P sair por 11 horas, as últimas seis contam para a caça. Um único ritual de quatro horas ativado na saída terá expirado.
+
+### Referências dos 92 nomes
+
+Em [azeroth-catalog.json](shared/data/azeroth-catalog.json), `id` é a chave interna estável da espécie. O campo `name` preserva os nomes de exibição pedidos em português e usa inglês nas unidades regionais. Para conferir a identidade de cada personagem, consulte o nome inglês em `nameEn` e o identificador externo em `npcId`. Uma mesma personagem pode ter vários IDs no WoW. O ID escolhido identifica uma ocorrência, sem definir as regras de encontro deste jogo.
+
+- 87 referências vêm de [AzerothCore WotLK, creature_template](https://github.com/azerothcore/azerothcore-wotlk/blob/b9d3432764285b39b7ec51b4515452d00ea27393/data/sql/base/db_world/creature_template.sql).
+- Cinco referências vêm de [All The Things](https://github.com/ATTWoWAddon/AllTheThings/tree/fd67a467b2cb1b4010f36cffa90d2ca9f6e2ae86/.contrib/.db/standard). Stormwind City registra Genn Greymane (119338), Krokuun registra Alleria (125443) e Turalyon (120953), Allied Races registra Grommash (142275) e Dragon Soul registra Deathwing (56173).
+
+As duas bases são comunitárias. As raridades, paletas e tabelas de encontro seguem o balanceamento do projeto.
 
 ## Progressão de XP
 

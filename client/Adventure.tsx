@@ -1,5 +1,5 @@
 import {dailyXPFactor} from '../shared/progression'
-import {useState} from 'react'
+import {useId,useState} from 'react'
 import {b,c,type Live,type Hero} from './session'
 import {Meter,Scene} from './ui'
 export type Page='Combate'|'Mapas'|'Box'|'Alquimia'|'Templo'|'Mercado'|'Passe'|'Carteira'|'VIP'
@@ -9,6 +9,24 @@ type Data=Hero['data']
 export function Avatar({species,shiny}:{species:number,shiny:boolean}){
   const def=c.heroes[species]??c.heroes[0]
   const [cloth,trim]=shiny?def.shinyPalette:def.normalPalette
+  const filterId=useId()
+  if(def.sprite){
+    const channel=(i:number)=>[0,...[cloth,trim].map(hex=>parseInt(hex.slice(i,i+2),16)/255),1].join(' ')
+    return <svg className="avatar" viewBox="0 0 120 146" aria-label={def.name}>
+      {shiny&&<filter id={filterId} colorInterpolationFilters="sRGB">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues={channel(1)}/>
+          <feFuncG type="table" tableValues={channel(3)}/>
+          <feFuncB type="table" tableValues={channel(5)}/>
+        </feComponentTransfer>
+      </filter>}
+      <ellipse cx="60" cy="136" rx="48" ry="8" fill={trim} opacity=".65"/>
+      <ellipse cx="60" cy="136" rx="44" ry="6" fill={cloth}/>
+      <image href={'/sprites/'+def.sprite+'.png'} width="120" height="137" preserveAspectRatio="xMidYMax meet"
+        filter={shiny?'url(#'+filterId+')':undefined}/>
+    </svg>
+  }
   const i=def.portrait
   return <svg className="avatar" viewBox="0 0 120 146" aria-hidden>
     <path d="M40 43 Q14 48 9 81 L3 138 Q60 151 117 138 L111 81 Q106 48 80 43" fill={cloth} stroke={trim} strokeWidth="3"/>

@@ -253,3 +253,37 @@ it('reduz a XP linearmente sem saltos e aplica o Templo antes de arredondar',()=
     expect(awardXP(state,[],1000)).toBe(Math.round(base*factor*(offset%2?1.35:1)))
   }
 })
+
+it('mantém os personagens enviados nas zonas e raridades correspondentes',()=>{
+  const locations=[
+    ['Hogger','Floresta de Elwynn',2,'hogger'],
+    ['Edwin VanCleef','Minas Mortas',2,'edwin_vancleef'],
+    ['Renault Mograine','Monastério Escarlate',2,'r_mograine'],
+    ['Darion Mograine','Terras Pestilentas',3,'mograine'],
+    ['Jaina Proudmoore','Dalaran',4,'jaina'],
+    ['Illidan Tempesfúria','Templo Negro',5,'illidan'],
+    ['Arthas (O Lich Rei)','Coroa de Gelo',5,'lich_rei']
+  ] as const
+  expect(new Set(c.heroes.map(h=>h.name)).size).toBe(92)
+  expect(new Set(c.heroes.map(h=>h.nameEn)).size).toBe(92)
+  expect(new Set(c.heroes.map(h=>h.npcId)).size).toBe(92)
+  expect(c.heroes.every(h=>Number.isInteger(h.npcId)&&h.npcId>0&&(h.sprite||h.name===h.nameEn))).toBe(true)
+  expect(c.heroes.filter(h=>h.sprite)).toHaveLength(43)
+  expect(c.heroes[51].npcId).toBe(20358)
+  expect(c.heroes[55].npcId).toBe(29228)
+  for(const [name,zone,rarity,sprite] of locations){
+    const h=c.heroes.find(h=>h.name===name)!
+    expect(h).toMatchObject({rarity,sprite})
+    expect(c.zones.find(z=>z.name===zone)?.spawnTable.some(t=>t.hero===h.id)).toBe(true)
+  }
+})
+
+it('resolve o nome de capturas antigas na Box e no mercado sem regravar a alma',async()=>{
+  const data={...soul(77,true,perfect),name:'Nome anterior'}
+  const item=addHero(db,1,data)
+  const current={...data,name:'Jaina Proudmoore'}
+  expect(roster(db,1).find(h=>h.id===item)?.data).toEqual(current)
+  await send(1,{action:'list',item,currency:'credits',version:0,price:100,buyout:100})
+  expect(offers(db).find(o=>o.item===item)?.data).toEqual(current)
+  expect(db.prepare('SELECT data FROM heroes WHERE id=?').pluck().get(item)).toBe(JSON.stringify(data))
+})

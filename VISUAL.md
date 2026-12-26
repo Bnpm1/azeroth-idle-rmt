@@ -1,6 +1,6 @@
 # Direção visual
 
-A Box e a arena usam oito retratos da arte original do projeto. Cada espécie combina um retrato com cores próprias de manto, armadura e detalhes em SVG. A variante astral troca as duas cores segundo o catálogo. A régua marca os limites das seis faixas de pureza e as barras mostram os quatro IVs.
+A Box e a arena usam os 43 PNGs de `client/public/sprites` indicados por `heroes[].sprite` no catálogo. A variante astral recolore o sprite pela luminosidade usando a paleta astral. As unidades sem sprite usam os oito retratos e mantos em SVG. A régua marca os limites das seis faixas de pureza e as barras mostram os quatro IVs.
 
 ## Recursos distribuídos localmente
 

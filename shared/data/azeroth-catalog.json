@@ -10,7 +10,7 @@
   "heroes": [
     {
       "id": 0,
-      "name": "Elden do Carvalho",
+      "name": "Kobold Vermin",
       "rarity": 0,
       "portrait": 0,
       "normalPalette": [
@@ -20,11 +20,13 @@
       "shinyPalette": [
         "#67e4d5",
         "#c7f5ce"
-      ]
+      ],
+      "npcId": 6,
+      "nameEn": "Kobold Vermin"
     },
     {
       "id": 1,
-      "name": "Liora do Pomar",
+      "name": "Kobold Worker",
       "rarity": 0,
       "portrait": 1,
       "normalPalette": [
@@ -34,11 +36,13 @@
       "shinyPalette": [
         "#e4b167",
         "#f5c7cd"
-      ]
+      ],
+      "npcId": 257,
+      "nameEn": "Kobold Worker"
     },
     {
       "id": 2,
-      "name": "Bram Lenhador",
+      "name": "Defias Thug",
       "rarity": 0,
       "portrait": 2,
       "normalPalette": [
@@ -48,11 +52,13 @@
       "shinyPalette": [
         "#8c67e4",
         "#c7daf5"
-      ]
+      ],
+      "npcId": 38,
+      "nameEn": "Defias Thug"
     },
     {
       "id": 3,
-      "name": "Nina da Ponte",
+      "name": "Forest Spider",
       "rarity": 0,
       "portrait": 3,
       "normalPalette": [
@@ -62,11 +68,13 @@
       "shinyPalette": [
         "#67e468",
         "#e8f5c7"
-      ]
+      ],
+      "npcId": 30,
+      "nameEn": "Forest Spider"
     },
     {
       "id": 4,
-      "name": "Téo Fagulha",
+      "name": "Timber Wolf",
       "rarity": 0,
       "portrait": 4,
       "normalPalette": [
@@ -76,11 +84,13 @@
       "shinyPalette": [
         "#e4678b",
         "#f5c7f5"
-      ]
+      ],
+      "npcId": 358,
+      "nameEn": "Timber Wolf"
     },
     {
       "id": 5,
-      "name": "Urga Sangreia",
+      "name": "Mottled Boar",
       "rarity": 0,
       "portrait": 5,
       "normalPalette": [
@@ -90,11 +100,13 @@
       "shinyPalette": [
         "#67b0e4",
         "#c7f5e7"
-      ]
+      ],
+      "npcId": 3098,
+      "nameEn": "Mottled Boar"
     },
     {
       "id": 6,
-      "name": "Drek das Dunas",
+      "name": "Scorpid Worker",
       "rarity": 0,
       "portrait": 6,
       "normalPalette": [
@@ -104,11 +116,13 @@
       "shinyPalette": [
         "#d4e467",
         "#f5dac7"
-      ]
+      ],
+      "npcId": 3124,
+      "nameEn": "Scorpid Worker"
     },
     {
       "id": 7,
-      "name": "Zura dos Espinhos",
+      "name": "Vile Familiar",
       "rarity": 0,
       "portrait": 7,
       "normalPalette": [
@@ -118,11 +132,13 @@
       "shinyPalette": [
         "#d067e4",
         "#ccc7f5"
-      ]
+      ],
+      "npcId": 3101,
+      "nameEn": "Vile Familiar"
     },
     {
       "id": 8,
-      "name": "Kal Machado",
+      "name": "Burning Blade Thug",
       "rarity": 0,
       "portrait": 0,
       "normalPalette": [
@@ -132,11 +148,13 @@
       "shinyPalette": [
         "#67e4ab",
         "#cff5c7"
-      ]
+      ],
+      "npcId": 3195,
+      "nameEn": "Burning Blade Thug"
     },
     {
       "id": 9,
-      "name": "Grun Batedor",
+      "name": "Venomtail Scorpid",
       "rarity": 0,
       "portrait": 1,
       "normalPalette": [
@@ -146,11 +164,13 @@
       "shinyPalette": [
         "#e48767",
         "#f5c7dc"
-      ]
+      ],
+      "npcId": 3127,
+      "nameEn": "Venomtail Scorpid"
     },
     {
       "id": 10,
-      "name": "Iris Ceifeira",
+      "name": "Defias Trapper",
       "rarity": 0,
       "portrait": 2,
       "normalPalette": [
@@ -160,11 +180,13 @@
       "shinyPalette": [
         "#676ce4",
         "#c7eaf5"
-      ]
+      ],
+      "npcId": 504,
+      "nameEn": "Defias Trapper"
     },
     {
       "id": 11,
-      "name": "Remo do Cais",
+      "name": "Defias Smuggler",
       "rarity": 0,
       "portrait": 3,
       "normalPalette": [
@@ -174,11 +196,13 @@
       "shinyPalette": [
         "#91e467",
         "#f5f3c7"
-      ]
+      ],
+      "npcId": 95,
+      "nameEn": "Defias Smuggler"
     },
     {
       "id": 12,
-      "name": "Lena Trigueira",
+      "name": "Harvest Watcher",
       "rarity": 0,
       "portrait": 4,
       "normalPalette": [
@@ -188,11 +212,13 @@
       "shinyPalette": [
         "#e467b5",
         "#e5c7f5"
-      ]
+      ],
+      "npcId": 114,
+      "nameEn": "Harvest Watcher"
     },
     {
       "id": 13,
-      "name": "Tino Lamparina",
+      "name": "Riverpaw Scout",
       "rarity": 0,
       "portrait": 5,
       "normalPalette": [
@@ -202,11 +228,13 @@
       "shinyPalette": [
         "#67dae4",
         "#c7f5d8"
-      ]
+      ],
+      "npcId": 500,
+      "nameEn": "Riverpaw Scout"
     },
     {
       "id": 14,
-      "name": "Eda do Moinho",
+      "name": "Dust Devil",
       "rarity": 0,
       "portrait": 6,
       "normalPalette": [
@@ -216,11 +244,13 @@
       "shinyPalette": [
         "#e4ca67",
         "#f5cac7"
-      ]
+      ],
+      "npcId": 832,
+      "nameEn": "Dust Devil"
     },
     {
       "id": 15,
-      "name": "Kora Casco Leve",
+      "name": "Razormane Quilboar",
       "rarity": 0,
       "portrait": 7,
       "normalPalette": [
@@ -230,11 +260,13 @@
       "shinyPalette": [
         "#a667e4",
         "#c7d1f5"
-      ]
+      ],
+      "npcId": 3111,
+      "nameEn": "Razormane Quilboar"
     },
     {
       "id": 16,
-      "name": "Yago da Estepe",
+      "name": "Greater Plainstrider",
       "rarity": 0,
       "portrait": 0,
       "normalPalette": [
@@ -244,11 +276,13 @@
       "shinyPalette": [
         "#67e481",
         "#def5c7"
-      ]
+      ],
+      "npcId": 3244,
+      "nameEn": "Greater Plainstrider"
     },
     {
       "id": 17,
-      "name": "Rok dos Ventos",
+      "name": "Zhevra Runner",
       "rarity": 0,
       "portrait": 1,
       "normalPalette": [
@@ -258,11 +292,13 @@
       "shinyPalette": [
         "#e46772",
         "#f5c7ec"
-      ]
+      ],
+      "npcId": 3242,
+      "nameEn": "Zhevra Runner"
     },
     {
       "id": 18,
-      "name": "Nara Arqueira",
+      "name": "Savannah Huntress",
       "rarity": 0,
       "portrait": 2,
       "normalPalette": [
@@ -272,11 +308,13 @@
       "shinyPalette": [
         "#6796e4",
         "#c7f5f1"
-      ]
+      ],
+      "npcId": 3415,
+      "nameEn": "Savannah Huntress"
     },
     {
       "id": 19,
-      "name": "Mina Barril",
+      "name": "Kolkar Wrangler",
       "rarity": 0,
       "portrait": 3,
       "normalPalette": [
@@ -286,11 +324,13 @@
       "shinyPalette": [
         "#bbe467",
         "#f5e3c7"
-      ]
+      ],
+      "npcId": 3272,
+      "nameEn": "Kolkar Wrangler"
     },
     {
       "id": 20,
-      "name": "Seren do Lago",
+      "name": "Riverpaw Runt",
       "rarity": 1,
       "portrait": 4,
       "normalPalette": [
@@ -300,11 +340,13 @@
       "shinyPalette": [
         "#e467df",
         "#d5c7f5"
-      ]
+      ],
+      "npcId": 97,
+      "nameEn": "Riverpaw Runt"
     },
     {
       "id": 21,
-      "name": "Galen Vigia",
+      "name": "Defias Cutpurse",
       "rarity": 1,
       "portrait": 5,
       "normalPalette": [
@@ -314,11 +356,13 @@
       "shinyPalette": [
         "#67e4c5",
         "#c7f5c8"
-      ]
+      ],
+      "npcId": 94,
+      "nameEn": "Defias Cutpurse"
     },
     {
       "id": 22,
-      "name": "Tor Presa Curva",
+      "name": "Burning Blade Apprentice",
       "rarity": 1,
       "portrait": 6,
       "normalPalette": [
@@ -328,11 +372,13 @@
       "shinyPalette": [
         "#e4a067",
         "#f5c7d3"
-      ]
+      ],
+      "npcId": 3198,
+      "nameEn": "Burning Blade Apprentice"
     },
     {
       "id": 23,
-      "name": "Nuri das Pedras",
+      "name": "Kul Tiras Sailor",
       "rarity": 1,
       "portrait": 7,
       "normalPalette": [
@@ -342,11 +388,13 @@
       "shinyPalette": [
         "#7c67e4",
         "#c7e0f5"
-      ]
+      ],
+      "npcId": 3128,
+      "nameEn": "Kul Tiras Sailor"
     },
     {
       "id": 24,
-      "name": "Kaela da Colina",
+      "name": "Defias Highwayman",
       "rarity": 1,
       "portrait": 0,
       "normalPalette": [
@@ -356,11 +404,13 @@
       "shinyPalette": [
         "#77e467",
         "#eef5c7"
-      ]
+      ],
+      "npcId": 122,
+      "nameEn": "Defias Highwayman"
     },
     {
       "id": 25,
-      "name": "Idris da Costa",
+      "name": "Defias Pirate",
       "rarity": 1,
       "portrait": 1,
       "normalPalette": [
@@ -370,11 +420,13 @@
       "shinyPalette": [
         "#e4679c",
         "#efc7f5"
-      ]
+      ],
+      "npcId": 657,
+      "nameEn": "Defias Pirate"
     },
     {
       "id": 26,
-      "name": "Runa das Trilhas",
+      "name": "Kolkar Stormer",
       "rarity": 1,
       "portrait": 2,
       "normalPalette": [
@@ -384,11 +436,13 @@
       "shinyPalette": [
         "#67c0e4",
         "#c7f5e1"
-      ]
+      ],
+      "npcId": 3273,
+      "nameEn": "Kolkar Stormer"
     },
     {
       "id": 27,
-      "name": "Boro Trovão",
+      "name": "Razormane Defender",
       "rarity": 1,
       "portrait": 3,
       "normalPalette": [
@@ -398,11 +452,13 @@
       "shinyPalette": [
         "#e4e467",
         "#f5d3c7"
-      ]
+      ],
+      "npcId": 3266,
+      "nameEn": "Razormane Defender"
     },
     {
       "id": 28,
-      "name": "Faelar das Copas",
+      "name": "Bloodscalp Warrior",
       "rarity": 1,
       "portrait": 4,
       "normalPalette": [
@@ -412,11 +468,13 @@
       "shinyPalette": [
         "#bf67e4",
         "#c7c7f5"
-      ]
+      ],
+      "npcId": 587,
+      "nameEn": "Bloodscalp Warrior"
     },
     {
       "id": 29,
-      "name": "Tala Dardo Verde",
+      "name": "Skullsplitter Warrior",
       "rarity": 1,
       "portrait": 5,
       "normalPalette": [
@@ -426,11 +484,13 @@
       "shinyPalette": [
         "#67e49b",
         "#d5f5c7"
-      ]
+      ],
+      "npcId": 667,
+      "nameEn": "Skullsplitter Warrior"
     },
     {
       "id": 30,
-      "name": "Vesper Lutuosa",
+      "name": "Night Watch Guard",
       "rarity": 1,
       "portrait": 6,
       "normalPalette": [
@@ -440,11 +500,13 @@
       "shinyPalette": [
         "#e47667",
         "#f5c7e2"
-      ]
+      ],
+      "npcId": 10038,
+      "nameEn": "Night Watch Guard"
     },
     {
       "id": 31,
-      "name": "Orin das Criptas",
+      "name": "Skeletal Raider",
       "rarity": 1,
       "portrait": 7,
       "normalPalette": [
@@ -454,11 +516,13 @@
       "shinyPalette": [
         "#677de4",
         "#c7f0f5"
-      ]
+      ],
+      "npcId": 1110,
+      "nameEn": "Skeletal Raider"
     },
     {
       "id": 32,
-      "name": "Aren da Areia",
+      "name": "Wastewander Bandit",
       "rarity": 1,
       "portrait": 0,
       "normalPalette": [
@@ -468,11 +532,13 @@
       "shinyPalette": [
         "#a1e467",
         "#f5edc7"
-      ]
+      ],
+      "npcId": 5618,
+      "nameEn": "Wastewander Bandit"
     },
     {
       "id": 33,
-      "name": "Sila Maré Alta",
+      "name": "Southsea Pirate",
       "rarity": 1,
       "portrait": 1,
       "normalPalette": [
@@ -482,11 +548,13 @@
       "shinyPalette": [
         "#e467c6",
         "#dfc7f5"
-      ]
+      ],
+      "npcId": 7855,
+      "nameEn": "Southsea Pirate"
     },
     {
       "id": 34,
-      "name": "Thoren da Forja",
+      "name": "Dark Iron Taskmaster",
       "rarity": 1,
       "portrait": 2,
       "normalPalette": [
@@ -496,11 +564,13 @@
       "shinyPalette": [
         "#67e4de",
         "#c7f5d1"
-      ]
+      ],
+      "npcId": 5846,
+      "nameEn": "Dark Iron Taskmaster"
     },
     {
       "id": 35,
-      "name": "Ura Fuligem",
+      "name": "Dark Iron Slaver",
       "rarity": 1,
       "portrait": 3,
       "normalPalette": [
@@ -510,11 +580,13 @@
       "shinyPalette": [
         "#e4ba67",
         "#f5c7c9"
-      ]
+      ],
+      "npcId": 5844,
+      "nameEn": "Dark Iron Slaver"
     },
     {
       "id": 36,
-      "name": "Aster do Claustro",
+      "name": "Scarlet Monk",
       "rarity": 1,
       "portrait": 4,
       "normalPalette": [
@@ -524,11 +596,13 @@
       "shinyPalette": [
         "#9567e4",
         "#c7d7f5"
-      ]
+      ],
+      "npcId": 4540,
+      "nameEn": "Scarlet Monk"
     },
     {
       "id": 37,
-      "name": "Nerys da Vigília",
+      "name": "Scarlet Chaplain",
       "rarity": 1,
       "portrait": 5,
       "normalPalette": [
@@ -538,11 +612,13 @@
       "shinyPalette": [
         "#67e471",
         "#e5f5c7"
-      ]
+      ],
+      "npcId": 4299,
+      "nameEn": "Scarlet Chaplain"
     },
     {
       "id": 38,
-      "name": "Presa Rachada",
+      "name": "Hogger",
       "rarity": 2,
       "portrait": 6,
       "normalPalette": [
@@ -552,11 +628,14 @@
       "shinyPalette": [
         "#e46782",
         "#f5c7f2"
-      ]
+      ],
+      "sprite": "hogger",
+      "npcId": 448,
+      "nameEn": "Hogger"
     },
     {
       "id": 39,
-      "name": "Ferrão Rubro",
+      "name": "Burning Blade Fanatic",
       "rarity": 2,
       "portrait": 7,
       "normalPalette": [
@@ -566,11 +645,13 @@
       "shinyPalette": [
         "#67a7e4",
         "#c7f5ea"
-      ]
+      ],
+      "npcId": 3197,
+      "nameEn": "Burning Blade Fanatic"
     },
     {
       "id": 40,
-      "name": "Bico de Ferro",
+      "name": "Edwin VanCleef",
       "rarity": 2,
       "portrait": 0,
       "normalPalette": [
@@ -580,11 +661,14 @@
       "shinyPalette": [
         "#cbe467",
         "#f5ddc7"
-      ]
+      ],
+      "sprite": "edwin_vancleef",
+      "npcId": 639,
+      "nameEn": "Edwin VanCleef"
     },
     {
       "id": 41,
-      "name": "Casco Cinzento",
+      "name": "Kolkar Pack Runner",
       "rarity": 2,
       "portrait": 1,
       "normalPalette": [
@@ -594,11 +678,13 @@
       "shinyPalette": [
         "#d967e4",
         "#cfc7f5"
-      ]
+      ],
+      "npcId": 3274,
+      "nameEn": "Kolkar Pack Runner"
     },
     {
       "id": 42,
-      "name": "Garra Esmeralda",
+      "name": "Garona",
       "rarity": 2,
       "portrait": 2,
       "normalPalette": [
@@ -608,11 +694,14 @@
       "shinyPalette": [
         "#67e4b4",
         "#cbf5c7"
-      ]
+      ],
+      "sprite": "garona",
+      "npcId": 6767,
+      "nameEn": "Garona"
     },
     {
       "id": 43,
-      "name": "Dália da Selva",
+      "name": "Rexxar",
       "rarity": 2,
       "portrait": 3,
       "normalPalette": [
@@ -622,11 +711,14 @@
       "shinyPalette": [
         "#e49067",
         "#f5c7d9"
-      ]
+      ],
+      "sprite": "rexxar",
+      "npcId": 21984,
+      "nameEn": "Rexxar"
     },
     {
       "id": 44,
-      "name": "O Cirurgião",
+      "name": "Skeletal Horror",
       "rarity": 2,
       "portrait": 4,
       "normalPalette": [
@@ -636,11 +728,13 @@
       "shinyPalette": [
         "#6b67e4",
         "#c7e7f5"
-      ]
+      ],
+      "npcId": 202,
+      "nameEn": "Skeletal Horror"
     },
     {
       "id": 45,
-      "name": "Mira da Névoa",
+      "name": "Nightbane Dark Runner",
       "rarity": 2,
       "portrait": 5,
       "normalPalette": [
@@ -650,11 +744,13 @@
       "shinyPalette": [
         "#88e467",
         "#f4f5c7"
-      ]
+      ],
+      "npcId": 205,
+      "nameEn": "Nightbane Dark Runner"
     },
     {
       "id": 46,
-      "name": "Capitã Sargaço",
+      "name": "Southsea Swashbuckler",
       "rarity": 2,
       "portrait": 6,
       "normalPalette": [
@@ -664,11 +760,13 @@
       "shinyPalette": [
         "#e467ac",
         "#e8c7f5"
-      ]
+      ],
+      "npcId": 7858,
+      "nameEn": "Southsea Swashbuckler"
     },
     {
       "id": 47,
-      "name": "Zarek Inventor",
+      "name": "Gazlowe",
       "rarity": 2,
       "portrait": 7,
       "normalPalette": [
@@ -678,11 +776,14 @@
       "shinyPalette": [
         "#67d1e4",
         "#c7f5db"
-      ]
+      ],
+      "sprite": "gazlowe",
+      "npcId": 3391,
+      "nameEn": "Gazlowe"
     },
     {
       "id": 48,
-      "name": "Mestre da Escória",
+      "name": "Dark Iron Geologist",
       "rarity": 2,
       "portrait": 0,
       "normalPalette": [
@@ -692,11 +793,13 @@
       "shinyPalette": [
         "#e4d367",
         "#f5cdc7"
-      ]
+      ],
+      "npcId": 5839,
+      "nameEn": "Dark Iron Geologist"
     },
     {
       "id": 49,
-      "name": "Silas Martelo",
+      "name": "Dark Iron Steamsmith",
       "rarity": 2,
       "portrait": 1,
       "normalPalette": [
@@ -706,11 +809,13 @@
       "shinyPalette": [
         "#af67e4",
         "#c7cef5"
-      ]
+      ],
+      "npcId": 5840,
+      "nameEn": "Dark Iron Steamsmith"
     },
     {
       "id": 50,
-      "name": "Prior Carmesim",
+      "name": "Sally Whitemane",
       "rarity": 2,
       "portrait": 2,
       "normalPalette": [
@@ -720,11 +825,15 @@
       "shinyPalette": [
         "#67e48a",
         "#dbf5c7"
-      ]
+      ],
+      "sprite": "whitemane",
+      "npcId": 20357,
+      "nameEn": "Sally Whitemane"
     },
     {
       "id": 51,
-      "name": "Elrian Penitente",
+      "name": "Renault Mograine",
+      "sprite": "r_mograine",
       "rarity": 2,
       "portrait": 3,
       "normalPalette": [
@@ -734,11 +843,13 @@
       "shinyPalette": [
         "#e46769",
         "#f5c7e9"
-      ]
+      ],
+      "npcId": 20358,
+      "nameEn": "Renault Mograine"
     },
     {
       "id": 52,
-      "name": "Almirante Bruma",
+      "name": "Defias Blackguard",
       "rarity": 2,
       "portrait": 4,
       "normalPalette": [
@@ -748,11 +859,13 @@
       "shinyPalette": [
         "#678de4",
         "#c7f5f4"
-      ]
+      ],
+      "npcId": 636,
+      "nameEn": "Defias Blackguard"
     },
     {
       "id": 53,
-      "name": "Mãe dos Esporos",
+      "name": "Scarlet Paladin",
       "rarity": 2,
       "portrait": 5,
       "normalPalette": [
@@ -762,11 +875,13 @@
       "shinyPalette": [
         "#b2e467",
         "#f5e6c7"
-      ]
+      ],
+      "npcId": 1834,
+      "nameEn": "Scarlet Paladin"
     },
     {
       "id": 54,
-      "name": "Lys da Prata",
+      "name": "Lady Liadrin",
       "rarity": 3,
       "portrait": 6,
       "normalPalette": [
@@ -776,11 +891,14 @@
       "shinyPalette": [
         "#e467d6",
         "#d9c7f5"
-      ]
+      ],
+      "sprite": "liadrin",
+      "npcId": 17076,
+      "nameEn": "Lady Liadrin"
     },
     {
       "id": 55,
-      "name": "Daros Juramentado",
+      "name": "Darion Mograine",
       "rarity": 3,
       "portrait": 7,
       "normalPalette": [
@@ -790,11 +908,14 @@
       "shinyPalette": [
         "#67e4ce",
         "#c7f5cb"
-      ]
+      ],
+      "sprite": "mograine",
+      "npcId": 29228,
+      "nameEn": "Darion Mograine"
     },
     {
       "id": 56,
-      "name": "Iria das Cinzas",
+      "name": "Genn Greymane",
       "rarity": 3,
       "portrait": 0,
       "normalPalette": [
@@ -804,11 +925,14 @@
       "shinyPalette": [
         "#e4a967",
         "#f5c7d0"
-      ]
+      ],
+      "sprite": "greymane",
+      "npcId": 119338,
+      "nameEn": "Genn Greymane"
     },
     {
       "id": 57,
-      "name": "Asa de Obsidiana",
+      "name": "Muradin Barbabronze",
       "rarity": 3,
       "portrait": 1,
       "normalPalette": [
@@ -818,11 +942,14 @@
       "shinyPalette": [
         "#8567e4",
         "#c7ddf5"
-      ]
+      ],
+      "sprite": "muradin",
+      "npcId": 36948,
+      "nameEn": "Muradin Bronzebeard"
     },
     {
       "id": 58,
-      "name": "Bruna do Magma",
+      "name": "Fireguard Destroyer",
       "rarity": 3,
       "portrait": 2,
       "normalPalette": [
@@ -832,11 +959,13 @@
       "shinyPalette": [
         "#6ee467",
         "#ebf5c7"
-      ]
+      ],
+      "npcId": 8911,
+      "nameEn": "Fireguard Destroyer"
     },
     {
       "id": 59,
-      "name": "Kor Trincaço",
+      "name": "Varok Saurfang",
       "rarity": 3,
       "portrait": 3,
       "normalPalette": [
@@ -846,11 +975,14 @@
       "shinyPalette": [
         "#e46793",
         "#f2c7f5"
-      ]
+      ],
+      "sprite": "saurfang",
+      "npcId": 14720,
+      "nameEn": "High Overlord Saurfang"
     },
     {
       "id": 60,
-      "name": "General do Vazio",
+      "name": "Mag'har Grunt",
       "rarity": 3,
       "portrait": 4,
       "normalPalette": [
@@ -860,11 +992,13 @@
       "shinyPalette": [
         "#67b7e4",
         "#c7f5e4"
-      ]
+      ],
+      "npcId": 16846,
+      "nameEn": "Mag'har Grunt"
     },
     {
       "id": 61,
-      "name": "Sora do Abismo",
+      "name": "Lady Vashj",
       "rarity": 3,
       "portrait": 5,
       "normalPalette": [
@@ -874,11 +1008,14 @@
       "shinyPalette": [
         "#dce467",
         "#f5d7c7"
-      ]
+      ],
+      "sprite": "vashj",
+      "npcId": 21212,
+      "nameEn": "Lady Vashj"
     },
     {
       "id": 62,
-      "name": "Varek da Fenda",
+      "name": "Kael'thas Andassol",
       "rarity": 3,
       "portrait": 6,
       "normalPalette": [
@@ -888,11 +1025,14 @@
       "shinyPalette": [
         "#c867e4",
         "#c9c7f5"
-      ]
+      ],
+      "sprite": "kaelthas",
+      "npcId": 19622,
+      "nameEn": "Kael'thas Sunstrider"
     },
     {
       "id": 63,
-      "name": "Quebra-ilhas",
+      "name": "Cairne Casco Sangrento",
       "rarity": 3,
       "portrait": 7,
       "normalPalette": [
@@ -902,11 +1042,14 @@
       "shinyPalette": [
         "#67e4a4",
         "#d2f5c7"
-      ]
+      ],
+      "sprite": "cairne",
+      "npcId": 3057,
+      "nameEn": "Cairne Bloodhoof"
     },
     {
       "id": 64,
-      "name": "Aru dos Céus",
+      "name": "Vol'jin",
       "rarity": 3,
       "portrait": 0,
       "normalPalette": [
@@ -916,11 +1059,14 @@
       "shinyPalette": [
         "#e47f67",
         "#f5c7df"
-      ]
+      ],
+      "sprite": "voljin",
+      "npcId": 10540,
+      "nameEn": "Vol'jin"
     },
     {
       "id": 65,
-      "name": "Torga Lâmina Azul",
+      "name": "Maiev Cantonegro",
       "rarity": 3,
       "portrait": 1,
       "normalPalette": [
@@ -930,11 +1076,14 @@
       "shinyPalette": [
         "#6774e4",
         "#c7edf5"
-      ]
+      ],
+      "sprite": "maiev",
+      "npcId": 21699,
+      "nameEn": "Maiev Shadowsong"
     },
     {
       "id": 66,
-      "name": "Ylva do Gelo",
+      "name": "Anub'arak",
       "rarity": 3,
       "portrait": 2,
       "normalPalette": [
@@ -944,11 +1093,14 @@
       "shinyPalette": [
         "#98e467",
         "#f5f0c7"
-      ]
+      ],
+      "sprite": "anubarak",
+      "npcId": 29120,
+      "nameEn": "Anub'arak"
     },
     {
       "id": 67,
-      "name": "Arauto do Ocaso",
+      "name": "Akama",
       "rarity": 3,
       "portrait": 3,
       "normalPalette": [
@@ -958,11 +1110,14 @@
       "shinyPalette": [
         "#e467bd",
         "#e2c7f5"
-      ]
+      ],
+      "sprite": "akama",
+      "npcId": 21700,
+      "nameEn": "Akama"
     },
     {
       "id": 68,
-      "name": "Asha Noite Rubra",
+      "name": "Alleria Correventos",
       "rarity": 4,
       "portrait": 4,
       "normalPalette": [
@@ -972,11 +1127,14 @@
       "shinyPalette": [
         "#67e1e4",
         "#c7f5d5"
-      ]
+      ],
+      "sprite": "alleria",
+      "npcId": 125443,
+      "nameEn": "Alleria Windrunner"
     },
     {
       "id": 69,
-      "name": "Kaor da Lua Partida",
+      "name": "Turalyon",
       "rarity": 4,
       "portrait": 5,
       "normalPalette": [
@@ -986,11 +1144,14 @@
       "shinyPalette": [
         "#e4c367",
         "#f5c7c7"
-      ]
+      ],
+      "sprite": "turalyon",
+      "npcId": 120953,
+      "nameEn": "High Exarch Turalyon"
     },
     {
       "id": 70,
-      "name": "Nelar das Sombras",
+      "name": "Grommash Grito Infernal",
       "rarity": 4,
       "portrait": 6,
       "normalPalette": [
@@ -1000,11 +1161,14 @@
       "shinyPalette": [
         "#9e67e4",
         "#c7d4f5"
-      ]
+      ],
+      "sprite": "grommash",
+      "npcId": 142275,
+      "nameEn": "Grommash Hellscream"
     },
     {
       "id": 71,
-      "name": "Niva Aurora",
+      "name": "Thrall",
       "rarity": 4,
       "portrait": 7,
       "normalPalette": [
@@ -1014,11 +1178,14 @@
       "shinyPalette": [
         "#67e47a",
         "#e1f5c7"
-      ]
+      ],
+      "sprite": "thrall",
+      "npcId": 4949,
+      "nameEn": "Thrall"
     },
     {
       "id": 72,
-      "name": "Sael da Neve",
+      "name": "Varian Wrynn",
       "rarity": 4,
       "portrait": 0,
       "normalPalette": [
@@ -1028,11 +1195,14 @@
       "shinyPalette": [
         "#e46779",
         "#f5c7ef"
-      ]
+      ],
+      "sprite": "varian",
+      "npcId": 11699,
+      "nameEn": "Varian Wrynn"
     },
     {
       "id": 73,
-      "name": "Bren dos Fiordes",
+      "name": "Anduin Wrynn",
       "rarity": 4,
       "portrait": 1,
       "normalPalette": [
@@ -1042,25 +1212,31 @@
       "shinyPalette": [
         "#679ee4",
         "#c7f5ee"
-      ]
+      ],
+      "sprite": "anduin",
+      "npcId": 1747,
+      "nameEn": "Anduin Wrynn"
     },
     {
       "id": 74,
-      "name": "Vala das Serpes",
+      "name": "Sylvanas Correventos",
       "rarity": 4,
       "portrait": 2,
       "normalPalette": [
-        "#4c1b98",
-        "#e48aea"
+        "#392255",
+        "#a58cb9"
       ],
       "shinyPalette": [
-        "#c2e467",
-        "#f5e0c7"
-      ]
+        "#194e32",
+        "#ffd56e"
+      ],
+      "sprite": "sylvanas",
+      "npcId": 10181,
+      "nameEn": "Lady Sylvanas Windrunner"
     },
     {
       "id": 75,
-      "name": "Torun Escamado",
+      "name": "Uther o Arauto da Luz",
       "rarity": 4,
       "portrait": 3,
       "normalPalette": [
@@ -1070,11 +1246,14 @@
       "shinyPalette": [
         "#e267e4",
         "#d3c7f5"
-      ]
+      ],
+      "sprite": "uther",
+      "npcId": 26528,
+      "nameEn": "Uther the Lightbringer"
     },
     {
       "id": 76,
-      "name": "A Ossada",
+      "name": "Tyrande Murmuréolo",
       "rarity": 4,
       "portrait": 4,
       "normalPalette": [
@@ -1084,25 +1263,31 @@
       "shinyPalette": [
         "#67e4bd",
         "#c8f5c7"
-      ]
+      ],
+      "sprite": "tyrande",
+      "npcId": 7999,
+      "nameEn": "Tyrande Whisperwind"
     },
     {
       "id": 77,
-      "name": "Elyra dos Portais",
+      "name": "Jaina Proudmoore",
       "rarity": 4,
       "portrait": 5,
       "normalPalette": [
-        "#1b5798",
-        "#8f8aea"
+        "#3666b3",
+        "#eceaff"
       ],
       "shinyPalette": [
-        "#e49967",
-        "#f5c7d6"
-      ]
+        "#a41137",
+        "#efeff4"
+      ],
+      "sprite": "jaina",
+      "npcId": 4968,
+      "nameEn": "Lady Jaina Proudmoore"
     },
     {
       "id": 78,
-      "name": "Ilan da Espiral",
+      "name": "Khadgar",
       "rarity": 4,
       "portrait": 6,
       "normalPalette": [
@@ -1112,11 +1297,14 @@
       "shinyPalette": [
         "#7467e4",
         "#c7e3f5"
-      ]
+      ],
+      "sprite": "khadgar",
+      "npcId": 18166,
+      "nameEn": "Khadgar"
     },
     {
       "id": 79,
-      "name": "Rainha de Âmbar",
+      "name": "Malfurion Tempesfúria",
       "rarity": 4,
       "portrait": 7,
       "normalPalette": [
@@ -1126,25 +1314,31 @@
       "shinyPalette": [
         "#7fe467",
         "#f1f5c7"
-      ]
+      ],
+      "sprite": "malfurion",
+      "npcId": 15362,
+      "nameEn": "Malfurion Stormrage"
     },
     {
       "id": 80,
-      "name": "Imperatriz do Gelo",
+      "name": "Arthas (O Lich Rei)",
       "rarity": 5,
       "portrait": 0,
       "normalPalette": [
-        "#1b986b",
-        "#8ad9ea"
+        "#273446",
+        "#78cdff"
       ],
       "shinyPalette": [
-        "#e467a3",
-        "#ecc7f5"
-      ]
+        "#fffaf0",
+        "#edba46"
+      ],
+      "sprite": "lich_rei",
+      "npcId": 24266,
+      "nameEn": "Arthas, Lich King"
     },
     {
       "id": 81,
-      "name": "Sentinela Glacial",
+      "name": "Kel'Thuzad",
       "rarity": 5,
       "portrait": 1,
       "normalPalette": [
@@ -1154,25 +1348,31 @@
       "shinyPalette": [
         "#67c8e4",
         "#c7f5de"
-      ]
+      ],
+      "sprite": "kelthuzad",
+      "npcId": 15990,
+      "nameEn": "Kel'Thuzad"
     },
     {
       "id": 82,
-      "name": "Titã da Brasa",
+      "name": "Ragnaros",
       "rarity": 5,
       "portrait": 2,
       "normalPalette": [
-        "#221b98",
-        "#c38aea"
+        "#ec4314",
+        "#ffcc42"
       ],
       "shinyPalette": [
-        "#e4dc67",
-        "#f5d1c7"
-      ]
+        "#1865ed",
+        "#84eaff"
+      ],
+      "sprite": "ragnaros",
+      "npcId": 11502,
+      "nameEn": "Ragnaros"
     },
     {
       "id": 83,
-      "name": "Sol Negro",
+      "name": "Archimonde",
       "rarity": 5,
       "portrait": 3,
       "normalPalette": [
@@ -1182,11 +1382,14 @@
       "shinyPalette": [
         "#b867e4",
         "#c7caf5"
-      ]
+      ],
+      "sprite": "archimonde",
+      "npcId": 17968,
+      "nameEn": "Archimonde"
     },
     {
       "id": 84,
-      "name": "Rei de Basalto",
+      "name": "Kil'jaeden",
       "rarity": 5,
       "portrait": 4,
       "normalPalette": [
@@ -1196,25 +1399,31 @@
       "shinyPalette": [
         "#67e493",
         "#d8f5c7"
-      ]
+      ],
+      "sprite": "kiljaeden",
+      "npcId": 25315,
+      "nameEn": "Kil'jaeden"
     },
     {
       "id": 85,
-      "name": "Sombra dos Mil Olhos",
+      "name": "Illidan Tempesfúria",
       "rarity": 5,
       "portrait": 5,
       "normalPalette": [
-        "#1b8198",
-        "#8aa5ea"
+        "#452458",
+        "#76ef2b"
       ],
       "shinyPalette": [
-        "#e46f67",
-        "#f5c7e5"
-      ]
+        "#fffaf4",
+        "#fac54d"
+      ],
+      "sprite": "illidan",
+      "npcId": 22917,
+      "nameEn": "Illidan Stormrage"
     },
     {
       "id": 86,
-      "name": "Yara do Eclipse",
+      "name": "Gul'dan",
       "rarity": 5,
       "portrait": 6,
       "normalPalette": [
@@ -1224,11 +1433,14 @@
       "shinyPalette": [
         "#6784e4",
         "#c7f3f5"
-      ]
+      ],
+      "sprite": "guldan",
+      "npcId": 17008,
+      "nameEn": "Gul'dan"
     },
     {
       "id": 87,
-      "name": "Khar Devorador",
+      "name": "Medivh",
       "rarity": 5,
       "portrait": 7,
       "normalPalette": [
@@ -1238,11 +1450,14 @@
       "shinyPalette": [
         "#a9e467",
         "#f5eac7"
-      ]
+      ],
+      "sprite": "medivh",
+      "npcId": 15608,
+      "nameEn": "Medivh"
     },
     {
       "id": 88,
-      "name": "Dragoa de Ônix",
+      "name": "Asa da Morte (Deathwing)",
       "rarity": 5,
       "portrait": 0,
       "normalPalette": [
@@ -1252,11 +1467,14 @@
       "shinyPalette": [
         "#e467cd",
         "#dcc7f5"
-      ]
+      ],
+      "sprite": "asa_da_morte",
+      "npcId": 56173,
+      "nameEn": "Deathwing"
     },
     {
       "id": 89,
-      "name": "Arauto da Ruína",
+      "name": "Alexstrasza",
       "rarity": 5,
       "portrait": 1,
       "normalPalette": [
@@ -1266,11 +1484,14 @@
       "shinyPalette": [
         "#67e4d7",
         "#c7f5cf"
-      ]
+      ],
+      "sprite": "alexsztrasza",
+      "npcId": 33536,
+      "nameEn": "Alexstrasza"
     },
     {
       "id": 90,
-      "name": "Oráculo Cego",
+      "name": "Yogg-Saron",
       "rarity": 5,
       "portrait": 2,
       "normalPalette": [
@@ -1280,11 +1501,14 @@
       "shinyPalette": [
         "#e4b267",
         "#f5c7cc"
-      ]
+      ],
+      "sprite": "yogg_saron",
+      "npcId": 33288,
+      "nameEn": "Yogg-Saron"
     },
     {
       "id": 91,
-      "name": "A Última Estrela",
+      "name": "Ysera",
       "rarity": 5,
       "portrait": 3,
       "normalPalette": [
@@ -1294,7 +1518,10 @@
       "shinyPalette": [
         "#8e67e4",
         "#c7daf5"
-      ]
+      ],
+      "sprite": "ysera",
+      "npcId": 27789,
+      "nameEn": "Ysera"
     }
   ],
   "zones": [
