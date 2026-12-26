@@ -750,19 +750,21 @@
     },
     {
       "id": 46,
-      "name": "Southsea Swashbuckler",
+      "name": "Chen Malte do Trovão",
       "rarity": 2,
       "portrait": 6,
       "normalPalette": [
-        "#1b9862",
-        "#8ae0ea"
+        "#15583d",
+        "#c09958"
       ],
       "shinyPalette": [
-        "#e467ac",
-        "#e8c7f5"
+        "#5a43ad",
+        "#f3ce75"
       ],
-      "npcId": 7858,
-      "nameEn": "Southsea Swashbuckler"
+      "npcId": 56133,
+      "nameEn": "Chen Stormstout",
+      "sprite": "chen",
+      "lightBackdrop": true
     },
     {
       "id": 47,

@@ -70,6 +70,9 @@ it('liga cada PNG enviado a uma unidade e recolore apenas a variante astral',()=
   expect(heroes.map(h=>h.sprite+'.png').sort()).toEqual(files.sort())
   for(const h of heroes){
     const render=(shiny:boolean)=>renderToStaticMarkup(createElement(Avatar,{species:h.id,shiny}))
+    if(h.sprite==='chen'){
+      for(const shiny of [false,true])expect(render(shiny)).toContain('type="matrix"')
+    }
     expect(render(false)).toContain('/sprites/'+h.sprite+'.png')
     expect(render(false)).not.toContain('feComponentTransfer')
     expect(render(true)).toContain('feComponentTransfer')

@@ -8,7 +8,7 @@
 - [x] Recalibrar poções, orbes e Templo com 300 trajetórias de 30 dias e [comparar os preços e a rota de espera](reports/phase5-prices.md).
 - [x] Recalibrar a curva de XP com metas da Fase 4 e [comparar 300 jogadores com e sem Templo em 30 dias](BALANCE_REPORT.md).
 - [x] Substituir o corte diário de XP por redução linear, mostrar a taxa do próximo abate e repetir a simulação com e sem Templo.
-- [x] Corrigir os nomes das unidades e vincular os 43 sprites enviados, incluindo Renault Mograine no Monastério Escarlate e Darion Mograine nas Terras Pestilentas.
+- [x] Corrigir os nomes das unidades e vincular os 44 sprites enviados, incluindo Chen Malte do Trovão em Tanaris, Renault Mograine no Monastério Escarlate e Darion Mograine nas Terras Pestilentas.
 - [ ] Conferir com dados reais a velocidade de progressão e a frequência de rituais antes do nível máximo.
 
 ## Histórico

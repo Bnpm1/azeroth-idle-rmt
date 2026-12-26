@@ -11,20 +11,23 @@ export function Avatar({species,shiny}:{species:number,shiny:boolean}){
   const [cloth,trim]=shiny?def.shinyPalette:def.normalPalette
   const filterId=useId()
   if(def.sprite){
+    const filtered=shiny||def.lightBackdrop
     const channel=(i:number)=>[0,...[cloth,trim].map(hex=>parseInt(hex.slice(i,i+2),16)/255),1].join(' ')
     return <svg className="avatar" viewBox="0 0 120 146" aria-label={def.name}>
-      {shiny&&<filter id={filterId} colorInterpolationFilters="sRGB">
-        <feColorMatrix type="saturate" values="0"/>
+      {filtered&&<filter id={filterId} colorInterpolationFilters="sRGB">
+        {/* Fade the baked-in light checkerboard before applying the astral palette. */}
+        {def.lightBackdrop&&<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -2 -1 0 3.4"/>}
+        {shiny&&<><feColorMatrix type="saturate" values="0"/>
         <feComponentTransfer>
           <feFuncR type="table" tableValues={channel(1)}/>
           <feFuncG type="table" tableValues={channel(3)}/>
           <feFuncB type="table" tableValues={channel(5)}/>
-        </feComponentTransfer>
+        </feComponentTransfer></>}
       </filter>}
       <ellipse cx="60" cy="136" rx="48" ry="8" fill={trim} opacity=".65"/>
       <ellipse cx="60" cy="136" rx="44" ry="6" fill={cloth}/>
       <image href={'/sprites/'+def.sprite+'.png'} width="120" height="137" preserveAspectRatio="xMidYMax meet"
-        filter={shiny?'url(#'+filterId+')':undefined}/>
+        filter={filtered?'url(#'+filterId+')':undefined}/>
     </svg>
   }
   const i=def.portrait

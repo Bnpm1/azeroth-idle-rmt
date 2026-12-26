@@ -259,6 +259,7 @@ it('mantém os personagens enviados nas zonas e raridades correspondentes',()=>{
     ['Hogger','Floresta de Elwynn',2,'hogger'],
     ['Edwin VanCleef','Minas Mortas',2,'edwin_vancleef'],
     ['Renault Mograine','Monastério Escarlate',2,'r_mograine'],
+    ['Chen Malte do Trovão','Tanaris',2,'chen'],
     ['Darion Mograine','Terras Pestilentas',3,'mograine'],
     ['Jaina Proudmoore','Dalaran',4,'jaina'],
     ['Illidan Tempesfúria','Templo Negro',5,'illidan'],
@@ -268,7 +269,9 @@ it('mantém os personagens enviados nas zonas e raridades correspondentes',()=>{
   expect(new Set(c.heroes.map(h=>h.nameEn)).size).toBe(92)
   expect(new Set(c.heroes.map(h=>h.npcId)).size).toBe(92)
   expect(c.heroes.every(h=>Number.isInteger(h.npcId)&&h.npcId>0&&(h.sprite||h.name===h.nameEn))).toBe(true)
-  expect(c.heroes.filter(h=>h.sprite)).toHaveLength(43)
+  expect(c.heroes.filter(h=>h.sprite)).toHaveLength(44)
+  expect(c.heroes[46]).toMatchObject({nameEn:'Chen Stormstout',npcId:56133})
+  expect(c.zones.filter(z=>z.spawnTable.some(t=>t.hero===46)).map(z=>z.name)).toEqual(['Tanaris'])
   expect(c.heroes[51].npcId).toBe(20358)
   expect(c.heroes[55].npcId).toBe(29228)
   for(const [name,zone,rarity,sprite] of locations){
