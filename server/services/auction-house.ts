@@ -29,6 +29,10 @@ function reserve(db:DB,a:Auction,user:number,amount:number){
   move(db,user,a.currency==='gold'?{gold:-amount,heldGold:amount}:{credits:-amount,escrow:amount},
     amount>0?'reserve':'release',a.id)
 }
+export function auctionFee(price:number,credits:boolean,vip:boolean){
+  const rate=credits?policy.rake:vip?policy.vipFee:b.auctionFee
+  return Math.ceil(price*Math.round(rate*10000)/10000)
+}
 function close(db:DB,a:Auction,reason:'sale'|'cancel'|'expired'){
   check(db.prepare('DELETE FROM auctions WHERE id=? AND version=?').run(a.id,a.version).changes,stale)
   const owner=a.bidder??a.seller
@@ -38,8 +42,7 @@ function close(db:DB,a:Auction,reason:'sale'|'cancel'|'expired'){
   }else check(db.prepare(`UPDATE inventory SET user=?,version=version+1 WHERE id=? AND user=? AND version=?
     AND bound=0 AND binding='BoE' AND equipped IS NULL`).run(owner,a.item,a.seller,a.itemVersion).changes,stale)
   const vip=db.prepare('SELECT 1 FROM vip WHERE user=? AND expires_ms>?').get(a.seller,Date.now())
-  const rate=a.currency==='credits'?policy.rake:vip?policy.vipFee:b.auctionFee
-  const fee=Math.ceil(a.bid*Math.round(rate*10000)/10000)
+  const fee=auctionFee(a.bid,a.currency==='credits',!!vip)
   if(a.bidder!==null){
     move(db,a.bidder,a.currency==='gold'?{heldGold:-a.bid}:{escrow:-a.bid},'purchase',a.id)
     if(a.currency==='credits'){

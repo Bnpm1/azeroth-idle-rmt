@@ -6,19 +6,7 @@ O build de produção foi testado no Chromium em computador e celular, com cria�
 
 ### Monte Carlo
 
-`npm run simulate` grava [o relatório de simulação](reports/simulation.json). A variante `npm run simulate -- --apply` altera somente `soloHealerDamage` em `shared/data/balance-config.json` se a configuração selecionada cumprir os critérios de validação. Recompile depois de aplicar um ajuste. Não execute o ajuste no processo que atende os jogadores.
-
-A busca compara seis coeficientes com as mesmas sementes para os curadores. Minimiza a distância logarítmica da mediana para a dos DPS, com penalidade por trajetórias incompletas. No ajuste, a mediana dos curadores caiu de 128 para 56 minutos ao trocar 0,65 por 1,05. O coeficiente de grupo continua em 0,65.
-
-A validação usa outras 432 sementes, duas para cada combinação das 27 especializações e oito raças. Todos os perfis passaram pelos chefes até o nível 80. A mediana geral foi de 56 minutos e o percentil 90 foi de 65 minutos.
-
-| Função | Trajetórias | Mediana | Percentil 90 |
-| --- | ---: | ---: | ---: |
-| DPS | 304 | 56 min | 66 min |
-| Tanque | 48 | 53 min | 61 min |
-| Cura | 80 | 57 min | 65 min |
-
-A simulação usa o combate e os drops do motor. O jogador simulado começa sem equipamento. A cada minuto escolhe os itens obtidos com maior atributo ofensivo por espaço, desempata pelo total de atributos, prioriza talentos de poder, crítico e vida e tenta o chefe se estiver elegível. Avança automaticamente para a próxima zona. Não compra itens, usa consumíveis nem faz instâncias. O tempo mede os ciclos de jogo, sem atrasos humanos. O limite é de seis horas. Os critérios iniciais de aceitação são pelo menos 98% de conclusão por especialização e razão máxima de 1,20 entre medianas das funções. Essas metas são hipóteses de projeto para revisão após telemetria real.
+Execute `npm run simulate` para calibrar os coeficientes e gerar o [relatório de 30 dias](BALANCE_REPORT.md). Consulte o [README](README.md) para interpretar a execução e configurar o servidor. O arquivo `reports/simulation.json` é histórico e descreve a calibração de classes anterior.
 
 ### Desempenho
 

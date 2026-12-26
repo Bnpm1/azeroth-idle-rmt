@@ -106,13 +106,13 @@ export function api(db:DB,secret:string,g=gateway()){
       res.json(req.body.provider==='stripe'?await economy(db,user,{...req.body,action:'checkout'},g):await pix(db,user,req.body))
     }catch(e){const error=failure(e);res.status(error.status).json(error)}
   })
-  app.all('/api/admin/:route',async(req,res)=>{
+  app.all('/api/admin/:route?',async(req,res)=>{
     try{
       const user=verify(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1])
       if(!db.prepare("SELECT 1 FROM users WHERE id=? AND role='ADMIN'").get(user))return void res.sendStatus(403)
       check(['GET','POST'].includes(req.method))
       const read=req.method==='GET'
-      res.json(await admin(db,user,req.params.route,read?req.query:req.body,read))
+      res.json(await admin(db,user,req.params.route??'metrics',read?req.query:req.body,read))
     }catch(e){const error=failure(e);res.status(error.status).json(error)}
   })
   app.get('/api/ranking',(_req,res)=>res.json(db.prepare(`SELECT h.name,json_extract(u.perks,'$.title') title,

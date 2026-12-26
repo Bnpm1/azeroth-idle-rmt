@@ -1,6 +1,10 @@
 # Azeroth Idle
 
-Use o Node.js 22 com o módulo nativo de SQLite compilado para essa versão. Execute `npm run dev` para iniciar a API na porta 3000 e o cliente React via Vite. O cliente encaminha `/api` e `/ws` para a API. Execute `npm run build` e depois `npm start` para servir o cliente compilado em `dist/` e a API na porta 3000.
+## Execução local
+
+Use o Node.js 22 com o módulo nativo de SQLite compilado para essa versão. Execute `npm run dev` para iniciar a API na porta 3000 e o cliente React via Vite. Acesse http://localhost:5173 ou a porta indicada pelo Vite. O cliente encaminha `/api` e `/ws` para a API. Execute `npm run build` e depois `npm start` para servir o cliente compilado em `dist/` e a API na porta 3000.
+
+Neste workspace, o SQLite foi compilado para o Node 22. Se o terminal abrir com o Node 24, execute `export PATH="/workspace/.azeroth-node/node_modules/.bin:$PATH"` na sessão antes de rodar os comandos. As dependências já estão instaladas.
 
 ## Demonstração local
 
@@ -70,6 +74,26 @@ O evento `tick` é enviado a cada segundo. Conexões simultâneas da conta compa
 - Loot de instância é BoP. Equipar itens BoE, inclusive montarias cosméticas (slot -1), cria vínculo permanente à conta. Desequipe o item anterior antes de substituir. O contador de garantia de lendários BoE usa abates de mundo por herói.
 - O servidor consome segundos inteiros desde o último registro, preserva frações e descarta o excedente do teto. O VIP é verificado no momento do processamento. A simulação offline usa o mesmo combate do modo conectado e roda de forma síncrona. A capacidade para reconexões simultâneas ainda não foi medida.
 - A carteira guarda ouro, gemas, créditos e as reservas de ouro e créditos.
+
+## Calibração e QA
+
+Na raiz, rode `npm run simulate` com o servidor parado. A seed em `shared/data/balance-config.json` controla as 300 trajetórias de 30 dias. O script começa pela configuração em disco, executa até 15 rodadas e grava os coeficientes somente se todas as metas forem atingidas. A execução substitui [BALANCE_REPORT.md](BALANCE_REPORT.md), inclusive quando a configuração já passa na primeira rodada. Em caso de falha, o comando termina com código diferente de zero. Recompile e reinicie após o ajuste.
+
+O simulador verifica se reparos, encantamentos e profissões representam, cada um, de 25% a 40% da queima no mês e nos dias 15–30. A comparação usa a [referência anterior à redistribuição](reports/burn-before.json). O autoajuste preserva os preços de +1 a +3 e as taxas de leilão. As tentativas a partir de +4, o custo de fabricar uma poção e a parcela variável de reparo podem mudar.
+
+Depois do nível 60, vença ao menos uma instância, mantenha uma peça +3 ou superior equipada e alcance GearScore de sete vezes o nível. A experiência por abate diminui após 8.500 abates por dia UTC. A cada 100 abates, o custo de reparo acumula uma parcela do ouro da faixa. A tela do passe mostra o total a pagar. Os lendários BoE usam tentativas espaçadas por `progression.legendEvery` abates de nível 60 ou superior. A proteção aumenta a probabilidade e garante a recompensa no limite de tentativas.
+
+## Pagamentos em produção
+
+Configure as variáveis de ambiente no processo do servidor ou no gerenciador de segredos da hospedagem. O projeto não carrega arquivos `.env` automaticamente. Use um banco de produção separado e defina `NODE_ENV=production`, `DEMO=0`, `PUBLIC_URL`, `DB_PATH` e `JWT_SECRET`. Nunca exponha chaves no cliente, no JSON de balanceamento ou no Git.
+
+| Provedor | Variáveis no servidor | Webhook POST |
+| --- | --- | --- |
+| Stripe | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | `/api/stripe/webhook` |
+| Pix Mercado Pago | `MP_TOKEN`, `MP_WEBHOOK_SECRET` | `/api/pix/mp/webhook` |
+| Pix Asaas | `ASAAS_KEY`, `ASAAS_WEBHOOK_TOKEN`, `ASAAS_CUSTOMER_<id do usuário>` | `/api/pix/asaas/webhook` |
+
+Os saques Pix exigem revisão e pagamento manual. O E2E usa o banco de demonstração e a recarga local. A homologação externa continua pendente. Use `GET /api/admin` com o token de um administrador para consultar emissão, queima, volume e rake.
 
 ## Validação
 

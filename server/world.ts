@@ -1,6 +1,7 @@
+import {xpPerKill,xpRequired,legends,regularLoot,wear,harvest} from './rules'
 import {missions,perks,store,type Perks} from './perks'
 import type {DB} from './db'
-import {attributes,b,c,curve,gear,heal,pick,receive,strike,type Hero,type Item,type Hit,type Fighter} from './combat'
+import {attributes,b,c,mobHealth,curve,gear,heal,pick,receive,strike,type Hero,type Item,type Hit,type Fighter} from './combat'
 
 import {audit,check,getPass,savePass,policy,seasonAt,type Wallet} from './ledger'
 export {check,RuleError} from './ledger'
@@ -62,25 +63,20 @@ export class World {
         else this.gold+=b.scrapGold
       }else this.add(item)
     }
-    if(++s.pity>=b.pity || Math.random()<b.legendRate){
-      s.pity=0
-      collect(gear(level,5,0,Math.floor(Math.random()*c.legends.length)))
-    } else if(Math.random()<b.mountRate){
+    legends(s,level,1,collect)
+    if(Math.random()<b.mountRate){
       collect({slot:-1,data:{name:pick(c.mounts),rarity:3,tier:0,legend:-1,stats:[]}})
-    } else if(Math.random()<b.dropRate){
-      let roll=Math.random()*b.rarityWeights.reduce((v,w)=>v+w,0)
-      const rarity=b.rarityWeights.findIndex(w=>(roll-=w)<0)
-      if(rarity<=0){
-        if(this.perks.pet)this.job(h).dust++
-        else this.gold+=b.scrapGold
-      }
-      else collect(gear(level,rarity,rarity===4?Math.ceil(level*c.sets.length/b.levelCap):0))
+    }else if(Math.random()<b.dropRate){
+      const item=regularLoot(level)
+      if(item)collect(item)
+      else if(this.perks.pet)this.job(h).dust++
+      else this.gold+=b.scrapGold
     }
   }
   work(h:Hero,j:Job,f:ReturnType<World['fighter']>){
     switch(j.job){
       case 0: j.ore+=Math.floor(b.gather*f.a.mining); break
-      case 1: j.herbs+=b.gather; break
+      case 1: j.herbs+=harvest(b.professionSeconds); break
       case 2:
         if(j.ore>=b.oreCost){
           j.ore-=b.oreCost
@@ -108,6 +104,7 @@ export class World {
     let event=history.length?this.db.prepare<[number],{xp:number,drops:number}>(
       'SELECT * FROM event_history WHERE at<=? ORDER BY at DESC LIMIT 1').get(start)??{xp:1,drops:1}:this.events
     let f=this.fighter(h)
+    s.enchanted=this.equipped.some(i=>i.equipped===h.id&&i.plus>=b.progression.minPlus)
     s.hp=Math.min(s.hp,f.a.hp)
     for(let t=0;t<seconds;t++){
       if(s.buff) s.buff--
@@ -121,7 +118,7 @@ export class World {
       }
       if(s.delay>=1&&!this.perks.mount){s.delay--;continue}
       const level=Math.min(z.max,s.level)
-      const hp=curve(b.mobHp,level)
+      const hp=mobHealth(level)
       if(!s.enemy){
         s.enemy=hp
         s.mob=pick(z.mobs)
@@ -141,7 +138,7 @@ export class World {
       s.zoneKills[s.zone]=(s.zoneKills[s.zone]??0)+1
       s.delay=this.perks.mount?0:(s.delay??0)+policy.delay
       if(s.kills%policy.wearEvery===0){
-        s.durability=Math.max(0,(s.durability??policy.durability)-1)
+        wear(s,level,1)
         if(!s.durability)f=this.fighter(h)
       }
       const time=start+(t+1)*1000,season=seasonAt(time)
@@ -154,16 +151,19 @@ export class World {
       this.gold+=curve(b.goldKill,level)
       s.rep+=Math.round(b.repKill*f.a.rep)
       for(let i=0;i<event.drops;i++)this.loot(h,level)
+      const day=Math.floor(time/86400000)
+      if(day!==s.xpDay){s.xpDay=day;s.dailyKills=0}
       if(s.level<z.max){
-        const gained=Math.round(curve(b.xpKill,level)*f.a.xp*event.xp*(time<this.perks.boost?1+policy.boost:1))
+        const gained=xpPerKill(s,f.a.gearScore,f.a.xp*event.xp*(time<this.perks.boost?1+policy.boost:1))
         s.xp+=gained
         this.gainedXP+=gained
-        while(s.level<z.max && s.xp>=curve(b.xpRequired,s.level)){
-          s.xp-=curve(b.xpRequired,s.level++)
+        while(s.level<z.max && s.xp>=xpRequired(s.level)){
+          s.xp-=xpRequired(s.level++)
           f=this.fighter(h)
           if(s.level===b.levelCap) s.xp=0
         }
       }
+      s.dailyKills++
       heal(f,f.a.hp*b.regen)
     }
   }

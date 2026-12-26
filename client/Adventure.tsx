@@ -38,6 +38,7 @@ export function Combat({live:{hero:h,game,send},go}:View){
         <span className={s.skill===skill?'active':''} key={i}><Glyph name={h.spec.glyphs[i]}/>{skill}</span>)}</div>
       <div className="line"><span>Experiência</span><span>{capped?'Limite da zona':fmt(s.xp)+' / '+fmt(h.nextXp)+' XP'}</span></div>
       <Meter value={capped?h.nextXp:s.xp} max={h.nextXp} color="xp"/>
+      {s.level>=60&&s.level<b.levelCap&&<p>Para ganhar XP, vença uma instância, equipe uma peça +{b.progression.minPlus} ou superior e alcance GearScore {s.level*b.progression.endGear}. Após {b.progression.fullKills} abates no dia UTC, a XP cai para {Math.round(b.progression.fatigue*100)}%.</p>}
       <div className="metrics"><span>{fmt(s.zoneKills?.[s.zone]??0)} abates na zona · {fmt(s.kills)} no total</span><span>{fmt(s.rep)} reputação</span><span title="Abates para garantir um item lendário">Lendário · {fmt(s.pity)} / {fmt(b.pity)}</span></div>
     </div>
     <div className="panel line wrap">

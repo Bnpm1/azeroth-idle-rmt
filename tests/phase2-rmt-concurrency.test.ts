@@ -183,7 +183,9 @@ it.each(['mp','asaas'])('confirma Pix %s na API antes de creditar e rejeita reen
 it('embala, transfere e consome uma poção uma única vez',async()=>{
   for(const user of [1,2])play(db,user,{type:'create',name:'Hero',race:0,class:0,spec:0})
   db.exec('UPDATE professions SET herbs=100 WHERE hero=1')
+  const initialGold=wallet(db,1).gold
   await send(1,'use',{resource:'potion',hero:1})
+  expect(wallet(db,1).gold).toBe(initialGold-policy.craft)
   const item=new World(db,1,Date.now()).items()[0].id
   await send(1,'list',{currency:'gold',price:100,buyout:100,item,version:0})
   await expect(send(1,'use',{resource:'potion',hero:1,item,version:1})).rejects.toThrow()

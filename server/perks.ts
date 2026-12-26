@@ -1,3 +1,4 @@
+import {repairCost,craftCost} from './rules'
 import {z} from 'zod'
 import {c,b} from './combat'
 import {check,day,move,policy} from './ledger'
@@ -63,9 +64,10 @@ export function extra(db:DB,user:number,x:z.infer<typeof extras[number]>,now:num
       check(p.chests>0);p.chests--
       move(db,user,{gold:policy.chestGold},'chest',hero)
     }else if(r==='train'||r==='repair'){
-      move(db,user,{gold:-(r==='train'?policy.training:policy.repair)},r,hero)
+      const bill=Number(db.prepare("SELECT json_extract(state,'$.repairBill') FROM heroes WHERE id=?").pluck().get(hero))
+      move(db,user,{gold:-(r==='train'?policy.training:repairCost(bill))},r,hero)
       db.prepare(r==='train'?"UPDATE heroes SET state=json_set(state,'$.training',coalesce(json_extract(state,'$.training'),0)+1) WHERE id=?":
-        "UPDATE heroes SET state=json_set(state,'$.durability',?) WHERE id=?").run(...(r==='train'?[hero]:[policy.durability,hero]))
+        "UPDATE heroes SET state=json_set(state,'$.durability',?,'$.repairBill',0) WHERE id=?").run(...(r==='train'?[hero]:[policy.durability,hero]))
     }else if(x.item!==undefined){
       check(db.prepare(`DELETE FROM inventory WHERE user=? AND id=? AND version=? AND slot=-2 AND json_extract(data,'$.name')=?
         AND NOT EXISTS (SELECT 1 FROM auctions WHERE item=inventory.id)`).run(user,x.item,x.version,c.commerce[r]).changes)
@@ -74,7 +76,7 @@ export function extra(db:DB,user:number,x:z.infer<typeof extras[number]>,now:num
     }else{
       const field=r==='potion'?'herbs':r,n=r==='potion'?b.herbCost:1
       check(db.prepare('UPDATE professions SET '+field+'='+field+'-? WHERE hero=? AND '+field+'>=?').run(n,hero,n).changes)
-      if(r==='potion')move(db,user,{gold:-policy.craft},'craft',hero)
+      if(r==='potion')move(db,user,{gold:-craftCost(1)},'craft',hero)
       db.prepare("INSERT INTO inventory(user,data,slot,binding,bound) VALUES(?,?,-2,'BoE',0)")
         .run(user,JSON.stringify({name:c.commerce[r],rarity:1,tier:0,legend:-1,stats:[]}))
     }

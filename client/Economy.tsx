@@ -213,7 +213,7 @@ export const Pass=section(function Pass({data:d,act,live}){
       <form className="line" onSubmit={e=>{e.preventDefault();act('redeem',{code:new FormData(e.currentTarget).get('code')},'Cupom aplicado')}}>
         <input required name="code" placeholder="Cupom"/><button>Resgatar</button></form>
       <div className="line wrap">{['chest','repair','train','ore','herbs','dust','potion'].map((resource,i)=>
-        <button key={resource} onClick={()=>act('use',{hero,resource},'Concluído')}>{['Abrir baú ('+d.perks.chests+')','Reparar · '+p.repair+' ouro','Treinar · '+p.training+' ouro','Embalar minério','Embalar ervas','Embalar pó','Criar poção · '+p.craft+' ouro'][i]}</button>)}</div>
+        <button key={resource} onClick={()=>act('use',{hero,resource},'Concluído')}>{['Abrir baú ('+d.perks.chests+')','Reparar · '+(p.repair+(live.hero.state.repairBill??0))+' ouro','Treinar · '+p.training+' ouro','Embalar minério','Embalar ervas','Embalar pó','Criar poção · '+p.craft+' ouro'][i]}</button>)}</div>
       {live.game.inventory.filter(i=>i.slot===-2).map(i=><button key={i.id} onClick={()=>act('use',{hero,item:i.id,version:i.version,resource:Object.keys(c.commerce).find(k=>c.commerce[k as keyof typeof c.commerce]===i.data.name)},'Consumido')}>Usar {i.data.name}</button>)}
 
     </div>

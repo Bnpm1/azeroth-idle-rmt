@@ -107,7 +107,9 @@ describe('economia',()=>{
     create()
     const item=world().add(gear(10,3))
     run('profession',{job:4})
-    db.exec('UPDATE wallets SET gold=10000; UPDATE professions SET dust=100,scrolls=1')
+    const budget=b.upgradeGold.reduce((sum,cost)=>sum+cost,0)+b.upgradeGold[6]+100
+    db.prepare('UPDATE wallets SET gold=?').run(budget)
+    db.exec('UPDATE professions SET dust=100,scrolls=1')
     const rng=vi.spyOn(Math,'random').mockReturnValue(0)
     for(let i=0;i<15;i++){
       if(i===6){
@@ -116,9 +118,8 @@ describe('economia',()=>{
       }
       expect(run('enchant',{item,version:i+Number(i>=6)}).result).toMatchObject({success:true,plus:i+1})
     }
-    const remaining=10000-b.upgradeGold.reduce((x,y)=>x+y)-b.upgradeGold[6]
     expect(()=>run('enchant',{item,version:16})).toThrow()
-    expect(world().wallet.gold).toBe(remaining)
+    expect(world().wallet.gold).toBe(100)
     expect(world().jobs[0]).toMatchObject({scrolls:0,dust:84})
     expect(db.prepare("SELECT count(*) n FROM transaction_logs WHERE action='enchant'").get()).toEqual({n:16})
     expect(()=>db.exec('UPDATE transaction_logs SET action=1')).toThrow()
@@ -154,7 +155,8 @@ it.each([[false,21600],[true,86400]] as const)('limite offline VIP=%s, ignora re
   expect(r.progress.seconds).toBe(seconds)
   expect(r.heroes[0].profession.ore).toBe(seconds/30*4)
   expect(r.heroes[0].state.kills).toBeGreaterThan(b.pity)
-  expect(world().items().filter(i=>i.data.rarity===5 && !i.bound)).toHaveLength(Math.floor(r.heroes[0].state.kills/b.pity))
+  expect(world().items().filter(i=>i.data.rarity===5 && !i.bound)).toHaveLength(0)
+  expect(r.heroes[0].state.pity).toBe(0)
   expect(run('state',fake).progress).toEqual({seconds:0,gold:0,drops:0})
   expect(world().wallet.gold).toBe(r.progress.gold)
   vi.mocked(Date.now).mockReturnValue(now+48*3600000+1000)
@@ -204,7 +206,7 @@ it('autentica REST e WebSocket e envia tick real',async()=>{
     expect((await next()).type).toBe('tick')
   } finally {
     socket.terminate()
-    server.close()
+    server.shutdown()
   }
 })
 
@@ -253,14 +255,22 @@ it('alcança 80 percorrendo as zonas sem editar o nível ou o desbloqueio',()=>{
   create()
   vi.spyOn(Math,'random').mockReturnValue(0.99)
   equipKit()
+  const item=world().equipped[0]
+  run('profession',{job:4})
+  db.exec('UPDATE wallets SET gold=10000; UPDATE professions SET dust=100')
+  for(let i=0;i<b.progression.minPlus;i++)run('enchant',{item:item.id,version:item.version+i})
   let time=now
   for(const zone of [0,2,4,6,8,10,11,12,13,14,15]){
     run('map',{zone})
-    time+=3600000
-    vi.mocked(Date.now).mockReturnValue(time)
-    const status=run('state').heroes[0].state
+    let status=world().heroes[0].state
+    for(let session=0;session<100&&status.level<c.zones[zone].max;session++){
+      time+=b.offlineHours.free*3600000
+      vi.mocked(Date.now).mockReturnValue(time)
+      status=run('tick').heroes[0].state
+    }
+    if(zone===0)expect(run('instance',{instance:0,team:[1]}).result).toMatchObject({win:true})
     expect(status.level).toBe(c.zones[zone].max)
     expect(run('boss').result).toMatchObject({win:true})
   }
   expect(world().heroes[0].state.level).toBe(80)
-})
+},30000)

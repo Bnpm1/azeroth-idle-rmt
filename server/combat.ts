@@ -6,7 +6,7 @@ export const pick = <T>(list:T[]) => list[Math.floor(Math.random()*list.length)]
 export const curve = (pair:number[], level:number) => pair[0]+pair[1]*level
 
 export function initial(zone:number){
-  return {resource:null as number|null,zoneKills:{} as Record<number,number>,training:0,durability:b.economy.durability,delay:0,zone,level:1,xp:0,rep:0,hp:curve(b.hp,1),shield:0,enemy:0,mob:'',kills:0,
+  return {resource:null as number|null,zoneKills:{} as Record<number,number>,training:0,enchanted:false,repairBill:0,xpDay:-1,dailyKills:0,instanceWins:0,legendKills:0,durability:b.economy.durability,delay:0,zone,level:1,xp:0,rep:0,hp:curve(b.hp,1),shield:0,enemy:0,mob:'',kills:0,
     pity:0,talents:[0,0,0],rotation:0,charge:0,buff:0,rest:0,skill:'',proc:''}
 }
 export type State = ReturnType<typeof initial>
@@ -117,7 +117,9 @@ export function receive({s,a}:Fighter,damage:number){
 }
 
 export function encounter(team:Fighter[],level:number,raid:boolean){
-  const max=curve(b.mobHp,level)*(raid?b.instanceHp:b.bossHp)
+  const average=team.reduce((n,f)=>n+f.a.gearScore,0)/team.length
+  const penalty=average<recommended(level)&&(!raid||c.instances.some(d=>d.level===level&&d.type==='raid')||team.every(f=>f.s.level<=level))?b.progression.bossPenalty:1
+  const max=curve(b.mobHp,level)*(raid?b.instanceHp:b.bossHp)*penalty
   const damage=curve(b.mobAttack,level)*(raid?b.instanceAttack:b.bossAttack)
   const limit=raid?b.instanceEnrage:b.zoneEnrage
   const timeline=[max]
@@ -136,3 +138,6 @@ export function encounter(team:Fighter[],level:number,raid:boolean){
   }
   return {timeline,win:false,reason:'enrage',second:limit}
 }
+
+export const recommended=(level:number)=>Math.ceil(level*b.progression.gearPerLevel)
+export const mobHealth=(level:number)=>Math.round(curve(b.mobHp,level)*(1+level*b.mobGrowth))

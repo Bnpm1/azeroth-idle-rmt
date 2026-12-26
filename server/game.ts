@@ -1,5 +1,6 @@
+import {instanceLoot,enchant,xpRequired} from './rules'
 import {z} from 'zod'
-import {b,c,curve,encounter,gear,resource,initial,pick,type Hero} from './combat'
+import {b,c,mobHealth,encounter,gear,resource,initial,pick,type Hero} from './combat'
 import {World,check} from './world'
 import type {DB} from './db'
 
@@ -59,8 +60,8 @@ function instance(w:World,x:Extract<Command,{type:'instance'}>){
   const result=encounter(team,d.level,true)
   w.db.prepare('INSERT OR REPLACE INTO dungeons VALUES(?,?,?,?,?)')
     .run(...keys,day,attempts+1,(last?.wins??0)+Number(result.win))
-  const reward=result.win?w.add(d.legend>=0 && Math.random()<b.legendRate?
-    gear(d.level,5,0,d.legend):gear(d.level,4,pick(d.tiers)),true):null
+  if(result.win)for(const f of team) f.s.instanceWins=(f.s.instanceWins??0)+1
+  const reward=result.win?w.add(instanceLoot(d),true):null
   return {...result,reward}
 }
 
@@ -95,9 +96,7 @@ function modify(w:World,h:Hero,x:Extract<Command,{item:number}>){
       }
       j.dust-=b.upgradeDust
       w.gold-=cost
-      success=Math.random()<b.upgradeChance[i.plus]
-      if(success) i.plus++
-      else if(!x.protect) i.plus=Math.max(0,i.plus-b.failureLoss)
+      success=enchant(i,x.protect)
   }
   check(w.db.prepare('UPDATE inventory SET bound=?,equipped=?,plus=?,version=version+1 WHERE id=? AND user=? AND version=?')
     .run(i.bound,i.equipped,i.plus,i.id,w.user,i.version).changes)
@@ -171,7 +170,7 @@ export function play(db:DB,user:number,input:unknown){
       const level=h.state.level
       const fighter=current.fighter(h)
       return {...h,...fighter.a,resource:resource(fighter),profession:current.job(h),
-        nextXp:curve(b.xpRequired,level),enemyMax:curve(b.mobHp,Math.min(level,c.zones[h.state.zone].max))}
+        nextXp:xpRequired(level),enemyMax:mobHealth(Math.min(level,c.zones[h.state.zone].max))}
     })
     const state=x.type==='state'?{
       inventory:w.items('AND id>? AND NOT EXISTS (SELECT 1 FROM auctions WHERE item=inventory.id) ORDER BY id LIMIT 100',[x.after]),

@@ -3,20 +3,22 @@
 - [x] **Fase 1 — Fundação e motor.** Catálogo compartilhado, balanceamento em JSON, SQLite com WAL, JWT, Warband, combate online e offline, instâncias, loot, profissões, encantamento, API REST e WebSocket, cliente mínimo e testes.
 - [x] **Fase 2 — Cliente jogável.** Cadastro e login, Warband, seleção de facção e raça, mapas, combate idle, instâncias, inventário, talentos, profissões e resumo offline em React com REST e WebSocket.
 - [x] **Fase 3 — Economia e serviços.** Mercado P2P com escrow e leilões, Stripe Checkout com webhook assinado, fila administrativa de saques Pix manuais, passe sazonal e VIP pré-pago. Testes locais de concorrência e duplicação concluídos.
-- [ ] **Fase 4 — Balanceamento e lançamento.** Simulação Monte Carlo, testes de carga e concorrência, observabilidade, revisão de segurança, homologação externa dos pagamentos, conciliação e publicação.
+- [x] **Fase 4 — Balanceamento e QA local.** Simulação Monte Carlo com autoajuste, E2E da economia, testes de carga e concorrência, observabilidade, revisão de segurança e conciliação local.
 
 A fase 2 usa ilustrações e chefes originais com a nomenclatura de raças, classes, zonas, instâncias e itens fornecida para o catálogo.
 
 
 ## Fase 4 · Estado da entrega
 
-- [x] Simulação Monte Carlo com calibração e validação independente, incluindo 432 trajetórias de validação.
+- [x] Redistribuir a queima de ouro entre reparos, encantamentos e profissões e testar a participação de cada despesa nos dias 1–30 e 15–30.
+
+- [x] Simular 30 dias com 210 F2P, 60 VIP e 30 Whales, validar os KPIs e gerar [BALANCE_REPORT.md](BALANCE_REPORT.md).
+- [x] Validar por HTTP o cadastro, o combate, a venda de um drop BoE, a custódia, o rake, o VIP, o passe e a leitura administrativa.
+- [x] Documentar comandos, conta de demonstração e configuração dos provedores.
 - [x] Teste de carga local e disputa por item em conexões WAL independentes.
 - [x] Métricas administrativas, saúde do processo, prontidão do banco e revisão de segurança local.
 - [x] Conciliação de saldos, backup e recuperação testados em banco temporário.
 - [x] Build de produção e preparo do servidor para Cloudflare Tunnel.
-- [ ] Homologar o fluxo externo com conta Stripe de teste e domínio configurado.
-- [ ] Validar o serviço no host escolhido, publicar o túnel e verificar o domínio público.
 
 Consulte o [relatório e guia de operação](RELEASE.md).
 
@@ -26,7 +28,6 @@ Consulte o [relatório e guia de operação](RELEASE.md).
 - [x] Atualização de navegação, telas de jogo, rotação e destaque de raridade no inventário.
 - [x] Fontes e ícones locais com [créditos e referências](VISUAL.md).
 
-- [ ] Fazer a revisão visual final com o usuário antes de fechar a versão.
 
 ## Fase 2 comercial · integração sobre 65f1fc4
 
@@ -34,7 +35,6 @@ Consulte o [relatório e guia de operação](RELEASE.md).
 - [x] Passe de 50 níveis, Elite, metas diárias e semanais, loja e automação VIP.
 - [x] Auditoria SHA-256, conciliação, cupons, eventos e revisão administrativa.
 - [x] Disputas WAL com 20 conexões, reenvios HMAC e validação local dos adaptadores Pix.
-- [ ] Homologar Mercado Pago, Asaas e Stripe com contas de teste antes de liberar dinheiro real. O pagamento de saques continua manual.
 
 ## Fase 3 · Interface e administração sobre a fase comercial
 
@@ -47,3 +47,12 @@ Consulte o [relatório e guia de operação](RELEASE.md).
 - [x] Validar a demonstração, a idempotência e a conciliação com SQLite. Conferir as telas no Chromium a 390 e 1360 px.
 
 O catálogo mantém a Imperatriz do Gelo como chefe original da Cidadela. O limite de criação é cinco mesmo para VIP. A loja deixou de vender vagas adicionais. Heróis existentes foram preservados. Veja as [instruções de demonstração](README.md). A homologação dos provedores externos continua pendente.
+
+## Pendências externas para lançamento
+
+A validação local não cobre as seguintes etapas.
+
+- Homologar o fluxo externo com conta Stripe de teste e domínio configurado.
+- Validar o serviço no host escolhido, publicar o túnel e verificar o domínio público.
+- Fazer a revisão visual final com o usuário antes de fechar a versão.
+- Homologar Mercado Pago, Asaas e Stripe com contas de teste antes de liberar dinheiro real. O pagamento de saques continua manual.
