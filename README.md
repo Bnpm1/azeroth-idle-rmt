@@ -1,8 +1,19 @@
 # Azeroth Idle
 
-Execute `npm run dev` para iniciar a API na porta 3000 e o cliente React via Vite. O cliente encaminha `/api` e `/ws` para a API. Execute `npm run build` e depois `npm start` para servir o cliente compilado em `dist/` e a API na porta 3000.
+Use o Node.js 22 com o módulo nativo de SQLite compilado para essa versão. Execute `npm run dev` para iniciar a API na porta 3000 e o cliente React via Vite. O cliente encaminha `/api` e `/ws` para a API. Execute `npm run build` e depois `npm start` para servir o cliente compilado em `dist/` e a API na porta 3000.
 
-Configure `DB_PATH` para escolher o arquivo SQLite (padrão `game.sqlite`). Em produção, configure `PUBLIC_URL` com a origem pública e `JWT_SECRET` com um segredo aleatório persistente de pelo menos 32 bytes. Em desenvolvimento sem essa variável, reiniciar o servidor invalida os tokens. O JWT expira em 24 horas. Apenas o banco atribui ADMIN ou VIP.
+## Demonstração local
+
+Sem `DB_PATH`, túnel, URL pública ou provedores configurados, o servidor de desenvolvimento inicia com `demo.sqlite`. Use **Entrar** para acessar uma das contas locais.
+
+| Acesso | E-mail | Senha |
+| --- | --- | --- |
+| Jogador | demo@azeroth.local | Demo123! |
+| Administração em `/admin` | admin@azeroth.local | Admin123! |
+
+O seed executa uma única vez em banco vazio. As seis ofertas seguem os prazos normais. Reiniciar preserva compras e saldos. Para uma nova demonstração, use `DEMO=1` com um novo `DB_PATH` vazio. Em **Carteira → Recarga**, selecione um pacote e simule a aprovação Pix. Todos os valores desse banco são fictícios.
+
+Use `DEMO=0` para desativar a demonstração. Em produção, defina `NODE_ENV=production`. O arquivo padrão é `game.sqlite` e o servidor recusa um banco marcado como demonstração. Em produção, configure `PUBLIC_URL` com a origem pública e `JWT_SECRET` com um segredo aleatório persistente de pelo menos 32 bytes. Em desenvolvimento sem essa variável, reiniciar o servidor invalida os tokens. O JWT expira em 24 horas. Apenas o banco atribui ADMIN ou VIP.
 
 Veja o [guia de lançamento e resultados da Fase 4](RELEASE.md) para Cloudflare Tunnel, métricas, balanceamento, backup e conciliação.
 
@@ -12,13 +23,15 @@ Escolha nome, facção, raça, classe e especialização. **Iniciar aventura** a
 
 O combate começa automaticamente e cada herói progride de forma independente. O painel da Warband alterna o herói em foco. Em **Mapas**, as zonas bloqueadas indicam os chefes e adversários de cada região. Ao atingir o teto de nível local, use **Desafiar chefe** em **Combate**. Para entrar em uma masmorra ou raide, escolha os membros da equipe em **Instâncias**.
 
+A Warband permite criar até cinco heróis. O grupo aceita um tanque, um curador e três DPS. O servidor resolve os desafios de uma vez e o cliente reproduz a vida do chefe por segundo. A repetição VIP consome até três chaves por instância a cada dia UTC e para na primeira derrota. O modo gratuito mantém uma chave.
+
 Em **Inventário**, selecione um espaço vazio para filtrar a mochila ou um item para examinar suas propriedades e ações. Os 12 espaços de equipamento e a montaria são individuais. A mochila é compartilhada. Ative Encantamento em **Profissões** para melhorar ou destruir itens. Os pontos gastos em **Talentos** são permanentes.
 
 O resumo offline mostra o tempo aplicado pelo servidor, ouro, itens, abates, níveis, XP inicial e final e variações nos materiais. As recompensas já estão gravadas quando a janela aparece. A interface usa os nomes do catálogo e ilustrações originais, com seis cenários reutilizados conforme o bioma e chefes de criação própria.
 
 ## Mercado, passe e carteira
 
-Negocie itens BoE em **Mercado**, resgate recompensas e renove o VIP em **Passe**. Em **Carteira**, consulte recargas, extrato, créditos reservados e solicitações de saque. O [guia da economia](ECONOMY.md) documenta configuração do Stripe, revisão manual de Pix, taxas, REST e WebSocket.
+Negocie itens BoE em **Mercado**, resgate recompensas em **Passe** e renove a assinatura em **VIP**. Em **Carteira**, consulte recargas, extrato, créditos reservados e solicitações de saque. O [guia da economia](ECONOMY.md) documenta configuração do Stripe, revisão manual de Pix, taxas, REST e WebSocket.
 
 ## Protocolo
 

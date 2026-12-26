@@ -9,7 +9,7 @@ export default function Create({session:t}:{session:Session}){
   const [race,setRace]=useState(0)
   const [cls,setCls]=useState(0)
   const [spec,setSpec]=useState(0)
-  const [auth,setAuth]=useState<'register'|'login'>()
+  const [auth,setAuth]=useState<'register'|'login'|undefined>(location.pathname.startsWith('/admin')?'login':undefined)
   const [intent,setIntent]=useState(false)
   const faction=c.races[race].faction
   const draft={name:name.trim(),race,class:cls,spec}

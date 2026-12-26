@@ -4,7 +4,7 @@ import {check,day,move,policy} from './ledger'
 import type {DB} from './db'
 
 export const extras=[
-  z.object({action:z.literal('shop'),product:z.enum(['bag','hero','scroll']),hero:z.number().int().optional()}),
+  z.object({action:z.literal('shop'),product:z.enum(['bag','scroll']),hero:z.number().int().optional()}),
   z.object({action:z.literal('redeem'),code:z.string().min(4).max(40)}),
   z.object({action:z.literal('filter'),mode:z.enum(['sell','salvage','keep']),rarity:z.number().int().min(0).max(5),score:z.number().int().nonnegative()}),
   z.object({action:z.literal('use'),hero:z.number().int(),resource:z.enum(['ore','herbs','dust','potion','repair','train','chest']),item:z.number().int().optional(),version:z.number().int().optional()})
@@ -49,7 +49,7 @@ export function extra(db:DB,user:number,x:z.infer<typeof extras[number]>,now:num
     move(db,user,{gems},'coupon',x.code)
   }else if(x.action==='shop'){
     const product=x.product
-    const costs={bag:policy.bagGems,hero:policy.heroGems,scroll:policy.scrollGems}
+    const costs={bag:policy.bagGems,scroll:policy.scrollGems}
     move(db,user,{gems:-costs[product]},'shop',product)
     if(product==='scroll')scroll(db,user,x.hero)
     else p[product]++

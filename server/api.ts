@@ -1,3 +1,4 @@
+import {isDemo} from './seed'
 import {pix,notification} from './pix'
 import {admin} from './admin'
 import express from 'express'
@@ -90,6 +91,14 @@ export function api(db:DB,secret:string,g=gateway()){
       res.json({received:true})
     }catch(e){const error=failure(e);res.status(error.status).json(error)}
   })
+  app.post('/api/demo/simulate',async(req,res)=>{
+    try{
+      const user=verify(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1])
+      quotas.take('simulate:'+user,10)
+      check(process.env.NODE_ENV==='development'&&isDemo(db),'Simulação indisponível')
+      res.json(await admin(db,user,'simulate',{account:user,pack:req.body.pack,key:req.body.key},false))
+    }catch(e){const error=failure(e);res.status(error.status).json(error)}
+  })
   app.post('/api/checkout',async(req,res)=>{
     try{
       const user=verify(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1])
@@ -141,6 +150,7 @@ export function api(db:DB,secret:string,g=gateway()){
     }
   })
   app.use(express.static(fileURLToPath(new URL('../dist/',import.meta.url))))
+  app.get('/admin',(_req,res)=>res.sendFile(fileURLToPath(new URL('../dist/index.html',import.meta.url))))
   const sessions=new Map<WebSocket,string>()
   const pending=new Set<WebSocket>()
   ws.on('connection',(socket,request)=>{

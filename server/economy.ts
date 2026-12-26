@@ -1,3 +1,4 @@
+import {isDemo} from './seed'
 import {extras,extra,perks,grant,missions} from './perks'
 import {createHash} from 'node:crypto'
 import {z} from 'zod'
@@ -106,6 +107,12 @@ function snapshot(db:DB,user:number,g?:Gateway){
     FROM transaction_logs WHERE user=? AND json_type(details,'$.delta')='object' ORDER BY id DESC LIMIT 40`).all(user)
     .map(h=>({at:h.at_ms,action:h.action,delta:JSON.parse(h.details).delta as Record<string,number>}))
   return {
+    demo:process.env.NODE_ENV==='development'&&isDemo(db),
+    holds:db.prepare<[number],{id:number,amount:number,until:number}>('SELECT id,amount,until FROM holds WHERE user=? ORDER BY until').all(user),
+    sales:db.prepare<[number],{at:number,id:number,price:number,fee:number,currency:string,name:string}>(`SELECT at_ms at,
+      json_extract(details,'$.id') id,json_extract(details,'$.price') price,json_extract(details,'$.fee') fee,
+      json_extract(details,'$.currency') currency,json_extract(details,'$.name') name
+      FROM transaction_logs WHERE user=? AND action='sale' ORDER BY transaction_logs.id DESC LIMIT 100`).all(user),
     perks:perks(db,user),missions:missions(perks(db,user),now),
     providers:[...(g?['stripe']:[]),...(process.env.MP_TOKEN&&process.env.MP_WEBHOOK_SECRET?['mp']:[]),
       ...(process.env.ASAAS_KEY&&process.env.ASAAS_WEBHOOK_TOKEN&&process.env['ASAAS_CUSTOMER_'+user]?['asaas']:[])],

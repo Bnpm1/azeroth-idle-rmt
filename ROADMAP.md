@@ -35,3 +35,15 @@ Consulte o [relatório e guia de operação](RELEASE.md).
 - [x] Auditoria SHA-256, conciliação, cupons, eventos e revisão administrativa.
 - [x] Disputas WAL com 20 conexões, reenvios HMAC e validação local dos adaptadores Pix.
 - [ ] Homologar Mercado Pago, Asaas e Stripe com contas de teste antes de liberar dinheiro real. O pagamento de saques continua manual.
+
+## Fase 3 · Interface e administração sobre a fase comercial
+
+- [x] Integrar o HUD em React e Zustand ao combate do servidor, com recursos por classe, registro filtrável, efeitos, abates por mapa e reprodução do enrage.
+- [x] Detalhar XP, materiais e drops offline, com acesso ao VIP quando o limite gratuito é atingido.
+- [x] Completar o equipamento, os bônus de conjunto, os filtros VIP, os talentos e o controle de repetição das instâncias.
+- [x] Separar os mercados de ouro e RMT, exibir histórico de vendas, custódia e recargas simuladas no banco de demonstração.
+- [x] Integrar o passe de 50 níveis, as missões e a página de assinatura.
+- [x] Servir o cliente e a rota `/admin` no Express, com controle de acesso, indicadores, eventos, cupons e revisão de saques.
+- [x] Validar a demonstração, a idempotência e a conciliação com SQLite. Conferir as telas no Chromium a 390 e 1360 px.
+
+O catálogo mantém a Imperatriz do Gelo como chefe original da Cidadela. O limite de criação é cinco mesmo para VIP. A loja deixou de vender vagas adicionais. Heróis existentes foram preservados. Veja as [instruções de demonstração](README.md). A homologação dos provedores externos continua pendente.

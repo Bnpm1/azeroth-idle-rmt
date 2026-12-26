@@ -6,7 +6,7 @@ export const pick = <T>(list:T[]) => list[Math.floor(Math.random()*list.length)]
 export const curve = (pair:number[], level:number) => pair[0]+pair[1]*level
 
 export function initial(zone:number){
-  return {training:0,durability:b.economy.durability,delay:0,zone,level:1,xp:0,rep:0,hp:curve(b.hp,1),shield:0,enemy:0,mob:'',kills:0,
+  return {resource:null as number|null,zoneKills:{} as Record<number,number>,training:0,durability:b.economy.durability,delay:0,zone,level:1,xp:0,rep:0,hp:curve(b.hp,1),shield:0,enemy:0,mob:'',kills:0,
     pity:0,talents:[0,0,0],rotation:0,charge:0,buff:0,rest:0,skill:'',proc:''}
 }
 export type State = ReturnType<typeof initial>
@@ -52,27 +52,40 @@ export function attributes(h:Hero,items:Item[]){
   const hp=Math.round((curve(b.hp,s.level)+sta*b.staminaHp)*(1+s.talents[1]*b.talentHealth+passive('health')))
   const power=(1+(s.training??0)*b.economy.trainingBonus)*(s.durability===0?b.economy.brokenPower:1)*(curve(b.attack,s.level)+(spec.magic?int:str+agi))*
     (1+bonus+s.talents[0]*b.talentPower+(spec.magic?0:passive('physical')))
-  return {spec,hp,power,stats,gearScore:Math.round(stats.reduce((x,y)=>x+y,0)),proc,
+  const resourceType=c.resources[h.class] as keyof typeof b.resourceCycle
+  return {resourceType,spec,hp,power,stats,gearScore:Math.round(stats.reduce((x,y)=>x+y,0)),proc,
     crit:b.crit+crit*b.rating+s.talents[2]*b.talentCrit+(spec.magic?passive('spellCrit'):0),
     haste:Math.min(b.hasteCap,haste*b.rating),dodge:passive('dodge'),leech:passive('leech'),
     healing:1+passive('healing'),mining:1+passive('mining'),xp:1+passive('xp'),rep:1+passive('reputation'),
     taken:(spec.role==='tank'?b.tankDamageTaken:1)/(1+armor*(1+passive('armor'))/b.armorScale)}
 }
-export type Fighter={s:State,a:ReturnType<typeof attributes>}
+export type Hit={skill:string,damage:number,critical:boolean,healing:number,proc:string}
+export type Fighter={report?:(hit:Hit)=>void,s:State,a:ReturnType<typeof attributes>}
 export function heal(f:Fighter,value:number){
   f.s.hp=Math.min(f.a.hp,f.s.hp+value*f.a.healing)
+}
+export function resource({a,s}:Fighter){
+  if(s.resource!=null)return s.resource
+  // Recover the current cycle for heroes saved before resource bars existed.
+  const cycle=b.resourceCycle[a.resourceType]
+  const start=cycle[0]>0?0:b.resourceMax
+  return cycle.slice(0,s.rotation).reduce((n,delta)=>n+delta,start)
 }
 function hit(f:Fighter,target:Fighter,fraction:number,solo=true){
   const {s,a}=f
   const i=s.rotation
+  const delta=b.resourceCycle[a.resourceType][i]
+  s.resource=Math.max(0,Math.min(b.resourceMax,resource(f)+delta))
   s.skill=a.spec.rotation[i]
   s.rotation=(i+1)%a.spec.rotation.length
-  let damage=a.power*b.skills[i]*(s.buff?1+b.buffPower:1)*(Math.random()<a.crit?b.critMultiplier:1)
+  const before=target.s.hp,critical=Math.random()<a.crit
+  let damage=a.power*b.skills[i]*(s.buff?1+b.buffPower:1)*(critical?b.critMultiplier:1)
   if(a.spec.role==='healer'){
     heal(target,damage*b.heal*a.healing)
     damage*=solo?b.soloHealerDamage:b.healerDamage
   }
-  if(a.proc && Math.random()<b.procRate){
+  const triggered=a.proc && Math.random()<b.procRate
+  if(triggered){
     s.proc=a.proc
     switch(a.proc){
       case 'damage': damage+=a.power*b.procDamage; break
@@ -83,6 +96,7 @@ function hit(f:Fighter,target:Fighter,fraction:number,solo=true){
     }
   }
   heal(f,damage*a.leech)
+  f.report?.({skill:s.skill,damage,critical,healing:target.s.hp-before,proc:triggered?a.proc:''})
   return damage
 }
 export function strike(f:Fighter,target:Fighter,fraction:number,solo=true){
@@ -106,16 +120,19 @@ export function encounter(team:Fighter[],level:number,raid:boolean){
   const max=curve(b.mobHp,level)*(raid?b.instanceHp:b.bossHp)
   const damage=curve(b.mobAttack,level)*(raid?b.instanceAttack:b.bossAttack)
   const limit=raid?b.instanceEnrage:b.zoneEnrage
+  const timeline=[max]
   let hp=max
   for(let second=1;second<=limit;second++){
     const alive=team.filter(f=>f.s.hp>0)
     const target=alive.find(f=>f.a.spec.role==='tank')??alive[0]
-    if(!target) return {win:false,reason:'defeat',second}
+    if(!target) return {timeline,win:false,reason:'defeat',second}
     for(const f of alive){
       hp-=strike(f,target,hp/max,!raid)
-      if(hp<=0) return {win:true,reason:'victory',second}
+      if(hp<=0)break
     }
+    timeline.push(Math.max(0,hp))
+    if(hp<=0)return {timeline,win:true,reason:'victory',second}
     receive(target,damage)
   }
-  return {win:false,reason:'enrage',second:limit}
+  return {timeline,win:false,reason:'enrage',second:limit}
 }

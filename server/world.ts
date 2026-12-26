@@ -1,6 +1,6 @@
 import {missions,perks,store,type Perks} from './perks'
 import type {DB} from './db'
-import {attributes,b,c,curve,gear,heal,pick,receive,strike,type Hero,type Item} from './combat'
+import {attributes,b,c,curve,gear,heal,pick,receive,strike,type Hero,type Item,type Hit,type Fighter} from './combat'
 
 import {audit,check,getPass,savePass,policy,seasonAt,type Wallet} from './ledger'
 export {check,RuleError} from './ledger'
@@ -18,6 +18,9 @@ export class World {
   wallet:Wallet
   jobs:Job[]
   private points=new Map<number,number>()
+  hits:(Hit&{hero:number,mob:string,at:number})[]=[]
+  lootCounts=new Map<string,number>()
+  gainedXP=0
   drops=0
   gold=0
   constructor(readonly db:DB,readonly user:number,readonly now:number){
@@ -35,7 +38,7 @@ export class World {
     return this.db.prepare<number[],StoredItem>('SELECT * FROM inventory WHERE user=? '+filter)
       .all(this.user,...params).map(i=>({...i,data:JSON.parse(i.data)}))
   }
-  fighter(h:Hero){
+  fighter(h:Hero):Fighter{
     return {s:h.state,a:attributes(h,this.equipped.filter(i=>i.equipped===h.id))}
   }
   job(h:Hero){return this.jobs.find(j=>j.hero===h.id)!}
@@ -45,6 +48,7 @@ export class World {
   add(item:ReturnType<typeof gear>,bound=false){
     this.bagCount++
     this.drops++
+    this.lootCounts.set(item.data.name,(this.lootCounts.get(item.data.name)??0)+1)
     return Number(this.db.prepare('INSERT INTO inventory(user,data,slot,binding,bound) VALUES(?,?,?,?,?)')
       .run(this.user,JSON.stringify(item.data),item.slot,bound?'BoP':'BoE',Number(bound)).lastInsertRowid)
   }
@@ -122,6 +126,7 @@ export class World {
         s.enemy=hp
         s.mob=pick(z.mobs)
       }
+      if(t>=seconds-5)f.report=hit=>this.hits.push({...hit,hero:h.id,mob:s.mob,at:start+(t+1)*1000})
       s.enemy=Math.max(0,s.enemy-strike(f,f,s.enemy/hp))
       if(s.enemy){
         receive(f,curve(b.mobAttack,level))
@@ -132,6 +137,8 @@ export class World {
         continue
       }
       s.kills++
+      s.zoneKills??={}
+      s.zoneKills[s.zone]=(s.zoneKills[s.zone]??0)+1
       s.delay=this.perks.mount?0:(s.delay??0)+policy.delay
       if(s.kills%policy.wearEvery===0){
         s.durability=Math.max(0,(s.durability??policy.durability)-1)
@@ -148,7 +155,9 @@ export class World {
       s.rep+=Math.round(b.repKill*f.a.rep)
       for(let i=0;i<event.drops;i++)this.loot(h,level)
       if(s.level<z.max){
-        s.xp+=Math.round(curve(b.xpKill,level)*f.a.xp*event.xp*(time<this.perks.boost?1+policy.boost:1))
+        const gained=Math.round(curve(b.xpKill,level)*f.a.xp*event.xp*(time<this.perks.boost?1+policy.boost:1))
+        s.xp+=gained
+        this.gainedXP+=gained
         while(s.level<z.max && s.xp>=curve(b.xpRequired,s.level)){
           s.xp-=curve(b.xpRequired,s.level++)
           f=this.fighter(h)
@@ -168,10 +177,10 @@ export class World {
     if(seconds){
       const changes=this.heroes.map(h=>{
         const {level,xp,kills}=h.state
-        const before={...this.job(h)}
+        const before={...this.job(h)},previousXP=this.gainedXP
         this.advance(h,seconds,row.last_ms+(elapsed-seconds)*1000)
         const job=this.job(h)
-        return {id:h.id,name:h.name,level,finalLevel:h.state.level,xp,finalXp:h.state.xp,
+        return {gainedXP:this.gainedXP-previousXP,id:h.id,name:h.name,level,finalLevel:h.state.level,xp,finalXp:h.state.xp,
           kills:h.state.kills-kills,ore:job.ore-before.ore,herbs:job.herbs-before.herbs,
           dust:job.dust-before.dust,scrolls:job.scrolls-before.scrolls}
       })
@@ -186,7 +195,7 @@ export class World {
       this.perks.missions=Object.fromEntries(active.map(m=>[m.key,m.count]))
       store(this.db,this.user,this.perks)
       this.points.clear()
-      const result={seconds,gold:this.gold,drops:this.drops,changes,cap}
+      const result={elapsed,hits:this.hits,loot:[...this.lootCounts],seconds,gold:this.gold,drops:this.drops,changes,cap}
       this.save()
       return result
     }

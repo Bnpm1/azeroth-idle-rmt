@@ -1,3 +1,4 @@
+import {useRealm} from './store'
 import {useEffect,useRef,useState} from 'react'
 import type {play} from '../server/game'
 import type {Item} from '../server/combat'
@@ -24,11 +25,13 @@ export function useSession(){
   const [selected,select]=useState(0)
   const [creating,setCreating]=useState(false)
   const [report,setReport]=useState('')
+  const challenge=useRef('')
   const socket=useRef<WebSocket>()
   const queued=useRef<Draft>()
   const hero=game?.heroes.find(h=>h.id===selected)??game?.heroes[0]
 
   function logout(){
+    useRealm.setState({hits:[],page:'Combate',replay:undefined})
     localStorage.removeItem(storageKey)
     queued.current=undefined
     setToken(null)
@@ -105,6 +108,7 @@ export function useSession(){
           }
           return
         }
+        if(progress&&'hits' in progress&&progress.hits.length)useRealm.getState().append(progress.hits)
         if(type==='auth'){
           setOnline(true)
           recap(progress)
@@ -146,8 +150,10 @@ export function useSession(){
           }
           if(result && 'win' in result){
             const verdict=result.win?'Vitória':result.reason==='enrage'?'Tempo esgotado':'Derrota'
-            setReport(verdict+' · '+result.second+' s'+(result.win?
-              type==='boss'?' · Zona concluída':' · Recompensa na mochila':''))
+            const title=verdict+' · '+result.second+' s'+('runs' in result?' · '+result.runs+' tentativa(s)':'')+(result.win?
+              type==='boss'?' · Zona concluída':' · Recompensa na mochila':'')
+            useRealm.setState({replay:{name:challenge.current,timeline:result.timeline,
+              limit:type==='boss'?balance.zoneEnrage:balance.instanceEnrage,verdict:title}})
           }else if(result && 'plus' in result){
             setNotice((result.success?'Encantado':'Falha')+' · +'+result.plus+' · −'+fmt(result.cost??0)+' ouro')
           }else if(type==='disenchant') setNotice('Item desencantado')
@@ -176,6 +182,8 @@ export function useSession(){
     if(!online||socket.current?.readyState!==WebSocket.OPEN) return setNotice('Aguarde a reconexão')
     if(busy) return
     setBusy(true)
+    if(type==='boss'&&hero)challenge.current=catalog.zones[hero.state.zone].boss
+    if(type==='instance'&&'instance' in body)challenge.current=catalog.instances[Number(body.instance)].boss
     socket.current.send(JSON.stringify({type,hero:hero?.id,...body}))
   }
   return {game,hero,select,creating,setCreating,summary,setSummary,online,token,busy,send,

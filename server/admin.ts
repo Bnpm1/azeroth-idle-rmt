@@ -9,7 +9,7 @@ export function admin(db:DB,user:number,route:string,body:unknown,read:boolean){
     switch(route){
       case 'metrics':return db.prepare(`SELECT
         total(CASE WHEN action='rewards' THEN json_extract(details,'$.gold')
-          WHEN action='chest' THEN json_extract(details,'$.delta.gold') END) goldIssued,
+          WHEN action IN ('chest','demo_seed') THEN json_extract(details,'$.delta.gold') END) goldIssued,
         total(CASE WHEN action='sale' AND json_extract(details,'$.currency')='gold' THEN json_extract(details,'$.fee')
           WHEN action='enchant' THEN json_extract(details,'$.result.cost')
           WHEN action IN ('repair','train','craft') THEN -json_extract(details,'$.delta.gold') END) goldBurned,

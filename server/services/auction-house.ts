@@ -48,7 +48,8 @@ function close(db:DB,a:Auction,reason:'sale'|'cancel'|'expired'){
       move(db,a.seller,{escrow:a.bid-fee},'proceeds',a.id)
     }else move(db,a.seller,{gold:a.bid-fee},'proceeds',a.id)
   }
-  audit(db,a.seller,reason,{id:a.id,item:a.item,buyer:a.bidder,currency:a.currency,price:a.bid,fee})
+  const name=a.lot?c.commerce.lot+' '+a.lot:db.prepare("SELECT json_extract(data,'$.name') FROM inventory WHERE id=?").pluck().get(a.item)
+  audit(db,a.seller,reason,{name,id:a.id,item:a.item,buyer:a.bidder,currency:a.currency,price:a.bid,fee})
 }
 export function expire(db:DB){
   db.transaction(()=>{

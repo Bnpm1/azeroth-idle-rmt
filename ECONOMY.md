@@ -60,7 +60,7 @@ Cada mutação exige `key` com um UUID novo. Reutilize o mesmo UUID e os mesmos 
 | withdraw | amount, pix (destino), method (pix ou transfer) |
 | lot | lot (10000, 50000 ou 100000), price |
 | elite | season |
-| shop | product (hero, bag ou scroll), hero opcional para pergaminho |
+| shop | product (bag ou scroll), hero opcional para pergaminho |
 | filter | mode (keep, sell, salvage), rarity e score máximos |
 | use | hero, resource (repair, train, chest, ore, herbs, dust ou potion). Para consumir, inclua item e version |
 | redeem | code |

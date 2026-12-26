@@ -1,4 +1,6 @@
 {
+ "demo":{"level":20,"wallet":{"gold":30000,"credits":5000,"gems":1000},"offers":[[1,25],[2,80],[3,250],[4,350],[5,1200]],"lotPrice":500},
+ "resourceMax":100,"resourceCycle":{"Mana":[-25,-40,65],"Energia":[-40,-45,85],"Fúria":[35,65,-100]},"vipDailyKeys":3,
  "offlineHours":{"free":6,"vip":24},
  "levelCap":80,"talentStart":10,"talentCaps":[25,25,21],"talentRequires":[0,5,10],
  "talentPower":0.015,"talentHealth":0.02,"talentCrit":0.006,
@@ -27,7 +29,7 @@
    "freeRewards":["chest","scroll","boost","title","chest"],"premiumRewards":["pet","mount","boost","scroll","chest"],
    "scrollGems":10,"delay":0.2,"wearEvery":100,"brokenPower":0.9,"warband":5,
    "eliteGems":500,"eliteLevels":15,"daily":[100,250,500],"weekly":[1000,2000,3000,4000,5000],"missionXP":100,
-   "bag":500,"bagGems":25,"heroGems":200,"boost":0.15,"boostMinutes":60,"chestGold":500,
+   "bag":500,"bagGems":25,"boost":0.15,"boostMinutes":60,"chestGold":500,
    "repair":25,"training":100,"craft":20,"durability":100,"trainingBonus":0.01,
 
    "listingHours":24,"maxPrice":100000000,"maxListings":30,"bidIncrement":1,

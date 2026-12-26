@@ -1,5 +1,5 @@
 import {z} from 'zod'
-import {b,c,curve,encounter,gear,initial,pick,type Hero} from './combat'
+import {b,c,curve,encounter,gear,resource,initial,pick,type Hero} from './combat'
 import {World,check} from './world'
 import type {DB} from './db'
 
@@ -31,7 +31,7 @@ function find(w:World,id:number){
 function create(w:World,x:Extract<Command,{type:'create'}>){
   const race=c.races[x.race]
   check(race && c.classes[x.class]?.specs[x.spec])
-  check(w.heroes.length<b.economy.warband+w.perks.hero+Number(w.vip) && !w.heroes.some(h=>h.name===x.name),'Warband cheia ou nome em uso')
+  check(w.heroes.length<b.economy.warband && !w.heroes.some(h=>h.name===x.name),'Warband cheia ou nome em uso')
   const zone=c.factions[race.faction].start
   const id=Number(w.db.prepare('INSERT INTO heroes(user,name,race,class,spec,state) VALUES(?,?,?,?,?,?)')
     .run(w.user,x.name,x.race,x.class,x.spec,JSON.stringify(initial(zone))).lastInsertRowid)
@@ -55,7 +55,7 @@ function instance(w:World,x:Extract<Command,{type:'instance'}>){
   const last=w.db.prepare<number[],{day:number,attempts:number,wins:number}>(
     'SELECT day,attempts,wins FROM dungeons WHERE user=? AND instance=?').get(...keys)
   const attempts=last?.day===day?last.attempts:0
-  check(attempts<b.dailyKeys,'Chaves esgotadas')
+  check(attempts<(w.vip?b.vipDailyKeys:b.dailyKeys),'Chaves esgotadas')
   const result=encounter(team,d.level,true)
   w.db.prepare('INSERT OR REPLACE INTO dungeons VALUES(?,?,?,?,?)')
     .run(...keys,day,attempts+1,(last?.wins??0)+Number(result.win))
@@ -112,9 +112,9 @@ function action(w:World,x:Command){
   if(x.type==='instance'){
     check(!x.loop||w.vip)
     let result=instance(w,x),runs=1
-    while(x.loop&&result.win&&runs<b.dailyKeys){
+    while(x.loop&&result.win&&runs<b.vipDailyKeys){
       const attempts=w.db.prepare('SELECT attempts FROM dungeons WHERE user=? AND instance=?').pluck().get(w.user,x.instance)
-      if(attempts===b.dailyKeys)break
+      if(attempts===b.vipDailyKeys)break
       result=instance(w,x);runs++
     }
     return {...result,runs}
@@ -169,7 +169,8 @@ export function play(db:DB,user:number,input:unknown){
     const current=x.type==='create'?new World(db,user,now):w
     const heroes=current.heroes.map(h=>{
       const level=h.state.level
-      return {...h,...current.fighter(h).a,profession:current.job(h),
+      const fighter=current.fighter(h)
+      return {...h,...fighter.a,resource:resource(fighter),profession:current.job(h),
         nextXp:curve(b.xpRequired,level),enemyMax:curve(b.mobHp,Math.min(level,c.zones[h.state.zone].max))}
     })
     const state=x.type==='state'?{
@@ -181,6 +182,7 @@ export function play(db:DB,user:number,input:unknown){
     const revision=db.prepare<[number,number],{command:number,lastItem:number}>(`
       SELECT coalesce((SELECT max(id) FROM transaction_logs WHERE user=? AND action<>'rewards'),0) AS command,
              coalesce((SELECT max(id) FROM inventory WHERE user=? AND NOT EXISTS (SELECT 1 FROM auctions WHERE item=inventory.id)),0) AS lastItem`).get(user,user)!
-    return {capacity:b.economy.warband+w.perks.hero+Number(vip),progress,result,heroes,revision,wallet:w.wallet,equipped:current.equipped,day:Math.floor(now/86400000),vip,...state}
+    const admin=!!db.prepare("SELECT 1 FROM users WHERE id=? AND role='ADMIN'").get(user)
+    return {admin,events:w.events,capacity:b.economy.warband,progress,result,heroes,revision,wallet:w.wallet,equipped:current.equipped,day:Math.floor(now/86400000),vip,...state}
   }).immediate()
 }

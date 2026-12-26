@@ -1,4 +1,6 @@
 {
+  "resources":["Fúria","Mana","Mana","Energia","Mana","Mana","Mana","Mana","Mana"],
+  "rarityColors":["#9d9d9d","#ffffff","#1eff00","#0070dd","#a335ee","#ff8000"],
   "commerce":{"pass":"Crônicas de Azeroth","vip":"Bênção dos Titãs","title":"Guardião das Crônicas","lot":"Cofre de ouro","ore":"Minério","herbs":"Ervas","potion":"Poção","dust":"Pó encantado"},
   "factions": [
     {
