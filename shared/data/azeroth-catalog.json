@@ -1,0 +1,1245 @@
+{
+  "factions": [
+    {
+      "name": "Aliança",
+      "start": 0
+    },
+    {
+      "name": "Horda",
+      "start": 1
+    }
+  ],
+  "races": [
+    {
+      "name": "Humano",
+      "faction": 0,
+      "passives": [
+        "xp",
+        "reputation"
+      ]
+    },
+    {
+      "name": "Anão",
+      "faction": 0,
+      "passives": [
+        "armor",
+        "mining"
+      ]
+    },
+    {
+      "name": "Elfo Noturno",
+      "faction": 0,
+      "passives": [
+        "dodge"
+      ]
+    },
+    {
+      "name": "Draenei",
+      "faction": 0,
+      "passives": [
+        "healing"
+      ]
+    },
+    {
+      "name": "Orc",
+      "faction": 1,
+      "passives": [
+        "physical"
+      ]
+    },
+    {
+      "name": "Morto-Vivo",
+      "faction": 1,
+      "passives": [
+        "leech"
+      ]
+    },
+    {
+      "name": "Tauren",
+      "faction": 1,
+      "passives": [
+        "health"
+      ]
+    },
+    {
+      "name": "Elfo Sangrento",
+      "faction": 1,
+      "passives": [
+        "spellCrit"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "Guerreiro",
+      "specs": [
+        {
+          "name": "Armas",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Estocada",
+            "Impacto do aço",
+            "Fenda profunda"
+          ],
+          "talents": [
+            "Maestria em Fenda profunda",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "broadsword",
+            "axe-swing",
+            "broken-shield"
+          ]
+        },
+        {
+          "name": "Fúria",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Estocada",
+            "Impacto do aço",
+            "Talhos gêmeos"
+          ],
+          "talents": [
+            "Maestria em Talhos gêmeos",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "broadsword",
+            "axe-swing",
+            "crossed-swords"
+          ]
+        },
+        {
+          "name": "Proteção",
+          "magic": false,
+          "role": "tank",
+          "rotation": [
+            "Estocada",
+            "Impacto do aço",
+            "Muralha"
+          ],
+          "talents": [
+            "Maestria em Muralha",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "broadsword",
+            "axe-swing",
+            "heavy-shield"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Paladino",
+      "specs": [
+        {
+          "name": "Sagrado",
+          "magic": true,
+          "role": "healer",
+          "rotation": [
+            "Martelo",
+            "Luz do farol",
+            "Bênção solar"
+          ],
+          "talents": [
+            "Maestria em Bênção solar",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "hammer",
+            "sunbeams",
+            "sun"
+          ]
+        },
+        {
+          "name": "Proteção",
+          "magic": false,
+          "role": "tank",
+          "rotation": [
+            "Martelo",
+            "Luz do farol",
+            "Bastião"
+          ],
+          "talents": [
+            "Maestria em Bastião",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "hammer",
+            "sunbeams",
+            "bolt-shield"
+          ]
+        },
+        {
+          "name": "Retribuição",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Martelo",
+            "Luz do farol",
+            "Voto de justiça"
+          ],
+          "talents": [
+            "Maestria em Voto de justiça",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "hammer",
+            "sunbeams",
+            "gavel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Caçador",
+      "specs": [
+        {
+          "name": "Domínio das Feras",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Disparo",
+            "Flecha espiral",
+            "Matilha"
+          ],
+          "talents": [
+            "Maestria em Matilha",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "archer",
+            "arrow-cluster",
+            "wolf-head"
+          ]
+        },
+        {
+          "name": "Precisão",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Disparo",
+            "Flecha espiral",
+            "Flecha longa"
+          ],
+          "talents": [
+            "Maestria em Flecha longa",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "archer",
+            "arrow-cluster",
+            "supersonic-arrow"
+          ]
+        },
+        {
+          "name": "Sobrevivência",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Disparo",
+            "Flecha espiral",
+            "Armadilha"
+          ],
+          "talents": [
+            "Maestria em Armadilha",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "archer",
+            "arrow-cluster",
+            "bear-trap"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ladino",
+      "specs": [
+        {
+          "name": "Assassinato",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Corte",
+            "Finta",
+            "Peçonha"
+          ],
+          "talents": [
+            "Maestria em Peçonha",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "daggers",
+            "player-dodge",
+            "dripping-blade"
+          ]
+        },
+        {
+          "name": "Combate",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Corte",
+            "Finta",
+            "Dança de lâminas"
+          ],
+          "talents": [
+            "Maestria em Dança de lâminas",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "daggers",
+            "player-dodge",
+            "spinning-sword"
+          ]
+        },
+        {
+          "name": "Subterfúgio",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Corte",
+            "Finta",
+            "Emboscada"
+          ],
+          "talents": [
+            "Maestria em Emboscada",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "daggers",
+            "player-dodge",
+            "hood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sacerdote",
+      "specs": [
+        {
+          "name": "Disciplina",
+          "magic": true,
+          "role": "healer",
+          "rotation": [
+            "Prece",
+            "Sentença",
+            "Selo protetor"
+          ],
+          "talents": [
+            "Maestria em Selo protetor",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "angel-wings",
+            "book",
+            "eye-shield"
+          ]
+        },
+        {
+          "name": "Sagrado",
+          "magic": true,
+          "role": "healer",
+          "rotation": [
+            "Prece",
+            "Sentença",
+            "Hino"
+          ],
+          "talents": [
+            "Maestria em Hino",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "angel-wings",
+            "book",
+            "health"
+          ]
+        },
+        {
+          "name": "Sombra",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Prece",
+            "Sentença",
+            "Pesadelo"
+          ],
+          "talents": [
+            "Maestria em Pesadelo",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "angel-wings",
+            "book",
+            "bleeding-eye"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Xamã",
+      "specs": [
+        {
+          "name": "Elemental",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Faísca",
+            "Ruptura",
+            "Trovão"
+          ],
+          "talents": [
+            "Maestria em Trovão",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "lightning",
+            "groundbreaker",
+            "lightning-storm"
+          ]
+        },
+        {
+          "name": "Aperfeiçoamento",
+          "magic": false,
+          "role": "dps",
+          "rotation": [
+            "Faísca",
+            "Ruptura",
+            "Machado rúnico"
+          ],
+          "talents": [
+            "Maestria em Machado rúnico",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "lightning",
+            "groundbreaker",
+            "axe"
+          ]
+        },
+        {
+          "name": "Restauração",
+          "magic": true,
+          "role": "healer",
+          "rotation": [
+            "Faísca",
+            "Ruptura",
+            "Chuva vital"
+          ],
+          "talents": [
+            "Maestria em Chuva vital",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "lightning",
+            "groundbreaker",
+            "water-drop"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mago",
+      "specs": [
+        {
+          "name": "Arcano",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Centelha",
+            "Orbe",
+            "Pulso etéreo"
+          ],
+          "talents": [
+            "Maestria em Pulso etéreo",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "small-fire",
+            "crystal-ball",
+            "crystal-wand"
+          ]
+        },
+        {
+          "name": "Fogo",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Centelha",
+            "Orbe",
+            "Chuva de brasas"
+          ],
+          "talents": [
+            "Maestria em Chuva de brasas",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "small-fire",
+            "crystal-ball",
+            "burning-meteor"
+          ]
+        },
+        {
+          "name": "Gelo",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Centelha",
+            "Orbe",
+            "Estilhaço polar"
+          ],
+          "talents": [
+            "Maestria em Estilhaço polar",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "small-fire",
+            "crystal-ball",
+            "snowflake"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bruxo",
+      "specs": [
+        {
+          "name": "Suplício",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Maldição",
+            "Dreno",
+            "Agonia"
+          ],
+          "talents": [
+            "Maestria em Agonia",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "skull",
+            "droplet",
+            "broken-heart"
+          ]
+        },
+        {
+          "name": "Demonologia",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Maldição",
+            "Dreno",
+            "Pacto abissal"
+          ],
+          "talents": [
+            "Maestria em Pacto abissal",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "skull",
+            "droplet",
+            "dragon"
+          ]
+        },
+        {
+          "name": "Destruição",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Maldição",
+            "Dreno",
+            "Cataclismo"
+          ],
+          "talents": [
+            "Maestria em Cataclismo",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "skull",
+            "droplet",
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Druida",
+      "specs": [
+        {
+          "name": "Equilíbrio",
+          "magic": true,
+          "role": "dps",
+          "rotation": [
+            "Espinho",
+            "Raízes",
+            "Eclipse"
+          ],
+          "talents": [
+            "Maestria em Eclipse",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "thorny-vine",
+            "sprout",
+            "sun-symbol"
+          ]
+        },
+        {
+          "name": "Feral",
+          "magic": false,
+          "role": "tank",
+          "rotation": [
+            "Espinho",
+            "Raízes",
+            "Garras de pedra"
+          ],
+          "talents": [
+            "Maestria em Garras de pedra",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "thorny-vine",
+            "sprout",
+            "bird-claw"
+          ]
+        },
+        {
+          "name": "Restauração",
+          "magic": true,
+          "role": "healer",
+          "rotation": [
+            "Espinho",
+            "Raízes",
+            "Primavera"
+          ],
+          "talents": [
+            "Maestria em Primavera",
+            "Resiliência",
+            "Precisão"
+          ],
+          "glyphs": [
+            "thorny-vine",
+            "sprout",
+            "leaf"
+          ]
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": 0,
+      "name": "Floresta de Elwynn",
+      "min": 1,
+      "max": 10,
+      "mobs": [
+        "Kobolds",
+        "Javalis",
+        "Defias"
+      ],
+      "boss": "Presa Rachada",
+      "enrage": "zoneEnrage",
+      "next": [
+        2,
+        3
+      ],
+      "scene": 0,
+      "region": "Reinos do Leste"
+    },
+    {
+      "id": 1,
+      "name": "Durotar",
+      "min": 1,
+      "max": 10,
+      "mobs": [
+        "Javalis",
+        "Escorpiões"
+      ],
+      "boss": "Ferrão Rubro",
+      "enrage": "zoneEnrage",
+      "next": [
+        2,
+        3
+      ],
+      "scene": 1,
+      "region": "Kalimdor"
+    },
+    {
+      "id": 2,
+      "name": "Cerro Oeste",
+      "min": 10,
+      "max": 20,
+      "mobs": [
+        "Gnolls",
+        "Defias"
+      ],
+      "boss": "Bico de Ferro",
+      "enrage": "zoneEnrage",
+      "next": [
+        4,
+        5
+      ],
+      "scene": 0,
+      "region": "Reinos do Leste"
+    },
+    {
+      "id": 3,
+      "name": "Sertões",
+      "min": 10,
+      "max": 20,
+      "mobs": [
+        "Centauros",
+        "Harpias"
+      ],
+      "boss": "Casco Cinzento",
+      "enrage": "zoneEnrage",
+      "next": [
+        4,
+        5
+      ],
+      "scene": 1,
+      "region": "Kalimdor"
+    },
+    {
+      "id": 4,
+      "name": "Selva do Espinhaço",
+      "min": 20,
+      "max": 35,
+      "mobs": [
+        "Tigres",
+        "Trolls Sanguescalpo"
+      ],
+      "boss": "Garra Esmeralda",
+      "enrage": "zoneEnrage",
+      "next": [
+        6,
+        7
+      ],
+      "scene": 0,
+      "region": "Reinos do Leste"
+    },
+    {
+      "id": 5,
+      "name": "Vila Sombria",
+      "min": 20,
+      "max": 35,
+      "mobs": [
+        "Aberrações",
+        "Espectros"
+      ],
+      "boss": "O Cirurgião",
+      "enrage": "zoneEnrage",
+      "next": [
+        6,
+        7
+      ],
+      "scene": 2,
+      "region": "Reinos do Leste"
+    },
+    {
+      "id": 6,
+      "name": "Tanaris",
+      "min": 35,
+      "max": 50,
+      "mobs": [
+        "Piratas",
+        "Elementais de Fogo"
+      ],
+      "boss": "Capitã Sargaço",
+      "enrage": "zoneEnrage",
+      "next": [
+        8,
+        9
+      ],
+      "scene": 1,
+      "region": "Kalimdor"
+    },
+    {
+      "id": 7,
+      "name": "Garganta Abrasadora",
+      "min": 35,
+      "max": 50,
+      "mobs": [
+        "Ferro Negro",
+        "Elementais de Fogo"
+      ],
+      "boss": "Mestre da Escória",
+      "enrage": "zoneEnrage",
+      "next": [
+        8,
+        9
+      ],
+      "scene": 3,
+      "region": "Reinos do Leste"
+    },
+    {
+      "id": 8,
+      "name": "Terras Pestilentas",
+      "min": 50,
+      "max": 60,
+      "mobs": [
+        "Flagelo",
+        "Carniçais"
+      ],
+      "boss": "Mãe dos Esporos",
+      "enrage": "zoneEnrage",
+      "next": [
+        10
+      ],
+      "scene": 2,
+      "region": "Reinos do Leste"
+    },
+    {
+      "id": 9,
+      "name": "Montanha Rocha Negra",
+      "min": 50,
+      "max": 60,
+      "mobs": [
+        "Dragões Negros",
+        "Dracos"
+      ],
+      "boss": "Asa de Obsidiana",
+      "enrage": "zoneEnrage",
+      "next": [
+        10
+      ],
+      "scene": 3,
+      "region": "Reinos do Leste"
+    },
+    {
+      "id": 10,
+      "name": "Península Fogo do Inferno",
+      "min": 60,
+      "max": 64,
+      "mobs": [
+        "Legião Ardente",
+        "Invasores"
+      ],
+      "boss": "General do Vazio",
+      "enrage": "zoneEnrage",
+      "next": [
+        11
+      ],
+      "scene": 3,
+      "region": "Terralém"
+    },
+    {
+      "id": 11,
+      "name": "Nagrand",
+      "min": 64,
+      "max": 67,
+      "mobs": [
+        "Ogros",
+        "Legião Ardente"
+      ],
+      "boss": "Quebra-ilhas",
+      "enrage": "zoneEnrage",
+      "next": [
+        12
+      ],
+      "scene": 4,
+      "region": "Terralém"
+    },
+    {
+      "id": 12,
+      "name": "Vale da Lua Negra",
+      "min": 67,
+      "max": 70,
+      "mobs": [
+        "Legião Ardente",
+        "Íncubos"
+      ],
+      "boss": "Arauto do Ocaso",
+      "enrage": "zoneEnrage",
+      "next": [
+        13
+      ],
+      "scene": 4,
+      "region": "Terralém"
+    },
+    {
+      "id": 13,
+      "name": "Tundra Boreana",
+      "min": 70,
+      "max": 74,
+      "mobs": [
+        "Flagelo de Arthas",
+        "Lobos"
+      ],
+      "boss": "Canino Branco",
+      "enrage": "zoneEnrage",
+      "next": [
+        14
+      ],
+      "scene": 5,
+      "region": "Nortúndria"
+    },
+    {
+      "id": 14,
+      "name": "Ermo das Serpes",
+      "min": 74,
+      "max": 77,
+      "mobs": [
+        "Serpes",
+        "Flagelo de Arthas"
+      ],
+      "boss": "A Ossada",
+      "enrage": "zoneEnrage",
+      "next": [
+        15
+      ],
+      "scene": 5,
+      "region": "Nortúndria"
+    },
+    {
+      "id": 15,
+      "name": "Coroa de Gelo",
+      "min": 77,
+      "max": 80,
+      "mobs": [
+        "Flagelo de Arthas",
+        "Carniçais"
+      ],
+      "boss": "Sentinela Glacial",
+      "enrage": "zoneEnrage",
+      "next": [],
+      "scene": 5,
+      "region": "Nortúndria"
+    }
+  ],
+  "instances": [
+    {
+      "name": "Minas Mortas",
+      "type": "dungeon",
+      "level": 10,
+      "boss": "Almirante Bruma",
+      "enrage": "instanceEnrage",
+      "tiers": [
+        1
+      ],
+      "legend": -1
+    },
+    {
+      "name": "Monastério Escarlate",
+      "type": "dungeon",
+      "level": 35,
+      "boss": "Prior Carmesim",
+      "enrage": "instanceEnrage",
+      "tiers": [
+        2
+      ],
+      "legend": 0
+    },
+    {
+      "name": "Núcleo Derretido",
+      "type": "raid",
+      "level": 60,
+      "boss": "Titã da Brasa",
+      "enrage": "instanceEnrage",
+      "tiers": [
+        3,
+        4
+      ],
+      "legend": 1
+    },
+    {
+      "name": "Covil Asa Negra",
+      "type": "raid",
+      "level": 60,
+      "boss": "Dragoa de Ônix",
+      "enrage": "instanceEnrage",
+      "tiers": [
+        5,
+        6
+      ],
+      "legend": 2
+    },
+    {
+      "name": "Templo Negro",
+      "type": "raid",
+      "level": 70,
+      "boss": "Oráculo Cego",
+      "enrage": "instanceEnrage",
+      "tiers": [
+        7,
+        8
+      ],
+      "legend": 3
+    },
+    {
+      "name": "Cidadela da Coroa de Gelo",
+      "type": "raid",
+      "level": 80,
+      "boss": "Imperatriz do Gelo",
+      "enrage": "instanceEnrage",
+      "tiers": [
+        9,
+        10
+      ],
+      "legend": 4
+    }
+  ],
+  "slots": [
+    "Cabeça",
+    "Ombros",
+    "Peito",
+    "Costas",
+    "Pulsos",
+    "Mãos",
+    "Cintura",
+    "Pernas",
+    "Pés",
+    "Anel",
+    "Amuleto",
+    "Arma"
+  ],
+  "stats": [
+    "Força",
+    "Agilidade",
+    "Intelecto",
+    "Vigor",
+    "Crítico",
+    "Aceleração",
+    "Armadura"
+  ],
+  "rarities": [
+    {
+      "name": "Sucata",
+      "color": "cinza"
+    },
+    {
+      "name": "Comum",
+      "color": "branco"
+    },
+    {
+      "name": "Incomum",
+      "color": "verde"
+    },
+    {
+      "name": "Raro",
+      "color": "azul"
+    },
+    {
+      "name": "Épico",
+      "color": "roxo"
+    },
+    {
+      "name": "Lendário",
+      "color": "laranja"
+    }
+  ],
+  "suffixes": [
+    {
+      "name": "do Tigre",
+      "stats": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "do Urso",
+      "stats": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "da Coruja",
+      "stats": [
+        2,
+        3
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "name": "Aurora",
+      "tier": 1,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Vigília",
+      "tier": 2,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Brasa",
+      "tier": 3,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Vulcão",
+      "tier": 4,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Ônix",
+      "tier": 5,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Escamas",
+      "tier": 6,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Abismo",
+      "tier": 7,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "tier": 8,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Geada",
+      "tier": 9,
+      "pieces": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Silêncio",
+      "tier": 10,
+      "pieces": [
+        2,
+        4
+      ]
+    }
+  ],
+  "legends": [
+    {
+      "name": "Thunderfury",
+      "proc": "damage"
+    },
+    {
+      "name": "Sulfuras",
+      "proc": "shield"
+    },
+    {
+      "name": "Warglaives of Azzinoth",
+      "proc": "combo"
+    },
+    {
+      "name": "Thori'dal",
+      "proc": "heal"
+    },
+    {
+      "name": "Shadowmourne",
+      "proc": "execute"
+    }
+  ],
+  "mounts": [
+    "Lince lunar",
+    "Grifo da aurora"
+  ],
+  "professions": [
+    "Mineração",
+    "Herborismo",
+    "Ferraria",
+    "Alquimia",
+    "Encantamento"
+  ],
+  "names": [
+    "Elden",
+    "Kaela",
+    "Thoren",
+    "Liora",
+    "Aren",
+    "Seren",
+    "Faelar",
+    "Nerys",
+    "Elrian",
+    "Varok",
+    "Elyra",
+    "Aster",
+    "Idris",
+    "Orin",
+    "Vesper",
+    "Galen"
+  ],
+  "title": "Azeroth Idle",
+  "monsters": [
+    "Kobolds",
+    "Javalis",
+    "Defias",
+    "Escorpiões",
+    "Gnolls",
+    "Centauros",
+    "Harpias",
+    "Tigres",
+    "Trolls Sanguescalpo",
+    "Aberrações",
+    "Espectros",
+    "Piratas",
+    "Elementais de Fogo",
+    "Ferro Negro",
+    "Flagelo",
+    "Carniçais",
+    "Dragões Negros",
+    "Dracos",
+    "Legião Ardente",
+    "Invasores",
+    "Ogros",
+    "Íncubos",
+    "Flagelo de Arthas",
+    "Lobos",
+    "Serpes"
+  ]
+}

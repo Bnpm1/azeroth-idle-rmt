@@ -1,0 +1,90 @@
+import Database from 'better-sqlite3'
+
+export type DB = Database.Database
+export function openDB(file = ':memory:') {
+  const db = new Database(file)
+  db.pragma('journal_mode = WAL')
+  db.pragma('foreign_keys = ON')
+  db.pragma('synchronous = FULL')
+  db.pragma('recursive_triggers = ON')
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS users(
+      id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, hash TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'USER' CHECK(role IN ('USER','ADMIN')),
+      last_ms INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS wallets(
+      user INTEGER PRIMARY KEY REFERENCES users, gold INTEGER NOT NULL DEFAULT 0 CHECK(gold>=0),
+      gems INTEGER NOT NULL DEFAULT 0 CHECK(gems>=0), credits INTEGER NOT NULL DEFAULT 0 CHECK(credits>=0),
+      escrow INTEGER NOT NULL DEFAULT 0 CHECK(escrow>=0), version INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS vip(user INTEGER PRIMARY KEY REFERENCES users, expires_ms INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS battle_pass(user INTEGER REFERENCES users, season INTEGER, xp INTEGER DEFAULT 0,
+      premium INTEGER DEFAULT 0, claimed TEXT DEFAULT '[]', PRIMARY KEY(user,season));
+    CREATE TABLE IF NOT EXISTS heroes(
+      id INTEGER PRIMARY KEY, user INTEGER NOT NULL REFERENCES users, name TEXT NOT NULL,
+      race INTEGER NOT NULL, class INTEGER NOT NULL, spec INTEGER NOT NULL,
+      state TEXT NOT NULL CHECK(json_valid(state)), UNIQUE(user,name), UNIQUE(user,id));
+    CREATE TABLE IF NOT EXISTS inventory(
+      id INTEGER PRIMARY KEY AUTOINCREMENT, user INTEGER NOT NULL REFERENCES users,
+      data TEXT NOT NULL CHECK(json_valid(data)), slot INTEGER NOT NULL,
+      binding TEXT NOT NULL CHECK(binding IN ('BoP','BoE')), bound INTEGER NOT NULL,
+      equipped INTEGER, plus INTEGER NOT NULL DEFAULT 0 CHECK(plus BETWEEN 0 AND 15),
+      version INTEGER NOT NULL DEFAULT 0, UNIQUE(equipped,slot),
+      FOREIGN KEY(user,equipped) REFERENCES heroes(user,id),
+      CHECK(bound=1 OR (binding='BoE' AND equipped IS NULL)));
+    CREATE INDEX IF NOT EXISTS bag ON inventory(user);
+    CREATE TABLE IF NOT EXISTS zones(hero INTEGER REFERENCES heroes, zone INTEGER,
+      cleared INTEGER DEFAULT 0, PRIMARY KEY(hero,zone));
+    CREATE TABLE IF NOT EXISTS dungeons(user INTEGER REFERENCES users, instance INTEGER,
+      day INTEGER, attempts INTEGER, wins INTEGER, PRIMARY KEY(user,instance));
+    CREATE TABLE IF NOT EXISTS professions(hero INTEGER PRIMARY KEY REFERENCES heroes,
+      job INTEGER DEFAULT 0, elapsed INTEGER DEFAULT 0, ore INTEGER DEFAULT 0, herbs INTEGER DEFAULT 0,
+      dust INTEGER DEFAULT 0, scrolls INTEGER DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS auctions(id INTEGER PRIMARY KEY, seller INTEGER REFERENCES users,
+      item INTEGER UNIQUE REFERENCES inventory, price INTEGER CHECK(price>0),
+      currency TEXT CHECK(currency IN ('gold','credits')), expires_ms INTEGER, version INTEGER DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS transaction_logs(
+      id INTEGER PRIMARY KEY, user INTEGER NOT NULL REFERENCES users, at_ms INTEGER NOT NULL,
+      action TEXT NOT NULL, details TEXT NOT NULL);
+    CREATE INDEX IF NOT EXISTS latest_command ON transaction_logs(user,id) WHERE action<>'rewards';
+    CREATE TRIGGER IF NOT EXISTS immutable_update BEFORE UPDATE ON transaction_logs
+      BEGIN SELECT RAISE(ABORT,'immutable'); END;
+    CREATE TRIGGER IF NOT EXISTS immutable_delete BEFORE DELETE ON transaction_logs
+      BEGIN SELECT RAISE(ABORT,'immutable'); END;
+  `)
+  db.transaction(()=>{
+    // Preserve existing accounts when migrating a phase 1/2 database.
+    const add=(table:string,name:string,definition:string)=>{
+      const columns=db.prepare<[],{name:string}>('PRAGMA table_info('+table+')').all()
+      if(!columns.some(c=>c.name===name)) db.exec('ALTER TABLE '+table+' ADD COLUMN '+name+' '+definition)
+    }
+    for(const table of ['battle_pass','vip']) add(table,'version','INTEGER NOT NULL DEFAULT 0')
+    add('wallets','heldGold','INTEGER NOT NULL DEFAULT 0 CHECK(heldGold>=0)')
+    add('auctions','bidder','INTEGER REFERENCES users')
+    add('auctions','bid','INTEGER NOT NULL DEFAULT 0')
+    add('auctions','buyout','INTEGER')
+    add('auctions','itemVersion','INTEGER NOT NULL DEFAULT 0')
+    db.exec(`
+      CREATE INDEX IF NOT EXISTS expirations ON auctions(expires_ms);
+      CREATE TABLE IF NOT EXISTS requests(
+        user INTEGER NOT NULL REFERENCES users, key TEXT NOT NULL, payload TEXT NOT NULL,
+        response TEXT NOT NULL, PRIMARY KEY(user,key));
+      CREATE TABLE IF NOT EXISTS payments(
+        id TEXT PRIMARY KEY, user INTEGER NOT NULL REFERENCES users,
+        cents INTEGER NOT NULL CHECK(cents>0), credits INTEGER NOT NULL, gems INTEGER NOT NULL,
+        state TEXT NOT NULL CHECK(state IN ('creating','open','paid','expired')),
+        session TEXT UNIQUE, intent TEXT UNIQUE, url TEXT, created INTEGER NOT NULL,
+        version INTEGER NOT NULL DEFAULT 0, UNIQUE(user,id));
+      CREATE TABLE IF NOT EXISTS payment_events(
+        id TEXT PRIMARY KEY, payment TEXT NOT NULL REFERENCES payments, created INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS withdrawals(
+        id INTEGER PRIMARY KEY AUTOINCREMENT, user INTEGER NOT NULL REFERENCES users,
+        amount INTEGER NOT NULL CHECK(amount>0), cents INTEGER NOT NULL CHECK(cents>0),
+        pix TEXT NOT NULL, created INTEGER NOT NULL, admin INTEGER REFERENCES users,
+        state TEXT NOT NULL CHECK(state IN ('pending','processing','paid','rejected')),
+        proof TEXT UNIQUE, version INTEGER NOT NULL DEFAULT 0);
+      CREATE INDEX IF NOT EXISTS orders_by_user ON payments(user,created);
+      CREATE INDEX IF NOT EXISTS withdrawals_by_user ON withdrawals(user,created);
+    `)
+  }).immediate()
+  return db
+}

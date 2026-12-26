@@ -1,0 +1,29 @@
+# Azeroth Idle
+
+- [x] **Fase 1 — Fundação e motor.** Catálogo compartilhado, balanceamento em JSON, SQLite com WAL, JWT, Warband, combate online e offline, instâncias, loot, profissões, encantamento, API REST e WebSocket, cliente mínimo e testes.
+- [x] **Fase 2 — Cliente jogável.** Cadastro e login, Warband, seleção de facção e raça, mapas, combate idle, instâncias, inventário, talentos, profissões e resumo offline em React com REST e WebSocket.
+- [x] **Fase 3 — Economia e serviços.** Mercado P2P com escrow e leilões, Stripe Checkout com webhook assinado, fila administrativa de saques Pix manuais, passe sazonal e VIP pré-pago. Testes locais de concorrência e duplicação concluídos.
+- [ ] **Fase 4 — Balanceamento e lançamento.** Simulação Monte Carlo, testes de carga e concorrência, observabilidade, revisão de segurança, homologação externa dos pagamentos, conciliação e publicação.
+
+A fase 2 usa ilustrações e chefes originais com a nomenclatura de raças, classes, zonas, instâncias e itens fornecida para o catálogo.
+
+
+## Fase 4 · Estado da entrega
+
+- [x] Simulação Monte Carlo com calibração e validação independente, incluindo 432 trajetórias de validação.
+- [x] Teste de carga local e disputa por item em conexões WAL independentes.
+- [x] Métricas administrativas, saúde do processo, prontidão do banco e revisão de segurança local.
+- [x] Conciliação de saldos, backup e recuperação testados em banco temporário.
+- [x] Build de produção e preparo do servidor para Cloudflare Tunnel.
+- [ ] Homologar o fluxo externo com conta Stripe de teste e domínio configurado.
+- [ ] Validar o serviço no host escolhido, publicar o túnel e verificar o domínio público.
+
+Consulte o [relatório e guia de operação](RELEASE.md).
+
+## Revisão visual após as quatro fases locais
+
+- [x] Criação por facção com oito ilustrações e seleção das especializações por ícone.
+- [x] Atualização de navegação, telas de jogo, rotação e destaque de raridade no inventário.
+- [x] Fontes e ícones locais com [créditos e referências](VISUAL.md).
+
+- [ ] Fazer a revisão visual final com o usuário antes de fechar a versão.
