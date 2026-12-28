@@ -1,6 +1,6 @@
 {
   "image": "tileset.png",
-  "directory": "../sprites/heroes/",
+  "directory": "../sprites/portraits/",
   "tileSize": 48,
   "columns": 7,
   "rows": 7,

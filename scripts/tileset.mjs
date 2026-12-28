@@ -6,7 +6,7 @@ import sharp from 'sharp'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const source = join(root, 'public/sprites')
-const output = join(source, 'heroes')
+const output = join(source, 'portraits')
 const assets = join(root, 'public/assets')
 const size = 48
 const tolerance = Math.round(255 * 0.15)
@@ -125,7 +125,7 @@ async function main() {
   await mkdir(output, { recursive: true })
   for (const tile of tiles) await writeFile(join(output, tile.file), images[tile.index])
   await writeFile(join(assets, 'tileset.png'), sheet)
-  const map = JSON.stringify({ image: 'tileset.png', directory: '../sprites/heroes/', tileSize: size, columns, rows, tiles }, null, 2) + '\n'
+  const map = JSON.stringify({ image: 'tileset.png', directory: '../sprites/portraits/', tileSize: size, columns, rows, tiles }, null, 2) + '\n'
   await writeFile(join(assets, 'tileset.json'), map)
   console.log(`${tiles.length} tiles gerados em ${output}. Mapa em public/assets/tileset.json.`)
 }

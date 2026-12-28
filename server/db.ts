@@ -1,3 +1,4 @@
+import {teamLimit} from '../shared/data/balance-config.json'
 import {move,audit} from './ledger'
 import {createHash} from 'node:crypto'
 import Database from 'better-sqlite3'
@@ -67,7 +68,7 @@ export function openDB(file = ':memory:') {
         state TEXT NOT NULL CHECK(json_valid(state)),version INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS heroes(id INTEGER PRIMARY KEY AUTOINCREMENT,user INTEGER NOT NULL REFERENCES users,
         data TEXT NOT NULL CHECK(json_valid(data)),hp INTEGER NOT NULL CHECK(hp>=0),
-        position INTEGER CHECK(position BETWEEN 0 AND 5),locked INTEGER NOT NULL DEFAULT 0,
+        position INTEGER CHECK(position BETWEEN 0 AND ${teamLimit-1}),locked INTEGER NOT NULL DEFAULT 0,
         version INTEGER NOT NULL DEFAULT 0,UNIQUE(user,position));
       CREATE INDEX IF NOT EXISTS box ON heroes(user);
       CREATE UNIQUE INDEX IF NOT EXISTS recruit ON heroes(user) WHERE json_extract(data,'$.species')=-1;
@@ -79,10 +80,48 @@ export function openDB(file = ':memory:') {
         BEGIN UPDATE users SET revision=revision+1 WHERE id IN (OLD.user,NEW.user); END;
       CREATE TRIGGER IF NOT EXISTS collection_delete AFTER DELETE ON heroes
         BEGIN UPDATE users SET revision=revision+1 WHERE id=OLD.user; END;
+      -- Legacy teams may have a sixth slot. Keep the sole survivor active
+      -- when all the first five are down so the next combat tick has a front.
+      UPDATE heroes SET position=NULL,version=version+1
+      WHERE position=${teamLimit-1} AND user IN (
+        SELECT user FROM heroes WHERE position IS NOT NULL GROUP BY user
+        HAVING max(position)>=${teamLimit} AND min(CASE WHEN hp>0 THEN position END)>=${teamLimit}
+      );
+      UPDATE heroes SET position=CASE WHEN hp>0 AND NOT EXISTS(
+        SELECT 1 FROM heroes active WHERE active.user=heroes.user AND active.position<${teamLimit} AND active.hp>0
+      ) THEN ${teamLimit-1} ELSE NULL END,version=version+1 WHERE position>=${teamLimit};
+      CREATE TRIGGER IF NOT EXISTS team_insert BEFORE INSERT ON heroes WHEN NEW.position>=${teamLimit}
+        BEGIN SELECT RAISE(ABORT,'team limit'); END;
+      CREATE TRIGGER IF NOT EXISTS team_update BEFORE UPDATE OF position ON heroes WHEN NEW.position>=${teamLimit}
+        BEGIN SELECT RAISE(ABORT,'team limit'); END;
       CREATE TABLE IF NOT EXISTS auctions(id INTEGER PRIMARY KEY,seller INTEGER REFERENCES users,
         item INTEGER UNIQUE REFERENCES heroes,price INTEGER CHECK(price>0),
         currency TEXT CHECK(currency IN ('gold','credits')),expires_ms INTEGER,version INTEGER DEFAULT 0,
         lot INTEGER DEFAULT 0,bidder INTEGER REFERENCES users,bid INTEGER DEFAULT 0,buyout INTEGER,itemVersion INTEGER DEFAULT 0);
+    `)
+    add('heroes','bond','INTEGER NOT NULL DEFAULT 0 CHECK(bond>=0)')
+    add('heroes','battles','INTEGER NOT NULL DEFAULT 0 CHECK(battles>=0)')
+    db.exec(`
+      CREATE TRIGGER IF NOT EXISTS bond_transfer AFTER UPDATE OF user ON heroes
+        WHEN OLD.user<>NEW.user BEGIN UPDATE heroes SET bond=0,battles=0 WHERE id=NEW.id; END;
+      CREATE TABLE IF NOT EXISTS guilds(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+        leader INTEGER NOT NULL REFERENCES users,gold INTEGER NOT NULL DEFAULT 0 CHECK(gold>=0),
+        version INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS guild_members(
+        user INTEGER PRIMARY KEY REFERENCES users,guild INTEGER NOT NULL REFERENCES guilds,
+        donated INTEGER NOT NULL DEFAULT 0 CHECK(donated>=0));
+      CREATE INDEX IF NOT EXISTS guild_roster ON guild_members(guild);
+      CREATE TABLE IF NOT EXISTS expeditions(
+        day INTEGER NOT NULL,scope INTEGER NOT NULL,user INTEGER NOT NULL REFERENCES users,
+        damage INTEGER NOT NULL,PRIMARY KEY(day,scope,user));
+      CREATE TABLE IF NOT EXISTS weekly_hunts(
+        week INTEGER NOT NULL,user INTEGER NOT NULL REFERENCES users(id),guild INTEGER NOT NULL,
+        damage INTEGER NOT NULL CHECK(damage>0),PRIMARY KEY(week,user));
+      CREATE INDEX IF NOT EXISTS hunts_by_guild ON weekly_hunts(guild,week);
+      CREATE TABLE IF NOT EXISTS encounters(
+        day INTEGER NOT NULL,scope INTEGER NOT NULL,damage INTEGER NOT NULL,version INTEGER NOT NULL,
+        PRIMARY KEY(day,scope));
     `)
     if(legacy){
       add('legacy_auctions','lot','INTEGER DEFAULT 0')

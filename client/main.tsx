@@ -1,3 +1,7 @@
+import {Legacy} from './Legacy'
+import {SpriteGallery} from './SpriteGallery'
+import {Dex} from './src/features/map-canvas/Collection'
+import {Blessing} from './src/features/map-canvas'
 import {createRoot} from 'react-dom/client'
 import {useRealm} from './store'
 import {Admin} from './Admin'
@@ -11,13 +15,16 @@ import {Glyph} from './Glyph'
 import './style.css'
 import './realm.css'
 import './phase.css'
+import './src/features/map-canvas/map.css'
 
-const pages={Combate:Combat,Mapas:Maps,Box,Alquimia:Shop,Templo:Temple,Mercado:Market,Passe:Pass,Carteira:Wallet,VIP}
-const icons=['crossed-swords','compass','castle-emblem','droplet','rune-stone','gavel','trophy','gold-bar','sun-symbol']
+const pages={Combate:Combat,Mapas:Maps,Box,'Azeroth Dex':Dex,Alquimia:Shop,Templo:Temple,Legado:Legacy,Mercado:Market,Passe:Pass,Carteira:Wallet,VIP}
+const title=(page:Page)=>page==='Box'?'Hero Box':page==='Templo'?'Templo dos Titãs':page
+const icons=['crossed-swords','compass','castle-emblem','compass','droplet','rune-stone','angel-wings','gavel','trophy','gold-bar','sun-symbol']
 function Game({live:t}:{live:Live}){
   const {page,go}=useRealm()
   const Panel=pages[page],w=t.game.wallet,h=t.hero,s=t.game.state,team=t.game.heroes.filter(v=>v.position!==null)
   return <div className="game">
+    <Blessing live={t}/>
     <header><div className="line">
       <div className="wordmark"><Glyph name="dragon"/>{c.title}</div>
       <div className="row wallet">
@@ -29,7 +36,7 @@ function Game({live:t}:{live:Live}){
     </div></header>
     <div className="layout">
       <aside>
-        <div className="line"><h3><Crown size={21}/> Warband</h3><small>{team.length} / 6</small></div>
+        <div className="line"><h3><Crown size={21}/> Warband</h3><small>{team.length} / {b.teamLimit}</small></div>
         <div className="heroes">{team.map(v=>
           <button key={v.id} aria-pressed={v.id===h.id} onClick={()=>{t.select(v.id)}}>
             <Avatar species={v.data.species} shiny={v.data.shiny}/><div><strong>{v.data.name}</strong>
@@ -38,11 +45,11 @@ function Game({live:t}:{live:Live}){
         </div>
         {t.game.admin&&<a href="/admin" className="link">Administração</a>}
         <nav>{(Object.keys(pages) as Page[]).map((name,i)=>{
-          return <button key={name} aria-current={page===name?'page':undefined} onClick={()=>{go(name)}}><Glyph name={icons[i]}/>{name}</button>
+          return <button key={name} aria-current={page===name?'page':undefined} onClick={()=>{go(name);window.scrollTo(0,0)}}><Glyph name={icons[i]}/>{title(name)}</button>
         })}</nav>
       </aside>
       <main>
-        <div className="line page"><div><span className="eyebrow">{c.zones[s.zone].name} · Nv. {s.level}</span><h1>{page}</h1></div>
+        <div className="line page"><div><span className="eyebrow">{c.zones[s.zone].name} · Nv. {s.level}</span><h1>{title(page)}</h1></div>
           <small className={t.online?'connected':''}>{t.online?'● Online':'Reconectando…'}</small>
         </div>
         {(t.game.events.xp>1||t.game.events.drops>1)&&<p className="ornament">Evento · XP ×{t.game.events.xp} · Drop ×{t.game.events.drops}</p>}
@@ -56,8 +63,10 @@ function Game({live:t}:{live:Live}){
 function Recap({data,close}:{data:Summary,close:()=>void}){
   const n=data.seconds
   return <Modal title="Progresso offline" close={close}>
-    <p>Ausência de {fmt(data.elapsed)} s · {Math.floor(n/3600)}h {Math.floor(n/60)%60}min {n%60}s de progresso · Limite de {data.cap/3600}h</p>
-    <div className="stack"><h3>+{fmt(data.gold)} ouro · {fmt(data.drops)} capturas</h3>
+    {data.released>0&&<p>{fmt(data.released)} duplicatas liberadas automaticamente</p>}
+      <p>Ausência de {fmt(data.elapsed)} s · {Math.floor(n/3600)}h {Math.floor(n/60)%60}min {n%60}s de progresso · Limite de {data.cap/3600}h</p>
+    <div className="stack"><h3>+{fmt(data.gold-data.upkeep)} ouro · {fmt(data.drops)} capturas</h3>
+      {data.upkeep>0&&<p>Ouro bruto de caça · {fmt(data.gold)}. Manutenção de expedição · −{fmt(data.upkeep)}.</p>}
       <p>{data.kills} abates · +{data.gainedXP} XP · {data.wipes} recuos</p>
       <p>{data.potions} poções e {data.attempts} orbes consumidos</p>
       {n===data.cap&&data.cap===b.offlineHours.free*3600&&<button className="link" onClick={()=>{useRealm.getState().go('VIP');close()}}>Limite atingido · Conheça o VIP de {b.offlineHours.vip}h</button>}
@@ -76,4 +85,4 @@ function App(){
   </>
 }
 document.title=c.title
-createRoot(document.getElementById('root')!).render(<App/>)
+createRoot(document.getElementById('root')!).render(location.search==='?sprites'?<SpriteGallery/>:<App/>)

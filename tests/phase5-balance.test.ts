@@ -1,8 +1,19 @@
+// The historical replay must use its original encounter pools as well as its prices.
+vi.mock('../shared/data/azeroth-catalog.json',async original=>{
+  const c=(await original<{default:typeof import('../shared/data/azeroth-catalog.json')}>()).default
+  const pools=(await import('../reports/phase5-spawns.json')).default
+  return {default:{...c,zones:c.zones.map((z,i)=>({...z,spawnTable:pools[i]}))}}
+})
+vi.mock('../shared/data/balance-config.json',async()=>{
+  const old=(await import('../reports/phase5-config.json')).default
+  return {default:{...(await import('../scripts/phase7-base.json')).default,...old,scoreCurves:{normal:[[0,0],[1000,1000]],astral:[[0,0],[1000,1000]]},purityAdvanced:old.purityWeights,
+    purityPowerCurve:1,zoneScaling:{minDanger:Array(5).fill(1),gap:1,hp:Array(5).fill(1),attack:Array(5).fill(1)}}}
+})
 import {readFileSync} from 'node:fs'
-import {expect,it} from 'vitest'
+import {expect,it,vi} from 'vitest'
 import {add,counters,live,spent,simulate,ritualPlan} from '../scripts/population'
 import cfg from '../scripts/phase5-scenario.json'
-import type {Study} from '../scripts/simulate-and-balance'
+import type {Study} from '../scripts/phase5-study'
 import {checks,report} from '../scripts/report'
 import {b,killGold} from '../server/combat'
 
@@ -12,7 +23,7 @@ it('mantém o relatório e os preços publicados sincronizados',()=>{
   expect(study.cfg).toEqual(cfg)
   expect(study.live).toEqual(live)
   expect(study.progression).toEqual(b.progression)
-  expect(report(study)).toBe(readFileSync('BALANCE_REPORT.md','utf8'))
+  expect(report(study)).toBe(readFileSync('reports/phase5.md','utf8'))
   expect(live.temple).toBe(250*killGold(60))
   for(const prices of [live.potions,live.orbs]){
     expect(prices.every((cost,i)=>Number.isSafeInteger(cost)&&cost>(prices[i-1]??0))).toBe(true)
@@ -65,8 +76,8 @@ it('compara as mesmas contas e verifica o ganho efetivo do Templo antes do teto'
   }
 })
 
-it('reproduz os marcos do primeiro dia com o motor atual e a semente publicada',()=>{
-  const cohort=simulate(0,live,cfg.seed,false,1)
+it('reproduz os marcos históricos da Fase 5 com seis integrantes e a semente publicada',()=>{
+  const cohort=simulate(0,live,cfg.seed,false,1,6)
   for(const group of study.withTemple.profiles){
     const sample=cohort.filter(p=>p.profile===group.name)
     expect(sample.length).toBeGreaterThan(0)

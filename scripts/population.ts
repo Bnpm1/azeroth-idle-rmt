@@ -14,7 +14,7 @@ export function add(a:Row,d:Row){
   return a
 }
 export const spent=(d:Row)=>d.potions+d.orbs+d.temple
-function stream(seed:number){
+export function stream(seed:number){
   return (max:number)=>{
     seed=(seed+0x6d2b79f5)|0
     let x=Math.imul(seed^seed>>>15,1|seed)
@@ -31,7 +31,7 @@ export function ritualPlan(visit:number,firstTick:number,expires:number){
   return {start,duration,count:start+count*duration<=visit+b.temple.maxHours*3600000?count:0}
 }
 type Profile=typeof cfg.profiles[number]
-function player(profile:Profile,seed:number,prices:Prices,disableTemple:boolean){
+function player(profile:Profile,seed:number,prices:Prices,disableTemple:boolean,teamLimit:number){
   const s=initial(),draw=stream(seed),loot=stream(seed^0x792183d)
   let serial=0
   function recruit(data:Soul):Fighter{
@@ -47,7 +47,7 @@ function player(profile:Profile,seed:number,prices:Prices,disableTemple:boolean)
     if(!s.rest){
       for(const f of box)f.stats=stats(f.data,s.level)
       box.sort((a,b)=>power(b)-power(a))
-      const best=box.slice(0,6)
+      const best=box.slice(0,teamLimit)
       if(best.some(f=>f.hp))team=best
     }
     const t=b.temple
@@ -157,9 +157,9 @@ function player(profile:Profile,seed:number,prices:Prices,disableTemple:boolean)
   }
   return {info,day,days:[] as Row[]}
 }
-export function simulate(group:number,prices:Prices,seed=cfg.seed,disableTemple=false,daysToRun=cfg.days){
+export function simulate(group:number,prices:Prices,seed=cfg.seed,disableTemple=false,daysToRun=cfg.days,teamLimit=b.teamLimit){
   let id=group*cfg.profiles.reduce((n,p)=>n+p.size,0)
-  const players=cfg.profiles.flatMap(p=>Array.from({length:p.size},()=>player(p,seed+id++,prices,disableTemple)))
+  const players=cfg.profiles.flatMap(p=>Array.from({length:p.size},()=>player(p,seed+id++,prices,disableTemple,teamLimit)))
   const sellers=players.filter(p=>p.info.profile==='F2P'),buyer=players.at(-1)!
   let balance=0
   for(let day=0;day<daysToRun;day++){

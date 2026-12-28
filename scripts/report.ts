@@ -1,6 +1,6 @@
 import step from '../reports/phase5-step.json'
 import {dailyXPFactor} from '../shared/progression'
-import type {Study} from './simulate-and-balance'
+import type {Study} from './phase5-study'
 import {add,counters,spent,type Row} from './population'
 import {b,required} from '../server/combat'
 

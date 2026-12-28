@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "tileset": "node scripts/tileset.mjs",
+    "sprites:pixel": "node scripts/pixel-heroes.mjs",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite",
@@ -13,6 +14,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "simulate": "tsx scripts/simulate-and-balance.ts",
+    "simulate:365": "AZEROTH_SIM_DAYS=365 tsx scripts/simulate-90.ts",
+    "simulate:90": "tsx scripts/simulate-90.ts",
     "simulate:quality": "tsx scripts/quality.ts",
     "load": "tsx scripts/load.ts",
     "reconcile": "tsx scripts/reconcile.ts",

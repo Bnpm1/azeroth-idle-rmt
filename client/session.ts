@@ -1,3 +1,4 @@
+import type {Visitor} from '../shared/map'
 import {useRealm} from './store'
 import {useEffect,useRef,useState} from 'react'
 import type {play} from '../server/game'
@@ -14,6 +15,8 @@ const storageKey='limiar.jwt'
 
 export function useSession(){
   const [token,setToken]=useState(()=>localStorage.getItem(storageKey))
+  const mapState=useRef(new Map<number,{zone:number,x:number,y:number,eventAt:number}>())
+  const [players,setPlayers]=useState<Visitor[]>([])
   const [game,setGame]=useState<Snapshot>()
   const [summary,setSummary]=useState<Summary>()
   const [busy,setBusy]=useState(false)
@@ -28,6 +31,8 @@ export function useSession(){
     localStorage.removeItem(storageKey)
     setToken(null)
     setGame(undefined)
+    mapState.current.clear()
+    setPlayers([])
     setSummary(undefined)
     setBusy(false)
     setOnline(false)
@@ -36,11 +41,11 @@ export function useSession(){
   function recap(p:Frame['progress']){
     if(p.seconds>1) setSummary(p)
   }
-  async function authenticate(type:'login'|'register',email:string,password:string){
+  async function authenticate(type:'login'|'register',email:string,password:string,starterId?:number){
     setBusy(true)
     try{
       const response=await fetch('/api/'+type,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({email,password})})
+        body:JSON.stringify({email,password,starterId})})
       if(!response.headers.get('content-type')?.includes('application/json')) throw Error('Servidor indisponível')
       const data=await response.json()
       if(!response.ok) throw Error(response.status===400?'Verifique o e-mail e a senha (8 a 72 bytes).':data.error)
@@ -78,6 +83,7 @@ export function useSession(){
         arm()
         const frame=JSON.parse(event.data) as Frame & {type:string,status?:number,error:string}
         const {type,progress}=frame
+        if(type==='presence'){setPlayers(JSON.parse(event.data).players);return}
         if(type==='error'){
           setBusy(false)
           if(frame.status===401){
@@ -105,6 +111,7 @@ export function useSession(){
         if(stopped) return
         clearTimeout(watchdog)
         setBusy(false)
+        setPlayers([])
         setOnline(false)
         retry=window.setTimeout(connect,2500)
       }
@@ -124,7 +131,10 @@ export function useSession(){
     setBusy(true)
     socket.current.send(JSON.stringify({type,...body}))
   }
-  return {game,hero,select,summary,setSummary,online,token,busy,send,
+  function position(x:number,y:number){
+    if(socket.current?.readyState===WebSocket.OPEN&&online)socket.current.send(JSON.stringify({type:'position',hero:hero?.id,x,y}))
+  }
+  return {mapState,players,position,game,hero,select,summary,setSummary,online,token,busy,send,
     authenticate,logout,notice,setNotice}
 }
 export type Session=ReturnType<typeof useSession>

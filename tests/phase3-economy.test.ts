@@ -23,7 +23,7 @@ const listing=async(currency='credits')=>{
   return offers(db)[0]
 }
 const balance=(user:number)=>wallet(db,user)
-const items=(user:number)=>roster(db,user).filter(h=>h.data.species>=0)
+const items=(user:number)=>roster(db,user).filter(h=>h.data.species>=0&&!h.data.recruit)
 beforeEach(()=>{
   db=openDB()
   vi.spyOn(Date,'now').mockReturnValue(start)
@@ -237,7 +237,7 @@ it('compartilha as regras entre WebSocket e REST e nunca retorna a chave Pix de 
     expect(msg.result).toEqual({id})
     await http.post('/api/economy').set('Authorization',auth).send(cmd).expect(200)
     expect(balance(5).credits).toBe(500)
-    expect(items(5)).toHaveLength(1)
+    expect(items(5).map(h=>h.id)).toEqual([item])
   }finally{ws.terminate();server.close()}
 })
 

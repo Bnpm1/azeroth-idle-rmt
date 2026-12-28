@@ -1,3 +1,8 @@
+import {Workshop} from '../client/Workshop'
+import {Legacy} from '../client/Legacy'
+import {palette,swap,tintPixels} from '../client/src/features/map-canvas/sprites'
+import {Blessing} from '../client/src/features/map-canvas'
+import {Dex} from '../client/src/features/map-canvas/Collection'
 import {readdirSync} from 'node:fs'
 import {afterEach,beforeEach,it,expect,vi} from 'vitest'
 import {createElement} from 'react'
@@ -25,11 +30,17 @@ it('renderiza as cinco telas com o mesmo estado fornecido pelo servidor',()=>{
   const view={live:{game,hero} as Live,go:vi.fn()}
   const render=(panel:typeof Combat)=>renderToStaticMarkup(createElement(panel,view))
   const combat=render(Combat)
+  const hub=render(Legacy)
+  for(const text of ["Vínculo de Alma","Prestígio","Montarias","Guilda","Chefe e raide","Adicionar 25 espaços"])expect(hub).toContain(text)
   expect(combat).toContain(c.starter)
+  expect(combat).toContain('Auto-Caça')
+  expect(render(Dex).match(/<canvas/g)).toHaveLength(c.heroes.length)
   const maps=render(Maps)
   for(const z of c.zones)expect(maps).toContain(z.name)
   expect(render(Box)).toContain('3.50')
-  expect(render(Temple)).toContain('7.00')
+  expect(render(Box)).toContain('Liberação automática')
+  expect(render(Box)).toContain('Nota mínima para guardar')
+  expect(render(Temple)).toContain('3.50')
   for(const name of [...c.potions,...c.orbs])expect(render(Shop)).toContain(name)
 })
 it('reconecta uma vez e preserva o teto VIP',()=>{
@@ -43,14 +54,16 @@ it('reconecta uma vez e preserva o teto VIP',()=>{
 
 it('troca as cores do manto e dos detalhes das 92 espécies',()=>{
   for(const def of c.heroes){
-    for(const shiny of [true,false]){
-      const html=renderToStaticMarkup(createElement(Avatar,{species:def.id,shiny}))
-      for(const color of shiny?def.shinyPalette:def.normalPalette)expect(html).toContain('fill="'+color+'"')
-    }
+    const base=palette(def.id),alternate=palette(def.id,true)
+    const rgba=(n:number)=>[n>>16,n>>8&255,n&255,255]
+    const data=new Uint8ClampedArray(base.flatMap(rgba))
+    swap(data,base,alternate)
+    expect([...data]).toEqual(alternate.flatMap(rgba))
+    expect(renderToStaticMarkup(createElement(Avatar,{species:def.id,shiny:true}))).toContain('astral')
   }
 })
 
-it('mostra a redução diária e fecha o altar no nível máximo',()=>{
+it('mostra a redução diária e troca a bênção no nível máximo',()=>{
   const game=state(),view={live:{game,hero:game.heroes[0]} as Live,go:vi.fn()}
   game.state.level=b.progression.fatigueLevel
   game.state.zone=10
@@ -61,20 +74,41 @@ it('mostra a redução diária e fecha o altar no nível máximo',()=>{
   game.state.dailyKills=b.progression.fullKills+b.progression.taperKills/2-1
   expect(renderToStaticMarkup(createElement(Combat,view))).toContain('52,5% da base')
   game.state.level=b.levelCap
-  expect(renderToStaticMarkup(createElement(Temple,view))).toContain('Nível máximo atingido')
+  expect(renderToStaticMarkup(createElement(Combat,view))).toContain("Manutenção de expedição")
+  const altar=renderToStaticMarkup(createElement(Temple,view))
+  expect(altar).toContain(c.wardName)
+  expect(altar).toContain('12.000')
+  expect(altar).toContain('2.200.000')
+  game.wardQuote={earned:2700000,fee:52000}
+  const updated=renderToStaticMarkup(createElement(Temple,view))
+  expect(updated).toContain('52.000')
+  expect(updated).toContain('40.000')
+  expect(altar).not.toContain('Bênção de XP')
+  game.state.wardUntil=now+3600000
+  const hud=renderToStaticMarkup(createElement(Blessing,view))
+  expect(hud).toContain(c.wardName)
+  expect(hud).toContain('1:00:00')
 })
 
 it('liga cada PNG enviado a uma unidade e recolore apenas a variante astral',()=>{
-  const files=readdirSync('client/public/sprites').filter(f=>f.endsWith('.png'))
+  const files=readdirSync('public/sprites/heroes').filter(f=>f.endsWith('.png'))
   const heroes=c.heroes.filter(h=>h.sprite)
-  expect(heroes.map(h=>h.sprite+'.png').sort()).toEqual(files.sort())
+  for(const file of files)expect(c.heroes[Number(file.slice(0,-4))]).toBeDefined()
   for(const h of heroes){
-    const render=(shiny:boolean)=>renderToStaticMarkup(createElement(Avatar,{species:h.id,shiny}))
-    if(h.sprite==='chen'){
-      for(const shiny of [false,true])expect(render(shiny)).toContain('type="matrix"')
-    }
-    expect(render(false)).toContain('/sprites/'+h.sprite+'.png')
-    expect(render(false)).not.toContain('feComponentTransfer')
-    expect(render(true)).toContain('feComponentTransfer')
+    const [base]=palette(h.id)
+    const source=[base>>16,base>>8&255,base&255]
+    const pixels=new Uint8ClampedArray([...source,255,...source,192,1,2,3,0,0,0,0,255])
+    tintPixels(pixels,h.id)
+    expect([...pixels.slice(0,3)]).not.toEqual(source)
+    expect([...pixels.slice(3)]).toEqual([255,...source,192,1,2,3,0,0,0,0,255])
   }
+})
+
+it('mostra as opções da Oficina para a montaria equipada e a semana da guilda',()=>{
+  const game=state()
+  game.state.legacy.mounts=[0]
+  game.state.legacy.equipped=0
+  const html=renderToStaticMarkup(createElement(Workshop,{game,buy:(_order,_price,label)=>label}))
+  for(const text of ['Variante astral','Armadura dourada','Elevar prestígio','Expedição de guilda','Forja de fragmentos',...c.mountTrails])
+    expect(html).toContain(text)
 })

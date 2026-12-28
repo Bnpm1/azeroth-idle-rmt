@@ -1,4 +1,71 @@
 {
+  "legacy": {
+    "simulation": {"startGold": 70000000, "recycleAt": 24},
+    "bondCosts": [100000,250000,500000,1000000,2000000,3000000,5000000,7000000,10000000,15000000],
+    "bondBonus": 0.005,
+    "bondKills": 10000,
+    "prestige": [[10,100000],[25,250000],[50,500000],[75,1000000],[100,2000000],[150,3000000],[200,5000000]],
+    "prestigeXP": 20000,
+    "boxCosts": [100000,250000,500000,1000000,2000000,4000000,8000000,16000000],
+    "boxSlots": 25,
+    "workshop": {
+      "astralMount": {"gold": 1000000, "fragments": 12},
+      "armor": {"gold": 750000, "fragments": 10},
+      "expedition": {"gold": 150000, "fragments": 4},
+      "renown": {"gold": 350000, "fragments": 7},
+      "forge": {"gold": 100000, "fragments": 5}
+    },
+    "recycle": {"gold": 20000, "fragments": 12},
+    "mountMilestones": [1,5,10,20],
+    "forgeCoins": 3, "expeditionCoins": 1, "trailCost": 5, "expeditionHP": 250000,
+    "mountPrices": [250000,500000,2000000,5000000,15000000,50000000,100000000],
+    "mountWeights": [35,25,17,11,7,4,1],
+    "mountSpeed": 1.25,
+    "fragments": 10,
+    "guildCost": 1000000,
+    "guildSize": 30,
+    "fortress": [10000000,25000000,50000000,100000000,200000000,350000000,500000000,750000000,1000000000,2000000000],
+    "entry": [0,50000,150000,300000,500000],
+    "targets": [{"hp":5000000,"drop":25},{"hp":500000,"drop":40}],
+    "turns": 10,
+    "fortBonus": 0.03
+  },
+  "training": {
+    "unit": 26,
+    "hours": 12,
+    "bonus": 0.06
+  },
+  "zoneScaling": {
+    "gap": 1.12,
+    "hp": [
+      1,
+      1,
+      1,
+      0.9,
+      0.94
+    ],
+    "attack": [
+      1,
+      0.96,
+      0.94,
+      0.9,
+      0.9
+    ],
+    "minDanger": [
+      1,
+      1.1,
+      1.25,
+      1.5,
+      1.5
+    ]
+  },
+  "purityPowerCurve": 0.17,
+  "starterScore": {
+    "p": 2,
+    "min": 220,
+    "max": 235
+  },
+  "teamLimit": 5,
   "demo": {
     "wallet": {
       "gold": 30000,
@@ -245,6 +312,14 @@
     8,
     2
   ],
+  "upkeep": {
+    "grace": 7000000,
+    "advancedAt": 500000000,
+    "advancedPercent": 21,
+    "dailyAllowance": 2200000,
+    "percent": 14
+  },
+  "earlyGold": {"start": 10, "low": 25, "high": 48, "end": 60, "reduction": 0.16},
   "goldKill": [
     2,
     1
@@ -263,11 +338,11 @@
       "growth": 1.18
     },
     {
-      "probability": 0.039,
+      "probability": 0.0391,
       "growth": 1.33
     },
     {
-      "probability": 0.001,
+      "probability": 0.0009,
       "growth": 1.55
     }
   ],
@@ -281,10 +356,10 @@
   ],
   "purityWeights": [
     12,
-    22,
-    32,
-    24,
-    9.4,
+    20,
+    28,
+    26,
+    13.4,
     0.6
   ],
   "sovereign": 0.02,
@@ -309,18 +384,26 @@
     1
   ],
   "shiny": {
-    "denominator": 16384,
+    "denominator": 180000,
     "maxMultiplier": 2,
     "vipBonus": 0.25,
     "bonus": 0.15
   },
   "temple": {
     "count": 10,
-    "minScore": 7,
+    "minScore": 3.5,
     "fee": 15500,
     "hours": 4,
     "maxHours": 12,
-    "bonus": 0.35
+    "bonus": 0.35,
+    "ward": {
+      "hours": 12,
+      "respawn": 5,
+      "minFee": 12000,
+      "maxFee": 102000,
+      "allowance": 2200000,
+      "percent": 8
+    }
   },
   "potions": [
     {
@@ -351,13 +434,13 @@
       "min": 60,
       "max": 70,
       "cost": 46,
-      "heal": 800
+      "heal": 940
     },
     {
       "min": 70,
       "max": 80,
-      "cost": 76,
-      "heal": 1200
+      "cost": 82,
+      "heal": 1360
     }
   ],
   "orbs": [
@@ -374,7 +457,7 @@
       "chance": 0.9
     },
     {
-      "cost": 130,
+      "cost": 105,
       "chance": 1
     }
   ],
@@ -386,7 +469,7 @@
     0.25,
     0.12
   ],
-  "manifest": 0.15,
+  "manifest": 0.069,
   "cooldown": 3,
   "respawn": 15,
   "startingPotions": 15,
@@ -427,45 +510,133 @@
   "speedScale": 100,
   "defenseScale": 0.75,
   "eliteIV": 116,
-  "eliteFloor": 9.8,
+  "eliteFloor": 9.5,
   "progression": {
     "killsByLevel": [
       [
         1,
-        40
+        36
       ],
       [
         9,
-        320
+        285
       ],
       [
         15,
-        2600
+        2314
       ],
       [
         25,
-        5000
+        4450
       ],
       [
         45,
-        6800
+        6052
       ],
       [
         59,
-        8050
+        7165
       ],
       [
         65,
-        8400
+        7476
       ],
       [
         79,
-        9100
+        8099
       ]
     ],
     "fatigueLevel": 60,
     "fullKills": 9900,
     "taperKills": 800,
     "tail": 0.05
-  }
+  },
+  "purityAdvanced": [
+    1,
+    1,
+    3,
+    30,
+    64.4,
+    0.6
+  ],
+  "scoreCurves": {
+    "normal": [
+      [
+        0,
+        0
+      ],
+      [
+        699,
+        349
+      ],
+      [
+        700,
+        350
+      ],
+      [
+        790,
+        480
+      ],
+      [
+        850,
+        520
+      ],
+      [
+        949,
+        570
+      ],
+      [
+        1000,
+        600
+      ]
+    ],
+    "astral": [
+      [
+        0,
+        600
+      ],
+      [
+        450,
+        655
+      ],
+      [
+        600,
+        700
+      ],
+      [
+        750,
+        775
+      ],
+      [
+        820,
+        820
+      ],
+      [
+        900,
+        900
+      ],
+      [
+        950,
+        950
+      ],
+      [
+        1000,
+        1000
+      ]
+    ]
+  },
+  "captureTargets": [
+    55,
+    30,
+    12,
+    2.95,
+    0.035,
+    0.015
+  ],
+  "astralScoreWeights": [
+    0.25,
+    0.3,
+    0.35,
+    0.1
+  ]
 }

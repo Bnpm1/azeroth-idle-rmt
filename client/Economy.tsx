@@ -122,7 +122,7 @@ export const Market=section(function Market({data:d,act,live}){
           const price=Number(form.get('price')),buyout=Number(form.get('buyout'))
           if(buyout&&buyout<price) return live.setNotice('Compra imediata abaixo do mínimo')
           confirm({action:'list',body:{item:item.id,version:item.version,currency:form.get('currency'),price,buyout:buyout||undefined},
-            text:'Anunciar '+item.data.name+' por no mínimo '+fmt(price)+' '+currency(String(form.get('currency')))+(buyout?' e compra imediata por '+fmt(buyout):'')+'?'})
+            text:'Anunciar '+item.data.name+' por no mínimo '+fmt(price)+' '+currency(String(form.get('currency')))+(buyout?' e compra imediata por '+fmt(buyout):'')+'?'+(item.bond?' A venda apaga o vínculo e os abates deste herói.':'')})
         }}>
           <label>Herói da Box<select value={item.id} onChange={e=>setSelected(+e.target.value)}>{items.map(i=>
             <option key={i.id} value={i.id}>#{i.id} · {i.data.name} · {i.data.score.toFixed(2)}</option>)}</select></label>
@@ -143,8 +143,8 @@ export const Market=section(function Market({data:d,act,live}){
             <option value="">{title}</option>{values.map((v,i)=><option key={i} value={i+Number(key==='p')}>{key==='p'?'P'+(i+1)+' · ':''}{v}</option>)}</select>)}
         {(['minTotal','minIV','minScore'] as const).map((key,i)=><label key={key}>{['Soma IV mínima','Cada IV mínimo','Nota mínima'][i]}
           <input type="number" min={0} max={[124,31,10][i]} step={i===2?.01:1} value={f[key]??''} onChange={e=>filter({...f,[key]:e.target.value===''?undefined:+e.target.value})}/></label>)}
-        <button aria-pressed={!!f.shiny} onClick={()=>filter({...f,shiny:f.shiny?undefined:true})}>Apenas Shiny</button>
-        <button onClick={()=>filter({...f,minScore:b.temple.minScore})}>Templo ≥ {b.temple.minScore.toFixed(2)}</button>
+        <button aria-pressed={!!f.shiny} onClick={()=>filter({...f,shiny:f.shiny?undefined:true})}>Apenas {c.variantName}</button>
+        <button onClick={()=>filter({...f,minScore:b.temple.minScore,shiny:false})}>Templo · Normais ≥ {b.temple.minScore.toFixed(2)}</button>
         <button onClick={()=>filter({})}>Limpar filtros</button>
       </div>
       {!matches.length&&<div className="panel"><h3>Nenhuma oferta encontrada</h3><p>Confira os filtros ou anuncie um herói da Box.</p></div>}

@@ -1,4 +1,14 @@
 {
+  "mountTitles": ["Escudeiro da Aurora","Cavaleiro Celeste","Arauto das Estrelas","Guardião do Firmamento"],
+  "weeklyHunts": ["Sentinela do Eclipse","Devorador de Constelações","Guardião da Aurora"],
+  "mountTrails": ["Fogo-fátuo","Brasa solar","Névoa violeta"],
+  "mounts": ["Cavalo","Lobo de Guerra","Tigre Blindado","Grifo","Draco","Dragão Ancestral","Dragão Celestial"],
+  "prestigeTitles": ["Veterano","Explorador","Vanguarda","Campeão","Guardião","Ascendente","Imortal"],
+  "worldBosses": ["Colosso de Cinzas","Leviatã Boreal","Arauto da Tempestade"],
+  "raids": ["Cidadela do Eclipse","Cripta das Marés","Bastião de Âmbar"],
+  "wardName": "Égide dos Titãs",
+  "variantName": "Astral",
+  "biomes": ["447448","995238","97844b","98693e","246451","364459","c49658","65383a","70753c","473238","934338","518968","395755","87acb8","9ca9bc","536c94","784447","756144","68568b","652d26","323448","594a4f","42627a"],
   "title": "Azeroth Idle",
   "commerce": {
     "pass": "Crônicas de Azeroth",
@@ -6,6 +16,7 @@
     "title": "Guardião das Crônicas",
     "lot": "Cofre de ouro"
   },
+  "starterChoices": [43, 42, 50],
   "starter": "Recruta de Ventobravo",
   "heroes": [
     {
@@ -13,14 +24,9 @@
       "name": "Kobold Vermin",
       "rarity": 0,
       "portrait": 0,
-      "normalPalette": [
-        "#981b1b",
-        "#eabe8a"
-      ],
-      "shinyPalette": [
-        "#67e4d5",
-        "#c7f5ce"
-      ],
+      "pixelArt": {"body":"rat","head":"candle","gear":"spear"},
+      "normalPalette": ["#9f4034","#f7cb69","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67e4d5","#c7f5ce","#33726a","#637a67","#e3fae7"],
       "npcId": 6,
       "nameEn": "Kobold Vermin"
     },
@@ -29,14 +35,9 @@
       "name": "Kobold Worker",
       "rarity": 0,
       "portrait": 1,
-      "normalPalette": [
-        "#1b3f98",
-        "#a28aea"
-      ],
-      "shinyPalette": [
-        "#e4b167",
-        "#f5c7cd"
-      ],
+      "pixelArt": {"body":"rat","head":"cap","gear":"pick"},
+      "normalPalette": ["#376599","#f2bc6b","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e4b167","#f5c7cd","#725833","#7a6366","#fae3e6"],
       "npcId": 257,
       "nameEn": "Kobold Worker"
     },
@@ -45,14 +46,9 @@
       "name": "Defias Thug",
       "rarity": 0,
       "portrait": 2,
-      "normalPalette": [
-        "#64981b",
-        "#8eea8a"
-      ],
-      "shinyPalette": [
-        "#8c67e4",
-        "#c7daf5"
-      ],
+      "pixelArt": {"body":"human","head":"mask","gear":"sword"},
+      "normalPalette": ["#825237","#ea3947","#b0bbc7","#7ee0ff","#7748c5"],
+      "shinyPalette": ["#8c67e4","#c7daf5","#463372","#636d7a","#e3edfa"],
       "npcId": 38,
       "nameEn": "Defias Thug"
     },
@@ -61,14 +57,9 @@
       "name": "Forest Spider",
       "rarity": 0,
       "portrait": 3,
-      "normalPalette": [
-        "#981b88",
-        "#ea8aaa"
-      ],
-      "shinyPalette": [
-        "#67e468",
-        "#e8f5c7"
-      ],
+      "pixelArt": {"body":"spider","head":"spots","gear":"web"},
+      "normalPalette": ["#ac4217","#ffba42","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67e468","#e8f5c7","#337234","#747a63","#f4fae3"],
       "npcId": 30,
       "nameEn": "Forest Spider"
     },
@@ -77,14 +68,9 @@
       "name": "Timber Wolf",
       "rarity": 0,
       "portrait": 4,
-      "normalPalette": [
-        "#1b9883",
-        "#8ac6ea"
-      ],
-      "shinyPalette": [
-        "#e4678b",
-        "#f5c7f5"
-      ],
+      "pixelArt": {"body":"wolf","head":"mane","gear":"tail"},
+      "normalPalette": ["#66708b","#c9d6e4","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e4678b","#f5c7f5","#723345","#7a637a","#fae3fa"],
       "npcId": 358,
       "nameEn": "Timber Wolf"
     },
@@ -93,14 +79,9 @@
       "name": "Mottled Boar",
       "rarity": 0,
       "portrait": 5,
-      "normalPalette": [
-        "#985e1b",
-        "#e3ea8a"
-      ],
-      "shinyPalette": [
-        "#67b0e4",
-        "#c7f5e7"
-      ],
+      "pixelArt": {"body":"boar","head":"bristle","gear":"tusk"},
+      "normalPalette": ["#8c7771","#e5d7b0","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67b0e4","#c7f5e7","#335872","#637a73","#e3faf3"],
       "npcId": 3098,
       "nameEn": "Mottled Boar"
     },
@@ -109,14 +90,9 @@
       "name": "Scorpid Worker",
       "rarity": 0,
       "portrait": 6,
-      "normalPalette": [
-        "#3a1b98",
-        "#d68aea"
-      ],
-      "shinyPalette": [
-        "#d4e467",
-        "#f5dac7"
-      ],
+      "pixelArt": {"body":"scorpion","head":"shell","gear":"sting"},
+      "normalPalette": ["#c9aa81","#f4e6c8","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#d4e467","#f5dac7","#6a7233","#7a6d63","#faede3"],
       "npcId": 3124,
       "nameEn": "Scorpid Worker"
     },
@@ -125,14 +101,9 @@
       "name": "Vile Familiar",
       "rarity": 0,
       "portrait": 7,
-      "normalPalette": [
-        "#20981b",
-        "#8aeaba"
-      ],
-      "shinyPalette": [
-        "#d067e4",
-        "#ccc7f5"
-      ],
+      "pixelArt": {"body":"imp","head":"horns","gear":"club"},
+      "normalPalette": ["#365f95","#78cadf","#b0bbc7","#633b28","#ea4946"],
+      "shinyPalette": ["#d067e4","#ccc7f5","#683372","#66637a","#e6e3fa"],
       "npcId": 3101,
       "nameEn": "Vile Familiar"
     },
@@ -141,14 +112,9 @@
       "name": "Burning Blade Thug",
       "rarity": 0,
       "portrait": 0,
-      "normalPalette": [
-        "#981b45",
-        "#ea9e8a"
-      ],
-      "shinyPalette": [
-        "#67e4ab",
-        "#cff5c7"
-      ],
+      "pixelArt": {"body":"orc","head":"scarf","gear":"hammer"},
+      "normalPalette": ["#713f28","#d9ad5e","#b0bbc7","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#67e4ab","#cff5c7","#337255","#677a63","#e7fae3"],
       "npcId": 3195,
       "nameEn": "Burning Blade Thug"
     },
@@ -157,14 +123,9 @@
       "name": "Venomtail Scorpid",
       "rarity": 0,
       "portrait": 1,
-      "normalPalette": [
-        "#1b6998",
-        "#8a92ea"
-      ],
-      "shinyPalette": [
-        "#e48767",
-        "#f5c7dc"
-      ],
+      "pixelArt": {"body":"scorpion","head":"spikes","gear":"venom"},
+      "normalPalette": ["#ae6919","#f5d233","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e48767","#f5c7dc","#724333","#7a636e","#fae3ee"],
       "npcId": 3127,
       "nameEn": "Venomtail Scorpid"
     },
@@ -173,14 +134,9 @@
       "name": "Defias Trapper",
       "rarity": 0,
       "portrait": 2,
-      "normalPalette": [
-        "#8e981b",
-        "#afea8a"
-      ],
-      "shinyPalette": [
-        "#676ce4",
-        "#c7eaf5"
-      ],
+      "pixelArt": {"body":"human","head":"hood","gear":"bow"},
+      "normalPalette": ["#388060","#e64842","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#676ce4","#c7eaf5","#333672","#63757a","#e3f5fa"],
       "npcId": 504,
       "nameEn": "Defias Trapper"
     },
@@ -189,14 +145,9 @@
       "name": "Defias Smuggler",
       "rarity": 0,
       "portrait": 3,
-      "normalPalette": [
-        "#7d1b98",
-        "#ea8acb"
-      ],
-      "shinyPalette": [
-        "#91e467",
-        "#f5f3c7"
-      ],
+      "pixelArt": {"body":"human","head":"scarf","gear":"bag"},
+      "normalPalette": ["#863335","#6befe5","#b0bbc7","#ea4946","#7748c5"],
+      "shinyPalette": ["#91e467","#f5f3c7","#487233","#7a7963","#faf9e3"],
       "npcId": 95,
       "nameEn": "Defias Smuggler"
     },
@@ -205,14 +156,9 @@
       "name": "Harvest Watcher",
       "rarity": 0,
       "portrait": 4,
-      "normalPalette": [
-        "#1b9859",
-        "#8ae7ea"
-      ],
-      "shinyPalette": [
-        "#e467b5",
-        "#e5c7f5"
-      ],
+      "pixelArt": {"body":"golem","head":"straw","gear":"claw"},
+      "normalPalette": ["#a0482a","#e3aa50","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e467b5","#e5c7f5","#72335a","#72637a","#f2e3fa"],
       "npcId": 114,
       "nameEn": "Harvest Watcher"
     },
@@ -221,14 +167,9 @@
       "name": "Riverpaw Scout",
       "rarity": 0,
       "portrait": 5,
-      "normalPalette": [
-        "#98341b",
-        "#ead28a"
-      ],
-      "shinyPalette": [
-        "#67dae4",
-        "#c7f5d8"
-      ],
+      "pixelArt": {"body":"hound","head":"ears","gear":"torch"},
+      "normalPalette": ["#a88150","#ffd089","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67dae4","#c7f5d8","#336d72","#637a6c","#e3faec"],
       "npcId": 500,
       "nameEn": "Riverpaw Scout"
     },
@@ -237,14 +178,9 @@
       "name": "Dust Devil",
       "rarity": 0,
       "portrait": 6,
-      "normalPalette": [
-        "#1b2698",
-        "#b68aea"
-      ],
-      "shinyPalette": [
-        "#e4ca67",
-        "#f5cac7"
-      ],
+      "pixelArt": {"body":"wind","head":"spiral","gear":"dust"},
+      "normalPalette": ["#bda58b","#fff7d8","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e4ca67","#f5cac7","#726533","#7a6563","#fae5e3"],
       "npcId": 832,
       "nameEn": "Dust Devil"
     },
@@ -253,14 +189,9 @@
       "name": "Razormane Quilboar",
       "rarity": 0,
       "portrait": 7,
-      "normalPalette": [
-        "#4a981b",
-        "#8aea99"
-      ],
-      "shinyPalette": [
-        "#a667e4",
-        "#c7d1f5"
-      ],
+      "pixelArt": {"body":"pig","head":"bristle","gear":"spear"},
+      "normalPalette": ["#b0736b","#e4c69c","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#a667e4","#c7d1f5","#533372","#63687a","#e3e8fa"],
       "npcId": 3111,
       "nameEn": "Razormane Quilboar"
     },
@@ -269,14 +200,9 @@
       "name": "Greater Plainstrider",
       "rarity": 0,
       "portrait": 0,
-      "normalPalette": [
-        "#981b6f",
-        "#ea8a97"
-      ],
-      "shinyPalette": [
-        "#67e481",
-        "#def5c7"
-      ],
+      "pixelArt": {"body":"bird","head":"crest","gear":"beak"},
+      "normalPalette": ["#b85e38","#ffcb7a","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67e481","#def5c7","#337240","#6f7a63","#effae3"],
       "npcId": 3244,
       "nameEn": "Greater Plainstrider"
     },
@@ -285,14 +211,9 @@
       "name": "Zhevra Runner",
       "rarity": 0,
       "portrait": 1,
-      "normalPalette": [
-        "#1b9398",
-        "#8ab3ea"
-      ],
-      "shinyPalette": [
-        "#e46772",
-        "#f5c7ec"
-      ],
+      "pixelArt": {"body":"zebra","head":"stripes","gear":"tail"},
+      "normalPalette": ["#b1b5d1","#f8e7c9","#633b28","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#e46772","#f5c7ec","#723339","#7a6376","#fae3f6"],
       "npcId": 3242,
       "nameEn": "Zhevra Runner"
     },
@@ -301,14 +222,9 @@
       "name": "Savannah Huntress",
       "rarity": 0,
       "portrait": 2,
-      "normalPalette": [
-        "#98781b",
-        "#cfea8a"
-      ],
-      "shinyPalette": [
-        "#6796e4",
-        "#c7f5f1"
-      ],
+      "pixelArt": {"body":"cat","head":"mane","gear":"claws"},
+      "normalPalette": ["#c77c36","#ffeabf","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#6796e4","#c7f5f1","#334b72","#637a78","#e3faf8"],
       "npcId": 3415,
       "nameEn": "Savannah Huntress"
     },
@@ -317,14 +233,9 @@
       "name": "Kolkar Wrangler",
       "rarity": 0,
       "portrait": 3,
-      "normalPalette": [
-        "#531b98",
-        "#ea8aea"
-      ],
-      "shinyPalette": [
-        "#bbe467",
-        "#f5e3c7"
-      ],
+      "pixelArt": {"body":"centaur","head":"braid","gear":"sword"},
+      "normalPalette": ["#684339","#b0c9d6","#7ee0ff","#ea4946","#7748c5"],
+      "shinyPalette": ["#bbe467","#f5e3c7","#5d7233","#7a7163","#faf1e3"],
       "npcId": 3272,
       "nameEn": "Kolkar Wrangler"
     },
@@ -333,14 +244,9 @@
       "name": "Riverpaw Runt",
       "rarity": 1,
       "portrait": 4,
-      "normalPalette": [
-        "#1b982f",
-        "#8aeacd"
-      ],
-      "shinyPalette": [
-        "#e467df",
-        "#d5c7f5"
-      ],
+      "pixelArt": {"body":"hound","head":"tuft","gear":"sword"},
+      "normalPalette": ["#80715e","#d6c5a0","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e467df","#d5c7f5","#72336f","#6a637a","#eae3fa"],
       "npcId": 97,
       "nameEn": "Riverpaw Runt"
     },
@@ -349,14 +255,9 @@
       "name": "Defias Cutpurse",
       "rarity": 1,
       "portrait": 5,
-      "normalPalette": [
-        "#981b2b",
-        "#eab18a"
-      ],
-      "shinyPalette": [
-        "#67e4c5",
-        "#c7f5c8"
-      ],
+      "pixelArt": {"body":"human","head":"braid","gear":"knives"},
+      "normalPalette": ["#414f86","#daa165","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67e4c5","#c7f5c8","#337262","#637a64","#e3fae4"],
       "npcId": 94,
       "nameEn": "Defias Cutpurse"
     },
@@ -365,14 +266,9 @@
       "name": "Burning Blade Apprentice",
       "rarity": 1,
       "portrait": 6,
-      "normalPalette": [
-        "#1b5098",
-        "#958aea"
-      ],
-      "shinyPalette": [
-        "#e4a067",
-        "#f5c7d3"
-      ],
+      "pixelArt": {"body":"orc","head":"hood","gear":"staff"},
+      "normalPalette": ["#732d20","#e6a449","#b0bbc7","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#e4a067","#f5c7d3","#725033","#7a6369","#fae3e9"],
       "npcId": 3198,
       "nameEn": "Burning Blade Apprentice"
     },
@@ -381,14 +277,9 @@
       "name": "Kul Tiras Sailor",
       "rarity": 1,
       "portrait": 7,
-      "normalPalette": [
-        "#74981b",
-        "#9bea8a"
-      ],
-      "shinyPalette": [
-        "#7c67e4",
-        "#c7e0f5"
-      ],
+      "pixelArt": {"body":"human","head":"cap","gear":"sword"},
+      "normalPalette": ["#2d8152","#ffd65f","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#7c67e4","#c7e0f5","#3e3372","#63707a","#e3f0fa"],
       "npcId": 3128,
       "nameEn": "Kul Tiras Sailor"
     },
@@ -397,14 +288,9 @@
       "name": "Defias Highwayman",
       "rarity": 1,
       "portrait": 0,
-      "normalPalette": [
-        "#971b98",
-        "#ea8ab7"
-      ],
-      "shinyPalette": [
-        "#77e467",
-        "#eef5c7"
-      ],
+      "pixelArt": {"body":"human","head":"mask","gear":"knives"},
+      "normalPalette": ["#3f596c","#f15a38","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#77e467","#eef5c7","#3b7233","#777a63","#f7fae3"],
       "npcId": 122,
       "nameEn": "Defias Highwayman"
     },
@@ -413,14 +299,9 @@
       "name": "Defias Pirate",
       "rarity": 1,
       "portrait": 1,
-      "normalPalette": [
-        "#1b9872",
-        "#8ad3ea"
-      ],
-      "shinyPalette": [
-        "#e4679c",
-        "#efc7f5"
-      ],
+      "pixelArt": {"body":"human","head":"pirate","gear":"sword"},
+      "normalPalette": ["#dbceb9","#b82636","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e4679c","#efc7f5","#72334e","#77637a","#f7e3fa"],
       "npcId": 657,
       "nameEn": "Defias Pirate"
     },
@@ -429,14 +310,9 @@
       "name": "Kolkar Stormer",
       "rarity": 1,
       "portrait": 2,
-      "normalPalette": [
-        "#984e1b",
-        "#eae58a"
-      ],
-      "shinyPalette": [
-        "#67c0e4",
-        "#c7f5e1"
-      ],
+      "pixelArt": {"body":"centaur","head":"crest","gear":"orbs"},
+      "normalPalette": ["#55477b","#81eaff","#b0bbc7","#633b28","#ea4946"],
+      "shinyPalette": ["#67c0e4","#c7f5e1","#336072","#637a70","#e3faf0"],
       "npcId": 3273,
       "nameEn": "Kolkar Stormer"
     },
@@ -445,14 +321,9 @@
       "name": "Razormane Defender",
       "rarity": 1,
       "portrait": 3,
-      "normalPalette": [
-        "#291b98",
-        "#c98aea"
-      ],
-      "shinyPalette": [
-        "#e4e467",
-        "#f5d3c7"
-      ],
+      "pixelArt": {"body":"pig","head":"helm","gear":"knife"},
+      "normalPalette": ["#685a6e","#ecc99f","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e4e467","#f5d3c7","#727233","#7a6963","#fae9e3"],
       "npcId": 3266,
       "nameEn": "Razormane Defender"
     },
@@ -461,14 +332,9 @@
       "name": "Bloodscalp Warrior",
       "rarity": 1,
       "portrait": 4,
-      "normalPalette": [
-        "#31981b",
-        "#8aeaad"
-      ],
-      "shinyPalette": [
-        "#bf67e4",
-        "#c7c7f5"
-      ],
+      "pixelArt": {"body":"troll","head":"crest","gear":"axe"},
+      "normalPalette": ["#478c77","#f04b31","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#bf67e4","#c7c7f5","#5f3372","#63637a","#e3e3fa"],
       "npcId": 587,
       "nameEn": "Bloodscalp Warrior"
     },
@@ -477,14 +343,9 @@
       "name": "Skullsplitter Warrior",
       "rarity": 1,
       "portrait": 5,
-      "normalPalette": [
-        "#981b55",
-        "#ea918a"
-      ],
-      "shinyPalette": [
-        "#67e49b",
-        "#d5f5c7"
-      ],
+      "pixelArt": {"body":"troll","head":"spikes","gear":"axes"},
+      "normalPalette": ["#4867a0","#ade9ff","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67e49b","#d5f5c7","#33724d","#6a7a63","#eafae3"],
       "npcId": 667,
       "nameEn": "Skullsplitter Warrior"
     },
@@ -493,14 +354,9 @@
       "name": "Night Watch Guard",
       "rarity": 1,
       "portrait": 6,
-      "normalPalette": [
-        "#1b7a98",
-        "#8a9fea"
-      ],
-      "shinyPalette": [
-        "#e47667",
-        "#f5c7e2"
-      ],
+      "pixelArt": {"body":"human","head":"scarf","gear":"torch"},
+      "normalPalette": ["#653648","#dc9c61","#b0bbc7","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#e47667","#f5c7e2","#723b33","#7a6371","#fae3f1"],
       "npcId": 10038,
       "nameEn": "Night Watch Guard"
     },
@@ -509,14 +365,9 @@
       "name": "Skeletal Raider",
       "rarity": 1,
       "portrait": 7,
-      "normalPalette": [
-        "#98911b",
-        "#bbea8a"
-      ],
-      "shinyPalette": [
-        "#677de4",
-        "#c7f0f5"
-      ],
+      "pixelArt": {"body":"bone","head":"helm","gear":"sword"},
+      "normalPalette": ["#2c4774","#98cbd7","#633b28","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#677de4","#c7f0f5","#333e72","#63787a","#e3f8fa"],
       "npcId": 1110,
       "nameEn": "Skeletal Raider"
     },
@@ -525,14 +376,9 @@
       "name": "Wastewander Bandit",
       "rarity": 1,
       "portrait": 0,
-      "normalPalette": [
-        "#6d1b98",
-        "#ea8ad7"
-      ],
-      "shinyPalette": [
-        "#a1e467",
-        "#f5edc7"
-      ],
+      "pixelArt": {"body":"human","head":"turban","gear":"knife"},
+      "normalPalette": ["#604859","#dfad48","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#a1e467","#f5edc7","#507233","#7a7663","#faf6e3"],
       "npcId": 5618,
       "nameEn": "Wastewander Bandit"
     },
@@ -541,14 +387,9 @@
       "name": "Southsea Pirate",
       "rarity": 1,
       "portrait": 1,
-      "normalPalette": [
-        "#1b9848",
-        "#8aeae1"
-      ],
-      "shinyPalette": [
-        "#e467c6",
-        "#dfc7f5"
-      ],
+      "pixelArt": {"body":"dwarf","head":"pirate","gear":"sword"},
+      "normalPalette": ["#593351","#ebb751","#b0bbc7","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#e467c6","#dfc7f5","#723363","#6f637a","#efe3fa"],
       "npcId": 7855,
       "nameEn": "Southsea Pirate"
     },
@@ -557,14 +398,9 @@
       "name": "Dark Iron Taskmaster",
       "rarity": 1,
       "portrait": 2,
-      "normalPalette": [
-        "#98241b",
-        "#eac58a"
-      ],
-      "shinyPalette": [
-        "#67e4de",
-        "#c7f5d1"
-      ],
+      "pixelArt": {"body":"dwarf","head":"beard","gear":"hammer"},
+      "normalPalette": ["#995031","#e99c36","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67e4de","#c7f5d1","#33726f","#637a68","#e3fae8"],
       "npcId": 5846,
       "nameEn": "Dark Iron Taskmaster"
     },
@@ -573,14 +409,9 @@
       "name": "Dark Iron Slaver",
       "rarity": 1,
       "portrait": 3,
-      "normalPalette": [
-        "#1b3698",
-        "#a98aea"
-      ],
-      "shinyPalette": [
-        "#e4ba67",
-        "#f5c7c9"
-      ],
+      "pixelArt": {"body":"dwarf","head":"helm","gear":"sword"},
+      "normalPalette": ["#394354","#929fa7","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e4ba67","#f5c7c9","#725d33","#7a6364","#fae3e4"],
       "npcId": 5844,
       "nameEn": "Dark Iron Slaver"
     },
@@ -589,14 +420,9 @@
       "name": "Scarlet Monk",
       "rarity": 1,
       "portrait": 4,
-      "normalPalette": [
-        "#5b981b",
-        "#8aea8d"
-      ],
-      "shinyPalette": [
-        "#9567e4",
-        "#c7d7f5"
-      ],
+      "pixelArt": {"body":"human","head":"bald","gear":"fist"},
+      "normalPalette": ["#b6353b","#eedbb7","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#9567e4","#c7d7f5","#4a3372","#636b7a","#e3ebfa"],
       "npcId": 4540,
       "nameEn": "Scarlet Monk"
     },
@@ -605,14 +431,9 @@
       "name": "Scarlet Chaplain",
       "rarity": 1,
       "portrait": 5,
-      "normalPalette": [
-        "#981b7f",
-        "#ea8aa3"
-      ],
-      "shinyPalette": [
-        "#67e471",
-        "#e5f5c7"
-      ],
+      "pixelArt": {"body":"robe","head":"cap","gear":"staff"},
+      "normalPalette": ["#ad2436","#f2af5e","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67e471","#e5f5c7","#337238","#727a63","#f2fae3"],
       "npcId": 4299,
       "nameEn": "Scarlet Chaplain"
     },
@@ -621,14 +442,9 @@
       "name": "Hogger",
       "rarity": 2,
       "portrait": 6,
-      "normalPalette": [
-        "#1b988c",
-        "#8ac0ea"
-      ],
-      "shinyPalette": [
-        "#e46782",
-        "#f5c7f2"
-      ],
+      "pixelArt": {"body":"hound","head":"mane","gear":"axe"},
+      "normalPalette": ["#784334","#d6ab61","#373a44","#1c1e25","#595456"],
+      "shinyPalette": ["#e46782","#f5c7f2","#723341","#7a6379","#fae3f9"],
       "sprite": "hogger",
       "npcId": 448,
       "nameEn": "Hogger"
@@ -638,14 +454,9 @@
       "name": "Burning Blade Fanatic",
       "rarity": 2,
       "portrait": 7,
-      "normalPalette": [
-        "#98671b",
-        "#dcea8a"
-      ],
-      "shinyPalette": [
-        "#67a7e4",
-        "#c7f5ea"
-      ],
+      "pixelArt": {"body":"orc","head":"braid","gear":"knife"},
+      "normalPalette": ["#a83e22","#ffc246","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#67a7e4","#c7f5ea","#335372","#637a75","#e3faf5"],
       "npcId": 3197,
       "nameEn": "Burning Blade Fanatic"
     },
@@ -654,14 +465,9 @@
       "name": "Edwin VanCleef",
       "rarity": 2,
       "portrait": 0,
-      "normalPalette": [
-        "#431b98",
-        "#dd8aea"
-      ],
-      "shinyPalette": [
-        "#cbe467",
-        "#f5ddc7"
-      ],
+      "pixelArt": {"body":"human","head":"mask","gear":"swords"},
+      "normalPalette": ["#553541","#e2372c","#1d1c2b","#9e5931","#5a5663"],
+      "shinyPalette": ["#cbe467","#f5ddc7","#657233","#7a6e63","#faeee3"],
       "sprite": "edwin_vancleef",
       "npcId": 639,
       "nameEn": "Edwin VanCleef"
@@ -671,14 +477,9 @@
       "name": "Kolkar Pack Runner",
       "rarity": 2,
       "portrait": 1,
-      "normalPalette": [
-        "#1b981e",
-        "#8aeac1"
-      ],
-      "shinyPalette": [
-        "#d967e4",
-        "#cfc7f5"
-      ],
+      "pixelArt": {"body":"centaur","head":"scarf","gear":"bow"},
+      "normalPalette": ["#735044","#a8dfeb","#b0bbc7","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#d967e4","#cfc7f5","#6c3372","#67637a","#e7e3fa"],
       "npcId": 3274,
       "nameEn": "Kolkar Pack Runner"
     },
@@ -687,14 +488,9 @@
       "name": "Garona",
       "rarity": 2,
       "portrait": 2,
-      "normalPalette": [
-        "#981b3c",
-        "#eaa58a"
-      ],
-      "shinyPalette": [
-        "#67e4b4",
-        "#cbf5c7"
-      ],
+      "pixelArt": {"body":"green","head":"braid","gear":"knives"},
+      "normalPalette": ["#49603c","#cffb7a","#2b1818","#55a437","#a1d357"],
+      "shinyPalette": ["#67e4b4","#cbf5c7","#33725a","#657a63","#e5fae3"],
       "sprite": "garona",
       "npcId": 6767,
       "nameEn": "Garona"
@@ -704,14 +500,9 @@
       "name": "Rexxar",
       "rarity": 2,
       "portrait": 3,
-      "normalPalette": [
-        "#1b6098",
-        "#8a8bea"
-      ],
-      "shinyPalette": [
-        "#e49067",
-        "#f5c7d9"
-      ],
+      "pixelArt": {"body":"brute","head":"hood","gear":"axes"},
+      "normalPalette": ["#744974","#dab579","#4e3133","#976662","#a08aa4"],
+      "shinyPalette": ["#e49067","#f5c7d9","#724833","#7a636c","#fae3ec"],
       "sprite": "rexxar",
       "npcId": 21984,
       "nameEn": "Rexxar"
@@ -721,14 +512,9 @@
       "name": "Skeletal Horror",
       "rarity": 2,
       "portrait": 4,
-      "normalPalette": [
-        "#85981b",
-        "#a8ea8a"
-      ],
-      "shinyPalette": [
-        "#6b67e4",
-        "#c7e7f5"
-      ],
+      "pixelArt": {"body":"bone","head":"spikes","gear":"claws"},
+      "normalPalette": ["#33667c","#a4ddd4","#633b28","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#6b67e4","#c7e7f5","#353372","#63737a","#e3f3fa"],
       "npcId": 202,
       "nameEn": "Skeletal Horror"
     },
@@ -737,14 +523,9 @@
       "name": "Nightbane Dark Runner",
       "rarity": 2,
       "portrait": 5,
-      "normalPalette": [
-        "#861b98",
-        "#ea8ac4"
-      ],
-      "shinyPalette": [
-        "#88e467",
-        "#f4f5c7"
-      ],
+      "pixelArt": {"body":"hound","head":"ears","gear":"claws"},
+      "normalPalette": ["#41456e","#9caad0","#633b28","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#88e467","#f4f5c7","#447233","#7a7a63","#fafae3"],
       "npcId": 205,
       "nameEn": "Nightbane Dark Runner"
     },
@@ -753,14 +534,9 @@
       "name": "Chen Malte do Trovão",
       "rarity": 2,
       "portrait": 6,
-      "normalPalette": [
-        "#15583d",
-        "#c09958"
-      ],
-      "shinyPalette": [
-        "#5a43ad",
-        "#f3ce75"
-      ],
+      "pixelArt": {"body":"panda","head":"straw","gear":"staff"},
+      "normalPalette": ["#43434f","#eac76e","#221c1a","#777169","#978d7d"],
+      "shinyPalette": ["#5a43ad","#f3ce75","#2d2156","#79673a","#f9e7ba"],
       "npcId": 56133,
       "nameEn": "Chen Stormstout",
       "sprite": "chen",
@@ -771,14 +547,9 @@
       "name": "Gazlowe",
       "rarity": 2,
       "portrait": 7,
-      "normalPalette": [
-        "#983d1b",
-        "#ead98a"
-      ],
-      "shinyPalette": [
-        "#67d1e4",
-        "#c7f5db"
-      ],
+      "pixelArt": {"body":"goblin","head":"goggles","gear":"wrench"},
+      "normalPalette": ["#4e8d40","#e5bd3d","#5d5d1f","#975e24","#393c31"],
+      "shinyPalette": ["#67d1e4","#c7f5db","#336872","#637a6d","#e3faed"],
       "sprite": "gazlowe",
       "npcId": 3391,
       "nameEn": "Gazlowe"
@@ -788,14 +559,9 @@
       "name": "Dark Iron Geologist",
       "rarity": 2,
       "portrait": 0,
-      "normalPalette": [
-        "#1b1d98",
-        "#bc8aea"
-      ],
-      "shinyPalette": [
-        "#e4d367",
-        "#f5cdc7"
-      ],
+      "pixelArt": {"body":"dwarf","head":"goggles","gear":"pick"},
+      "normalPalette": ["#55485b","#83dfce","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#e4d367","#f5cdc7","#726933","#7a6663","#fae6e3"],
       "npcId": 5839,
       "nameEn": "Dark Iron Geologist"
     },
@@ -804,14 +570,9 @@
       "name": "Dark Iron Steamsmith",
       "rarity": 2,
       "portrait": 1,
-      "normalPalette": [
-        "#41981b",
-        "#8aeaa0"
-      ],
-      "shinyPalette": [
-        "#af67e4",
-        "#c7cef5"
-      ],
+      "pixelArt": {"body":"dwarf","head":"cap","gear":"wrench"},
+      "normalPalette": ["#3b4158","#d69843","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#af67e4","#c7cef5","#573372","#63677a","#e3e7fa"],
       "npcId": 5840,
       "nameEn": "Dark Iron Steamsmith"
     },
@@ -820,14 +581,9 @@
       "name": "Sally Whitemane",
       "rarity": 2,
       "portrait": 2,
-      "normalPalette": [
-        "#981b66",
-        "#ea8a90"
-      ],
-      "shinyPalette": [
-        "#67e48a",
-        "#dbf5c7"
-      ],
+      "pixelArt": {"body":"robe","head":"mitre","gear":"staff"},
+      "normalPalette": ["#a92344","#ffe9d1","#4b0a0e","#6d2424","#f16c9b"],
+      "shinyPalette": ["#67e48a","#dbf5c7","#337245","#6d7a63","#edfae3"],
       "sprite": "whitemane",
       "npcId": 20357,
       "nameEn": "Sally Whitemane"
@@ -838,14 +594,9 @@
       "sprite": "r_mograine",
       "rarity": 2,
       "portrait": 3,
-      "normalPalette": [
-        "#1b8a98",
-        "#8aacea"
-      ],
-      "shinyPalette": [
-        "#e46769",
-        "#f5c7e9"
-      ],
+      "pixelArt": {"body":"knight","head":"helm","gear":"sword"},
+      "normalPalette": ["#af3632","#ffcc69","#632923","#d30c0d","#976053"],
+      "shinyPalette": ["#e46769","#f5c7e9","#723334","#7a6374","#fae3f4"],
       "npcId": 20358,
       "nameEn": "Renault Mograine"
     },
@@ -854,14 +605,9 @@
       "name": "Defias Blackguard",
       "rarity": 2,
       "portrait": 4,
-      "normalPalette": [
-        "#98811b",
-        "#c8ea8a"
-      ],
-      "shinyPalette": [
-        "#678de4",
-        "#c7f5f4"
-      ],
+      "pixelArt": {"body":"knight","head":"mask","gear":"knife"},
+      "normalPalette": ["#38364e","#df3444","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#678de4","#c7f5f4","#334672","#637a7a","#e3fafa"],
       "npcId": 636,
       "nameEn": "Defias Blackguard"
     },
@@ -870,14 +616,9 @@
       "name": "Scarlet Paladin",
       "rarity": 2,
       "portrait": 5,
-      "normalPalette": [
-        "#5c1b98",
-        "#ea8ae4"
-      ],
-      "shinyPalette": [
-        "#b2e467",
-        "#f5e6c7"
-      ],
+      "pixelArt": {"body":"knight","head":"crest","gear":"hammer"},
+      "normalPalette": ["#cd2841","#f8e8bc","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#b2e467","#f5e6c7","#597233","#7a7363","#faf3e3"],
       "npcId": 1834,
       "nameEn": "Scarlet Paladin"
     },
@@ -886,14 +627,9 @@
       "name": "Lady Liadrin",
       "rarity": 3,
       "portrait": 6,
-      "normalPalette": [
-        "#1b9838",
-        "#8aead4"
-      ],
-      "shinyPalette": [
-        "#e467d6",
-        "#d9c7f5"
-      ],
+      "pixelArt": {"body":"elf","head":"crown","gear":"shield"},
+      "normalPalette": ["#98343f","#ffbd42","#53302b","#331515","#6e495a"],
+      "shinyPalette": ["#e467d6","#d9c7f5","#72336b","#6c637a","#ece3fa"],
       "sprite": "liadrin",
       "npcId": 17076,
       "nameEn": "Lady Liadrin"
@@ -903,14 +639,9 @@
       "name": "Darion Mograine",
       "rarity": 3,
       "portrait": 7,
-      "normalPalette": [
-        "#981b22",
-        "#eab88a"
-      ],
-      "shinyPalette": [
-        "#67e4ce",
-        "#c7f5cb"
-      ],
+      "pixelArt": {"body":"knight","head":"skull","gear":"sword"},
+      "normalPalette": ["#405272","#64dffa","#2f3c4b","#609a99","#152028"],
+      "shinyPalette": ["#67e4ce","#c7f5cb","#337267","#637a65","#e3fae5"],
       "sprite": "mograine",
       "npcId": 29228,
       "nameEn": "Darion Mograine"
@@ -920,14 +651,9 @@
       "name": "Genn Greymane",
       "rarity": 3,
       "portrait": 0,
-      "normalPalette": [
-        "#1b4798",
-        "#9c8aea"
-      ],
-      "shinyPalette": [
-        "#e4a967",
-        "#f5c7d0"
-      ],
+      "pixelArt": {"body":"hound","head":"mane","gear":"gun"},
+      "normalPalette": ["#615068","#d6ceac","#211d1b","#45372c","#919b9b"],
+      "shinyPalette": ["#e4a967","#f5c7d0","#725433","#7a6368","#fae3e8"],
       "sprite": "greymane",
       "npcId": 119338,
       "nameEn": "Genn Greymane"
@@ -937,14 +663,9 @@
       "name": "Muradin Barbabronze",
       "rarity": 3,
       "portrait": 1,
-      "normalPalette": [
-        "#6b981b",
-        "#94ea8a"
-      ],
-      "shinyPalette": [
-        "#8567e4",
-        "#c7ddf5"
-      ],
+      "pixelArt": {"body":"dwarf","head":"crown","gear":"hammer"},
+      "normalPalette": ["#43619a","#f09f42","#383559","#1b1a37","#5e4e6a"],
+      "shinyPalette": ["#8567e4","#c7ddf5","#423372","#636e7a","#e3eefa"],
       "sprite": "muradin",
       "npcId": 36948,
       "nameEn": "Muradin Bronzebeard"
@@ -954,14 +675,9 @@
       "name": "Fireguard Destroyer",
       "rarity": 3,
       "portrait": 2,
-      "normalPalette": [
-        "#981b90",
-        "#ea8ab0"
-      ],
-      "shinyPalette": [
-        "#6ee467",
-        "#ebf5c7"
-      ],
+      "pixelArt": {"body":"fire","head":"spikes","gear":"fists"},
+      "normalPalette": ["#e7471d","#fffd64","#b0bbc7","#633b28","#7ee0ff"],
+      "shinyPalette": ["#6ee467","#ebf5c7","#377233","#757a63","#f5fae3"],
       "npcId": 8911,
       "nameEn": "Fireguard Destroyer"
     },
@@ -970,14 +686,9 @@
       "name": "Varok Saurfang",
       "rarity": 3,
       "portrait": 3,
-      "normalPalette": [
-        "#1b987b",
-        "#8accea"
-      ],
-      "shinyPalette": [
-        "#e46793",
-        "#f2c7f5"
-      ],
+      "pixelArt": {"body":"brute","head":"beard","gear":"axe"},
+      "normalPalette": ["#833f34","#efb24b","#28191b","#473435","#966457"],
+      "shinyPalette": ["#e46793","#f2c7f5","#723349","#79637a","#f9e3fa"],
       "sprite": "saurfang",
       "npcId": 14720,
       "nameEn": "High Overlord Saurfang"
@@ -987,14 +698,9 @@
       "name": "Mag'har Grunt",
       "rarity": 3,
       "portrait": 4,
-      "normalPalette": [
-        "#98571b",
-        "#e8ea8a"
-      ],
-      "shinyPalette": [
-        "#67b7e4",
-        "#c7f5e4"
-      ],
+      "pixelArt": {"body":"brute","head":"crest","gear":"axes"},
+      "normalPalette": ["#884139","#e9af59","#b0bbc7","#7ee0ff","#ea4946"],
+      "shinyPalette": ["#67b7e4","#c7f5e4","#335b72","#637a72","#e3faf2"],
       "npcId": 16846,
       "nameEn": "Mag'har Grunt"
     },
@@ -1003,14 +709,9 @@
       "name": "Lady Vashj",
       "rarity": 3,
       "portrait": 5,
-      "normalPalette": [
-        "#321b98",
-        "#d08aea"
-      ],
-      "shinyPalette": [
-        "#dce467",
-        "#f5d7c7"
-      ],
+      "pixelArt": {"body":"serpent","head":"snakes","gear":"bow"},
+      "normalPalette": ["#517bb1","#f46477","#5d5768","#984c31","#96a8d6"],
+      "shinyPalette": ["#dce467","#f5d7c7","#6e7233","#7a6b63","#faebe3"],
       "sprite": "vashj",
       "npcId": 21212,
       "nameEn": "Lady Vashj"
@@ -1020,14 +721,9 @@
       "name": "Kael'thas Andassol",
       "rarity": 3,
       "portrait": 6,
-      "normalPalette": [
-        "#28981b",
-        "#8aeab4"
-      ],
-      "shinyPalette": [
-        "#c867e4",
-        "#c9c7f5"
-      ],
+      "pixelArt": {"body":"elf","head":"flames","gear":"staff"},
+      "normalPalette": ["#c73323","#ffd445","#90160e","#f0160b","#560509"],
+      "shinyPalette": ["#c867e4","#c9c7f5","#643372","#64637a","#e4e3fa"],
       "sprite": "kaelthas",
       "npcId": 19622,
       "nameEn": "Kael'thas Sunstrider"
@@ -1037,14 +733,9 @@
       "name": "Cairne Casco Sangrento",
       "rarity": 3,
       "portrait": 7,
-      "normalPalette": [
-        "#981b4c",
-        "#ea988a"
-      ],
-      "shinyPalette": [
-        "#67e4a4",
-        "#d2f5c7"
-      ],
+      "pixelArt": {"body":"bull","head":"horns","gear":"hammer"},
+      "normalPalette": ["#855134","#fcc472","#281a18","#543027","#575559"],
+      "shinyPalette": ["#67e4a4","#d2f5c7","#337252","#697a63","#e9fae3"],
       "sprite": "cairne",
       "npcId": 3057,
       "nameEn": "Cairne Bloodhoof"
@@ -1054,14 +745,9 @@
       "name": "Vol'jin",
       "rarity": 3,
       "portrait": 0,
-      "normalPalette": [
-        "#1b7198",
-        "#8a98ea"
-      ],
-      "shinyPalette": [
-        "#e47f67",
-        "#f5c7df"
-      ],
+      "pixelArt": {"body":"troll","head":"crest","gear":"bow"},
+      "normalPalette": ["#2d80a3","#ef5038","#49352c","#4a5674","#6f5033"],
+      "shinyPalette": ["#e47f67","#f5c7df","#723f33","#7a636f","#fae3ef"],
       "sprite": "voljin",
       "npcId": 10540,
       "nameEn": "Vol'jin"
@@ -1071,14 +757,9 @@
       "name": "Maiev Cantonegro",
       "rarity": 3,
       "portrait": 1,
-      "normalPalette": [
-        "#95981b",
-        "#b4ea8a"
-      ],
-      "shinyPalette": [
-        "#6774e4",
-        "#c7edf5"
-      ],
+      "pixelArt": {"body":"elf","head":"mask","gear":"glaive"},
+      "normalPalette": ["#394460","#8befce","#172219","#5d6230","#6694a9"],
+      "shinyPalette": ["#6774e4","#c7edf5","#333a72","#63767a","#e3f6fa"],
       "sprite": "maiev",
       "npcId": 21699,
       "nameEn": "Maiev Shadowsong"
@@ -1088,14 +769,9 @@
       "name": "Anub'arak",
       "rarity": 3,
       "portrait": 2,
-      "normalPalette": [
-        "#761b98",
-        "#ea8ad1"
-      ],
-      "shinyPalette": [
-        "#98e467",
-        "#f5f0c7"
-      ],
+      "pixelArt": {"body":"beetle","head":"horns","gear":"shell"},
+      "normalPalette": ["#434da3","#9cbaff","#7197e7","#36326e","#1d1649"],
+      "shinyPalette": ["#98e467","#f5f0c7","#4c7233","#7a7863","#faf8e3"],
       "sprite": "anubarak",
       "npcId": 29120,
       "nameEn": "Anub'arak"
@@ -1105,14 +781,9 @@
       "name": "Akama",
       "rarity": 3,
       "portrait": 3,
-      "normalPalette": [
-        "#1b9851",
-        "#8aeae8"
-      ],
-      "shinyPalette": [
-        "#e467bd",
-        "#e2c7f5"
-      ],
+      "pixelArt": {"body":"brute","head":"hood","gear":"knives"},
+      "normalPalette": ["#60443a","#f3bc51","#935625","#241c19","#9b5e5f"],
+      "shinyPalette": ["#e467bd","#e2c7f5","#72335e","#71637a","#f1e3fa"],
       "sprite": "akama",
       "npcId": 21700,
       "nameEn": "Akama"
@@ -1122,14 +793,9 @@
       "name": "Alleria Correventos",
       "rarity": 4,
       "portrait": 4,
-      "normalPalette": [
-        "#982d1b",
-        "#eacc8a"
-      ],
-      "shinyPalette": [
-        "#67e1e4",
-        "#c7f5d5"
-      ],
+      "pixelArt": {"body":"elf","head":"braid","gear":"bow"},
+      "normalPalette": ["#3956a3","#aed7fc","#1d1c2a","#9092de","#393652"],
+      "shinyPalette": ["#67e1e4","#c7f5d5","#337072","#637a6a","#e3faea"],
       "sprite": "alleria",
       "npcId": 125443,
       "nameEn": "Alleria Windrunner"
@@ -1139,14 +805,9 @@
       "name": "Turalyon",
       "rarity": 4,
       "portrait": 5,
-      "normalPalette": [
-        "#1b2d98",
-        "#b08aea"
-      ],
-      "shinyPalette": [
-        "#e4c367",
-        "#f5c7c7"
-      ],
+      "pixelArt": {"body":"knight","head":"crown","gear":"hammer"},
+      "normalPalette": ["#cd8a27","#fff698","#9b6a22","#6c522d","#f5dc5b"],
+      "shinyPalette": ["#e4c367","#f5c7c7","#726133","#7a6363","#fae3e3"],
       "sprite": "turalyon",
       "npcId": 120953,
       "nameEn": "High Exarch Turalyon"
@@ -1156,14 +817,9 @@
       "name": "Grommash Grito Infernal",
       "rarity": 4,
       "portrait": 6,
-      "normalPalette": [
-        "#52981b",
-        "#8aea94"
-      ],
-      "shinyPalette": [
-        "#9e67e4",
-        "#c7d4f5"
-      ],
+      "pixelArt": {"body":"orc","head":"mane","gear":"axe"},
+      "normalPalette": ["#52672e","#d9c27a","#271c10","#65924a","#a19b24"],
+      "shinyPalette": ["#9e67e4","#c7d4f5","#4f3372","#636a7a","#e3eafa"],
       "sprite": "grommash",
       "npcId": 142275,
       "nameEn": "Grommash Hellscream"
@@ -1173,14 +829,9 @@
       "name": "Thrall",
       "rarity": 4,
       "portrait": 7,
-      "normalPalette": [
-        "#981b76",
-        "#ea8a9c"
-      ],
-      "shinyPalette": [
-        "#67e47a",
-        "#e1f5c7"
-      ],
+      "pixelArt": {"body":"orc","head":"helm","gear":"hammer"},
+      "normalPalette": ["#675544","#ffa444","#473531","#211c21","#aa8d5b"],
+      "shinyPalette": ["#67e47a","#e1f5c7","#33723d","#707a63","#f0fae3"],
       "sprite": "thrall",
       "npcId": 4949,
       "nameEn": "Thrall"
@@ -1190,14 +841,9 @@
       "name": "Varian Wrynn",
       "rarity": 4,
       "portrait": 0,
-      "normalPalette": [
-        "#1b9895",
-        "#8ab9ea"
-      ],
-      "shinyPalette": [
-        "#e46779",
-        "#f5c7ef"
-      ],
+      "pixelArt": {"body":"knight","head":"mane","gear":"swords"},
+      "normalPalette": ["#536282","#f5bb54","#6e5033","#f9fcfc","#a58b5d"],
+      "shinyPalette": ["#e46779","#f5c7ef","#72333c","#7a6377","#fae3f7"],
       "sprite": "varian",
       "npcId": 11699,
       "nameEn": "Varian Wrynn"
@@ -1207,14 +853,9 @@
       "name": "Anduin Wrynn",
       "rarity": 4,
       "portrait": 1,
-      "normalPalette": [
-        "#98701b",
-        "#d5ea8a"
-      ],
-      "shinyPalette": [
-        "#679ee4",
-        "#c7f5ee"
-      ],
+      "pixelArt": {"body":"knight","head":"tuft","gear":"sword"},
+      "normalPalette": ["#335399","#ffce62","#552e2d","#884331","#cd7663"],
+      "shinyPalette": ["#679ee4","#c7f5ee","#334f72","#637a77","#e3faf7"],
       "sprite": "anduin",
       "npcId": 1747,
       "nameEn": "Anduin Wrynn"
@@ -1224,14 +865,9 @@
       "name": "Sylvanas Correventos",
       "rarity": 4,
       "portrait": 2,
-      "normalPalette": [
-        "#392255",
-        "#a58cb9"
-      ],
-      "shinyPalette": [
-        "#194e32",
-        "#ffd56e"
-      ],
+      "pixelArt": {"body":"elf","head":"hood","gear":"bow"},
+      "normalPalette": ["#533d6b","#f95e69","#231926","#9296a3","#6d7185"],
+      "shinyPalette": ["#194e32","#ffd56e","#0c2719","#7f6a37","#ffeab7"],
       "sprite": "sylvanas",
       "npcId": 10181,
       "nameEn": "Lady Sylvanas Windrunner"
@@ -1241,14 +877,9 @@
       "name": "Uther o Arauto da Luz",
       "rarity": 4,
       "portrait": 3,
-      "normalPalette": [
-        "#1b9827",
-        "#8aeac8"
-      ],
-      "shinyPalette": [
-        "#e267e4",
-        "#d3c7f5"
-      ],
+      "pixelArt": {"body":"knight","head":"beard","gear":"hammer"},
+      "normalPalette": ["#6e7db8","#ffdf61","#635d5c","#6a532d","#906f2c"],
+      "shinyPalette": ["#e267e4","#d3c7f5","#713372","#69637a","#e9e3fa"],
       "sprite": "uther",
       "npcId": 26528,
       "nameEn": "Uther the Lightbringer"
@@ -1258,14 +889,9 @@
       "name": "Tyrande Murmuréolo",
       "rarity": 4,
       "portrait": 4,
-      "normalPalette": [
-        "#981b33",
-        "#eaab8a"
-      ],
-      "shinyPalette": [
-        "#67e4bd",
-        "#c8f5c7"
-      ],
+      "pixelArt": {"body":"elf","head":"crown","gear":"glaive"},
+      "normalPalette": ["#6562b3","#c1eeff","#32346d","#4b5091","#6f89f8"],
+      "shinyPalette": ["#67e4bd","#c8f5c7","#33725e","#647a63","#e4fae3"],
       "sprite": "tyrande",
       "npcId": 7999,
       "nameEn": "Tyrande Whisperwind"
@@ -1275,14 +901,9 @@
       "name": "Jaina Proudmoore",
       "rarity": 4,
       "portrait": 5,
-      "normalPalette": [
-        "#3666b3",
-        "#eceaff"
-      ],
-      "shinyPalette": [
-        "#a41137",
-        "#efeff4"
-      ],
+      "pixelArt": {"body":"robe","head":"braid","gear":"staff"},
+      "normalPalette": ["#547bd2","#ffeab4","#9299a0","#58564e","#3a3a38"],
+      "shinyPalette": ["#a41137","#efeff4","#52081b","#77777a","#f7f7fa"],
       "sprite": "jaina",
       "npcId": 4968,
       "nameEn": "Lady Jaina Proudmoore"
@@ -1292,14 +913,9 @@
       "name": "Khadgar",
       "rarity": 4,
       "portrait": 6,
-      "normalPalette": [
-        "#7c981b",
-        "#a1ea8a"
-      ],
-      "shinyPalette": [
-        "#7467e4",
-        "#c7e3f5"
-      ],
+      "pixelArt": {"body":"robe","head":"beard","gear":"book"},
+      "normalPalette": ["#494986","#b1ebff","#47362c","#6e5036","#6c6464"],
+      "shinyPalette": ["#7467e4","#c7e3f5","#3a3372","#63717a","#e3f1fa"],
       "sprite": "khadgar",
       "npcId": 18166,
       "nameEn": "Khadgar"
@@ -1309,14 +925,9 @@
       "name": "Malfurion Tempesfúria",
       "rarity": 4,
       "portrait": 7,
-      "normalPalette": [
-        "#8f1b98",
-        "#ea8abd"
-      ],
-      "shinyPalette": [
-        "#7fe467",
-        "#f1f5c7"
-      ],
+      "pixelArt": {"body":"elf","head":"antlers","gear":"staff"},
+      "normalPalette": ["#45477c","#54e4cc","#522e36","#2a1724","#294534"],
+      "shinyPalette": ["#7fe467","#f1f5c7","#3f7233","#787a63","#f8fae3"],
       "sprite": "malfurion",
       "npcId": 15362,
       "nameEn": "Malfurion Stormrage"
@@ -1326,14 +937,9 @@
       "name": "Arthas (O Lich Rei)",
       "rarity": 5,
       "portrait": 0,
-      "normalPalette": [
-        "#273446",
-        "#78cdff"
-      ],
-      "shinyPalette": [
-        "#fffaf0",
-        "#edba46"
-      ],
+      "pixelArt": {"body":"knight","head":"spikes","gear":"greatsword"},
+      "normalPalette": ["#36446b","#69ddff","#152029","#537b94","#589cc0"],
+      "shinyPalette": ["#fffaf0","#edba46","#7f7d78","#765d23","#f6dda3"],
       "sprite": "lich_rei",
       "npcId": 24266,
       "nameEn": "Arthas, Lich King"
@@ -1343,14 +949,9 @@
       "name": "Kel'Thuzad",
       "rarity": 5,
       "portrait": 1,
-      "normalPalette": [
-        "#98461b",
-        "#eae08a"
-      ],
-      "shinyPalette": [
-        "#67c8e4",
-        "#c7f5de"
-      ],
+      "pixelArt": {"body":"lich","head":"horns","gear":"staff"},
+      "normalPalette": ["#265779","#6affeb","#49886c","#244249","#3589a2"],
+      "shinyPalette": ["#67c8e4","#c7f5de","#336472","#637a6f","#e3faef"],
       "sprite": "kelthuzad",
       "npcId": 15990,
       "nameEn": "Kel'Thuzad"
@@ -1360,14 +961,9 @@
       "name": "Ragnaros",
       "rarity": 5,
       "portrait": 2,
-      "normalPalette": [
-        "#ec4314",
-        "#ffcc42"
-      ],
-      "shinyPalette": [
-        "#1865ed",
-        "#84eaff"
-      ],
+      "pixelArt": {"body":"fire","head":"crown","gear":"hammer"},
+      "normalPalette": ["#f34213","#ffea38","#371315","#fe8904","#8d1713"],
+      "shinyPalette": ["#1865ed","#84eaff","#0c3276","#42757f","#c2f5ff"],
       "sprite": "ragnaros",
       "npcId": 11502,
       "nameEn": "Ragnaros"
@@ -1377,14 +973,9 @@
       "name": "Archimonde",
       "rarity": 5,
       "portrait": 3,
-      "normalPalette": [
-        "#38981b",
-        "#8aeaa7"
-      ],
-      "shinyPalette": [
-        "#b867e4",
-        "#c7caf5"
-      ],
+      "pixelArt": {"body":"demon","head":"bald","gear":"fire"},
+      "normalPalette": ["#558536","#bcff45","#393d2a","#94a21b","#4ed824"],
+      "shinyPalette": ["#b867e4","#c7caf5","#5c3372","#63657a","#e3e5fa"],
       "sprite": "archimonde",
       "npcId": 17968,
       "nameEn": "Archimonde"
@@ -1394,14 +985,9 @@
       "name": "Kil'jaeden",
       "rarity": 5,
       "portrait": 4,
-      "normalPalette": [
-        "#981b5d",
-        "#ea8b8a"
-      ],
-      "shinyPalette": [
-        "#67e493",
-        "#d8f5c7"
-      ],
+      "pixelArt": {"body":"demon","head":"horns","gear":"claws"},
+      "normalPalette": ["#a52f33","#ff8c35","#271a1a","#4a3430","#5a5550"],
+      "shinyPalette": ["#67e493","#d8f5c7","#337249","#6c7a63","#ecfae3"],
       "sprite": "kiljaeden",
       "npcId": 25315,
       "nameEn": "Kil'jaeden"
@@ -1411,14 +997,9 @@
       "name": "Illidan Tempesfúria",
       "rarity": 5,
       "portrait": 5,
-      "normalPalette": [
-        "#452458",
-        "#76ef2b"
-      ],
-      "shinyPalette": [
-        "#fffaf4",
-        "#fac54d"
-      ],
+      "pixelArt": {"body":"winged","head":"mask","gear":"glaives"},
+      "normalPalette": ["#533583","#89ff60","#251636","#4c2c55","#4d3427"],
+      "shinyPalette": ["#fffaf4","#fac54d","#7f7d7a","#7d6226","#fde2a6"],
       "sprite": "illidan",
       "npcId": 22917,
       "nameEn": "Illidan Stormrage"
@@ -1428,14 +1009,9 @@
       "name": "Gul'dan",
       "rarity": 5,
       "portrait": 6,
-      "normalPalette": [
-        "#988a1b",
-        "#c1ea8a"
-      ],
-      "shinyPalette": [
-        "#6784e4",
-        "#c7f3f5"
-      ],
+      "pixelArt": {"body":"orc","head":"hood","gear":"skull"},
+      "normalPalette": ["#624931","#88eb50","#221c1c","#393941","#a69b66"],
+      "shinyPalette": ["#6784e4","#c7f3f5","#334272","#63797a","#e3f9fa"],
       "sprite": "guldan",
       "npcId": 17008,
       "nameEn": "Gul'dan"
@@ -1445,14 +1021,9 @@
       "name": "Medivh",
       "rarity": 5,
       "portrait": 7,
-      "normalPalette": [
-        "#651b98",
-        "#ea8add"
-      ],
-      "shinyPalette": [
-        "#a9e467",
-        "#f5eac7"
-      ],
+      "pixelArt": {"body":"robe","head":"feathers","gear":"staff"},
+      "normalPalette": ["#44334d","#c24645","#1d1d25","#67555f","#641c24"],
+      "shinyPalette": ["#a9e467","#f5eac7","#547233","#7a7563","#faf5e3"],
       "sprite": "medivh",
       "npcId": 15608,
       "nameEn": "Medivh"
@@ -1462,14 +1033,9 @@
       "name": "Asa da Morte (Deathwing)",
       "rarity": 5,
       "portrait": 0,
-      "normalPalette": [
-        "#1b9841",
-        "#8aeadb"
-      ],
-      "shinyPalette": [
-        "#e467cd",
-        "#dcc7f5"
-      ],
+      "pixelArt": {"body":"dragon","head":"horns","gear":"fire"},
+      "normalPalette": ["#462d52","#ff6937","#221834","#594e76","#b84b3b"],
+      "shinyPalette": ["#e467cd","#dcc7f5","#723366","#6e637a","#eee3fa"],
       "sprite": "asa_da_morte",
       "npcId": 56173,
       "nameEn": "Deathwing"
@@ -1479,14 +1045,9 @@
       "name": "Alexstrasza",
       "rarity": 5,
       "portrait": 1,
-      "normalPalette": [
-        "#981c1b",
-        "#eabf8a"
-      ],
-      "shinyPalette": [
-        "#67e4d7",
-        "#c7f5cf"
-      ],
+      "pixelArt": {"body":"elf","head":"horns","gear":"flame"},
+      "normalPalette": ["#b13647","#ffce67","#dc692c","#e2a25c","#a35d2b"],
+      "shinyPalette": ["#67e4d7","#c7f5cf","#33726b","#637a67","#e3fae7"],
       "sprite": "alexsztrasza",
       "npcId": 33536,
       "nameEn": "Alexstrasza"
@@ -1496,14 +1057,9 @@
       "name": "Yogg-Saron",
       "rarity": 5,
       "portrait": 2,
-      "normalPalette": [
-        "#1b3e98",
-        "#a38aea"
-      ],
-      "shinyPalette": [
-        "#e4b267",
-        "#f5c7cc"
-      ],
+      "pixelArt": {"body":"maw","head":"eyes","gear":"teeth"},
+      "normalPalette": ["#445a78","#81f3db","#18426e","#112228","#265034"],
+      "shinyPalette": ["#e4b267","#f5c7cc","#725933","#7a6366","#fae3e6"],
       "sprite": "yogg_saron",
       "npcId": 33288,
       "nameEn": "Yogg-Saron"
@@ -1513,14 +1069,9 @@
       "name": "Ysera",
       "rarity": 5,
       "portrait": 3,
-      "normalPalette": [
-        "#62981b",
-        "#8dea8a"
-      ],
-      "shinyPalette": [
-        "#8e67e4",
-        "#c7daf5"
-      ],
+      "pixelArt": {"body":"elf","head":"antlers","gear":"orb"},
+      "normalPalette": ["#43616e","#6effa6","#323a4c","#181d30","#306e3a"],
+      "shinyPalette": ["#8e67e4","#c7daf5","#473372","#636d7a","#e3edfa"],
       "sprite": "ysera",
       "npcId": 27789,
       "nameEn": "Ysera"
@@ -1536,35 +1087,35 @@
       "spawnTable": [
         {
           "hero": 0,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 1,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 2,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 3,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 4,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 20,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 21,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 38,
-          "weight": 3
+          "weight": 1.0
         }
       ]
     },
@@ -1577,35 +1128,35 @@
       "spawnTable": [
         {
           "hero": 5,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 6,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 7,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 8,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 9,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 22,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 23,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 39,
-          "weight": 3
+          "weight": 1.0
         }
       ]
     },
@@ -1618,35 +1169,35 @@
       "spawnTable": [
         {
           "hero": 10,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 11,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 12,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 13,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 14,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 24,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 25,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 40,
-          "weight": 3
+          "weight": 1.0
         }
       ]
     },
@@ -1659,35 +1210,35 @@
       "spawnTable": [
         {
           "hero": 15,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 16,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 17,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 18,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 19,
-          "weight": 1000
+          "weight": 16.6
         },
         {
           "hero": 26,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 27,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 41,
-          "weight": 3
+          "weight": 1.0
         }
       ]
     },
@@ -1699,20 +1250,32 @@
       "max": 35,
       "spawnTable": [
         {
+          "hero": 3,
+          "weight": 19.6667
+        },
+        {
+          "hero": 18,
+          "weight": 19.6667
+        },
+        {
+          "hero": 5,
+          "weight": 19.6667
+        },
+        {
           "hero": 28,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 29,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 42,
-          "weight": 80
+          "weight": 8.0
         },
         {
           "hero": 43,
-          "weight": 80
+          "weight": 8.0
         }
       ]
     },
@@ -1724,20 +1287,32 @@
       "max": 35,
       "spawnTable": [
         {
+          "hero": 4,
+          "weight": 19.6667
+        },
+        {
+          "hero": 3,
+          "weight": 19.6667
+        },
+        {
+          "hero": 13,
+          "weight": 19.6667
+        },
+        {
           "hero": 30,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 31,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 44,
-          "weight": 80
+          "weight": 8.0
         },
         {
           "hero": 45,
-          "weight": 80
+          "weight": 8.0
         }
       ]
     },
@@ -1749,20 +1324,32 @@
       "max": 45,
       "spawnTable": [
         {
+          "hero": 6,
+          "weight": 19.6667
+        },
+        {
+          "hero": 9,
+          "weight": 19.6667
+        },
+        {
+          "hero": 14,
+          "weight": 19.6667
+        },
+        {
           "hero": 32,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 33,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 46,
-          "weight": 80
+          "weight": 8.0
         },
         {
           "hero": 47,
-          "weight": 80
+          "weight": 8.0
         }
       ]
     },
@@ -1774,20 +1361,32 @@
       "max": 50,
       "spawnTable": [
         {
+          "hero": 0,
+          "weight": 19.6667
+        },
+        {
+          "hero": 1,
+          "weight": 19.6667
+        },
+        {
+          "hero": 14,
+          "weight": 19.6667
+        },
+        {
           "hero": 34,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 35,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 48,
-          "weight": 80
+          "weight": 8.0
         },
         {
           "hero": 49,
-          "weight": 80
+          "weight": 8.0
         }
       ]
     },
@@ -1799,20 +1398,40 @@
       "max": 60,
       "spawnTable": [
         {
+          "hero": 3,
+          "weight": 18.3333
+        },
+        {
+          "hero": 4,
+          "weight": 18.3333
+        },
+        {
+          "hero": 12,
+          "weight": 18.3333
+        },
+        {
+          "hero": 31,
+          "weight": 17.605
+        },
+        {
+          "hero": 36,
+          "weight": 17.605
+        },
+        {
           "hero": 53,
-          "weight": 80
+          "weight": 18.22
         },
         {
           "hero": 54,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 55,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 56,
-          "weight": 20
+          "weight": 2.34
         }
       ]
     },
@@ -1824,20 +1443,40 @@
       "max": 60,
       "spawnTable": [
         {
+          "hero": 0,
+          "weight": 18.3333
+        },
+        {
+          "hero": 1,
+          "weight": 18.3333
+        },
+        {
+          "hero": 6,
+          "weight": 18.3333
+        },
+        {
+          "hero": 34,
+          "weight": 17.605
+        },
+        {
+          "hero": 35,
+          "weight": 17.605
+        },
+        {
           "hero": 48,
-          "weight": 80
+          "weight": 18.22
         },
         {
           "hero": 57,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 58,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 59,
-          "weight": 20
+          "weight": 2.34
         }
       ]
     },
@@ -1849,20 +1488,40 @@
       "max": 65,
       "spawnTable": [
         {
+          "hero": 7,
+          "weight": 18.3333
+        },
+        {
+          "hero": 8,
+          "weight": 18.3333
+        },
+        {
+          "hero": 9,
+          "weight": 18.3333
+        },
+        {
+          "hero": 22,
+          "weight": 17.605
+        },
+        {
+          "hero": 26,
+          "weight": 17.605
+        },
+        {
           "hero": 49,
-          "weight": 80
+          "weight": 18.22
         },
         {
           "hero": 60,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 61,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 62,
-          "weight": 20
+          "weight": 2.34
         }
       ]
     },
@@ -1874,20 +1533,40 @@
       "max": 68,
       "spawnTable": [
         {
+          "hero": 16,
+          "weight": 18.3333
+        },
+        {
+          "hero": 17,
+          "weight": 18.3333
+        },
+        {
+          "hero": 18,
+          "weight": 18.3333
+        },
+        {
+          "hero": 27,
+          "weight": 17.605
+        },
+        {
+          "hero": 26,
+          "weight": 17.605
+        },
+        {
           "hero": 43,
-          "weight": 80
+          "weight": 18.22
         },
         {
           "hero": 63,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 64,
-          "weight": 20
+          "weight": 2.34
         },
         {
           "hero": 65,
-          "weight": 20
+          "weight": 2.34
         }
       ]
     },
@@ -1899,24 +1578,52 @@
       "max": 76,
       "spawnTable": [
         {
+          "hero": 7,
+          "weight": 18.3333
+        },
+        {
+          "hero": 8,
+          "weight": 18.3333
+        },
+        {
+          "hero": 14,
+          "weight": 18.3333
+        },
+        {
+          "hero": 22,
+          "weight": 17.605
+        },
+        {
+          "hero": 31,
+          "weight": 17.605
+        },
+        {
+          "hero": 39,
+          "weight": 9.11
+        },
+        {
+          "hero": 42,
+          "weight": 9.11
+        },
+        {
           "hero": 62,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 67,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 68,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 69,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 70,
-          "weight": 0.08
+          "weight": 0.13
         }
       ]
     },
@@ -1928,24 +1635,52 @@
       "max": 74,
       "spawnTable": [
         {
+          "hero": 4,
+          "weight": 18.3333
+        },
+        {
+          "hero": 5,
+          "weight": 18.3333
+        },
+        {
+          "hero": 16,
+          "weight": 18.3333
+        },
+        {
+          "hero": 30,
+          "weight": 17.605
+        },
+        {
+          "hero": 31,
+          "weight": 17.605
+        },
+        {
+          "hero": 43,
+          "weight": 9.11
+        },
+        {
+          "hero": 44,
+          "weight": 9.11
+        },
+        {
           "hero": 64,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 66,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 71,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 72,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 73,
-          "weight": 0.08
+          "weight": 0.13
         }
       ]
     },
@@ -1957,24 +1692,52 @@
       "max": 76,
       "spawnTable": [
         {
+          "hero": 4,
+          "weight": 18.3333
+        },
+        {
+          "hero": 3,
+          "weight": 18.3333
+        },
+        {
+          "hero": 14,
+          "weight": 18.3333
+        },
+        {
+          "hero": 30,
+          "weight": 17.605
+        },
+        {
+          "hero": 31,
+          "weight": 17.605
+        },
+        {
+          "hero": 44,
+          "weight": 9.11
+        },
+        {
+          "hero": 45,
+          "weight": 9.11
+        },
+        {
           "hero": 55,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 66,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 74,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 75,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 76,
-          "weight": 0.08
+          "weight": 0.13
         }
       ]
     },
@@ -1986,20 +1749,60 @@
       "max": 80,
       "spawnTable": [
         {
+          "hero": 3,
+          "weight": 18.3333
+        },
+        {
+          "hero": 4,
+          "weight": 18.3333
+        },
+        {
+          "hero": 14,
+          "weight": 18.3333
+        },
+        {
+          "hero": 31,
+          "weight": 17.605
+        },
+        {
+          "hero": 36,
+          "weight": 17.605
+        },
+        {
+          "hero": 44,
+          "weight": 9.11
+        },
+        {
+          "hero": 53,
+          "weight": 9.11
+        },
+        {
           "hero": 55,
-          "weight": 20
+          "weight": 3.2643
         },
         {
           "hero": 66,
-          "weight": 20
+          "weight": 3.2643
+        },
+        {
+          "hero": 74,
+          "weight": 0.089
+        },
+        {
+          "hero": 75,
+          "weight": 0.089
+        },
+        {
+          "hero": 77,
+          "weight": 0.089
         },
         {
           "hero": 80,
-          "weight": 0.015
+          "weight": 0.0825
         },
         {
           "hero": 81,
-          "weight": 0.015
+          "weight": 0.0825
         }
       ]
     },
@@ -2011,20 +1814,32 @@
       "max": 45,
       "spawnTable": [
         {
+          "hero": 3,
+          "weight": 19.6667
+        },
+        {
+          "hero": 4,
+          "weight": 19.6667
+        },
+        {
+          "hero": 12,
+          "weight": 19.6667
+        },
+        {
           "hero": 36,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 37,
-          "weight": 250
+          "weight": 18.0
         },
         {
           "hero": 50,
-          "weight": 80
+          "weight": 8.0
         },
         {
           "hero": 51,
-          "weight": 80
+          "weight": 8.0
         }
       ]
     },
@@ -2036,20 +1851,32 @@
       "max": 20,
       "spawnTable": [
         {
+          "hero": 2,
+          "weight": 27.6667
+        },
+        {
+          "hero": 10,
+          "weight": 27.6667
+        },
+        {
+          "hero": 11,
+          "weight": 27.6667
+        },
+        {
           "hero": 24,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 25,
-          "weight": 250
+          "weight": 9.5
         },
         {
           "hero": 40,
-          "weight": 3
+          "weight": 0.5
         },
         {
           "hero": 52,
-          "weight": 3
+          "weight": 0.5
         }
       ]
     },
@@ -2061,24 +1888,52 @@
       "max": 76,
       "spawnTable": [
         {
+          "hero": 4,
+          "weight": 18.3333
+        },
+        {
+          "hero": 12,
+          "weight": 18.3333
+        },
+        {
+          "hero": 14,
+          "weight": 18.3333
+        },
+        {
+          "hero": 30,
+          "weight": 17.605
+        },
+        {
+          "hero": 37,
+          "weight": 17.605
+        },
+        {
+          "hero": 47,
+          "weight": 9.11
+        },
+        {
+          "hero": 53,
+          "weight": 9.11
+        },
+        {
           "hero": 56,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 65,
-          "weight": 20
+          "weight": 3.51
         },
         {
           "hero": 77,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 78,
-          "weight": 0.08
+          "weight": 0.13
         },
         {
           "hero": 79,
-          "weight": 0.08
+          "weight": 0.13
         }
       ]
     },
@@ -2090,24 +1945,64 @@
       "max": 80,
       "spawnTable": [
         {
+          "hero": 0,
+          "weight": 18.3333
+        },
+        {
+          "hero": 1,
+          "weight": 18.3333
+        },
+        {
+          "hero": 14,
+          "weight": 18.3333
+        },
+        {
+          "hero": 34,
+          "weight": 17.605
+        },
+        {
+          "hero": 35,
+          "weight": 17.605
+        },
+        {
+          "hero": 48,
+          "weight": 9.11
+        },
+        {
+          "hero": 49,
+          "weight": 9.11
+        },
+        {
           "hero": 58,
-          "weight": 20
+          "weight": 3.2643
         },
         {
           "hero": 59,
-          "weight": 20
+          "weight": 3.2643
+        },
+        {
+          "hero": 71,
+          "weight": 0.089
+        },
+        {
+          "hero": 72,
+          "weight": 0.089
+        },
+        {
+          "hero": 70,
+          "weight": 0.089
         },
         {
           "hero": 82,
-          "weight": 0.015
+          "weight": 0.055
         },
         {
           "hero": 83,
-          "weight": 0.015
+          "weight": 0.055
         },
         {
           "hero": 84,
-          "weight": 0.015
+          "weight": 0.055
         }
       ]
     },
@@ -2119,24 +2014,64 @@
       "max": 80,
       "spawnTable": [
         {
+          "hero": 7,
+          "weight": 18.3333
+        },
+        {
+          "hero": 8,
+          "weight": 18.3333
+        },
+        {
+          "hero": 14,
+          "weight": 18.3333
+        },
+        {
+          "hero": 22,
+          "weight": 17.605
+        },
+        {
+          "hero": 35,
+          "weight": 17.605
+        },
+        {
+          "hero": 39,
+          "weight": 9.11
+        },
+        {
+          "hero": 42,
+          "weight": 9.11
+        },
+        {
           "hero": 61,
-          "weight": 20
+          "weight": 3.2643
         },
         {
           "hero": 67,
-          "weight": 20
+          "weight": 3.2643
+        },
+        {
+          "hero": 68,
+          "weight": 0.089
+        },
+        {
+          "hero": 69,
+          "weight": 0.089
+        },
+        {
+          "hero": 78,
+          "weight": 0.089
         },
         {
           "hero": 85,
-          "weight": 0.015
+          "weight": 0.055
         },
         {
           "hero": 86,
-          "weight": 0.015
+          "weight": 0.055
         },
         {
           "hero": 87,
-          "weight": 0.015
+          "weight": 0.055
         }
       ]
     },
@@ -2148,20 +2083,60 @@
       "max": 80,
       "spawnTable": [
         {
+          "hero": 0,
+          "weight": 18.3333
+        },
+        {
+          "hero": 4,
+          "weight": 18.3333
+        },
+        {
+          "hero": 6,
+          "weight": 18.3333
+        },
+        {
+          "hero": 34,
+          "weight": 17.605
+        },
+        {
+          "hero": 35,
+          "weight": 17.605
+        },
+        {
+          "hero": 48,
+          "weight": 9.11
+        },
+        {
+          "hero": 49,
+          "weight": 9.11
+        },
+        {
           "hero": 57,
-          "weight": 20
+          "weight": 3.2643
         },
         {
           "hero": 63,
-          "weight": 20
+          "weight": 3.2643
+        },
+        {
+          "hero": 76,
+          "weight": 0.089
+        },
+        {
+          "hero": 79,
+          "weight": 0.089
+        },
+        {
+          "hero": 73,
+          "weight": 0.089
         },
         {
           "hero": 88,
-          "weight": 0.015
+          "weight": 0.0825
         },
         {
           "hero": 89,
-          "weight": 0.015
+          "weight": 0.0825
         }
       ]
     },
@@ -2173,20 +2148,64 @@
       "max": 80,
       "spawnTable": [
         {
+          "hero": 1,
+          "weight": 18.3333
+        },
+        {
+          "hero": 12,
+          "weight": 18.3333
+        },
+        {
+          "hero": 14,
+          "weight": 18.3333
+        },
+        {
+          "hero": 34,
+          "weight": 17.605
+        },
+        {
+          "hero": 35,
+          "weight": 17.605
+        },
+        {
+          "hero": 48,
+          "weight": 9.11
+        },
+        {
+          "hero": 49,
+          "weight": 9.11
+        },
+        {
           "hero": 65,
-          "weight": 20
+          "weight": 3.2643
         },
         {
           "hero": 66,
-          "weight": 20
+          "weight": 3.2643
+        },
+        {
+          "hero": 71,
+          "weight": 0.022
+        },
+        {
+          "hero": 77,
+          "weight": 0.022
+        },
+        {
+          "hero": 78,
+          "weight": 0.022
+        },
+        {
+          "hero": 72,
+          "weight": 0.022
         },
         {
           "hero": 90,
-          "weight": 0.015
+          "weight": 0.0338
         },
         {
           "hero": 91,
-          "weight": 0.015
+          "weight": 0.0338
         }
       ]
     }

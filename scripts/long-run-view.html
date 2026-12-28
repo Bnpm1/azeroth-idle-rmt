@@ -1,0 +1,227 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azeroth Idle • Economia em 90 dias</title>
+<style>
+:root{color-scheme:dark;--ink:#edeff2;--muted:#acbace;--gold:#ffd080;--blue:#83b5fa;--jade:#69e1c7;--line:#293948}
+*{box-sizing:border-box}
+body{background:#0b121c;color:var(--ink);font:15px/1.5 system-ui;margin:0 auto;max-width:1290px;padding:3vw;font-variant-numeric:tabular-nums}
+small,.label{font-size:12px;letter-spacing:1.5px;color:var(--jade);text-transform:uppercase;font-weight:650}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15;margin:10px 0;color:#fff1d4}
+h1{font-size:clamp(30px,4.6vw,58px)}h2{font-size:30px}h3{font-size:17px;margin:0 0 10px}
+p{max-width:94ch;color:var(--muted);margin:8px 0 17px}
+section{margin:32px 0 12px;border-top:1px solid var(--line);padding-top:24px}
+.bar,.cards,.charts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{justify-content:space-between}.cards,.charts{align-items:stretch;margin:18px 0}
+article{background:#111e2c;border:1px solid var(--line);border-radius:12px;padding:18px;flex:1 1 186px}
+.charts article{flex-basis:390px;min-width:0}article span,label,footer{font-size:13px;color:var(--muted)}
+article b{display:block;font-size:clamp(23px,2.4vw,31px);color:var(--gold);font-weight:600;line-height:1.5}
+label{display:grid;gap:5px}select,input{font:inherit;font-size:15px;padding:9px 12px;background:#142030;color:var(--ink);border:1px solid #47637f;border-radius:6px}
+input{width:96px}input[type=range]{accent-color:#e7bd76;width:100%;padding:0;margin:0}
+.scroll{overflow:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:right;white-space:nowrap;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{color:#a4b9cd;font-size:13px;font-weight:600}
+tr>*:first-child{text-align:left;position:sticky;left:0;background:#101a26}
+tbody tr:hover{background:#192d40}tfoot{font-weight:700;color:var(--gold)}
+svg{width:100%;height:auto;display:block;overflow:visible}svg text{font:12px system-ui;fill:#acbace}
+#legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}#legend span:before{content:"";display:inline-block;width:17px;height:3px;background:currentColor;vertical-align:middle;margin-right:5px}
+#read{color:var(--ink);font-size:14px}footer{padding:24px 0}
+@media(max-width:620px){article{padding:12px;flex-basis:135px}body{padding:18px}.cards,.charts{gap:8px}h2{font-size:25px}th,td{padding:9px}}
+</style></head><body>
+<small>Azeroth Idle　 ·　 Simulação Monte Carlo　 /　 90 dias</small>
+<div class="bar"><h1>Ouro e capturas</h1><label>População<select id="seed"><option value="all">Três sementes</option></select></label></div>
+<p>300 contas por semente, em 30 grupos de dez jogadores. Na visão conjunta, os indicadores de ouro são médias dos três mundos. As capturas são somadas. A simulação usa preços fixos e mede a expansão da moeda, sem estimar preços de mercado.</p>
+<div class="cards" id="cards"></div>
+<div id="legend"></div>
+<div class="charts">
+<article><h3>Ouro em circulação · bilhões</h3><svg role="img" aria-label="Evolução do saldo total de ouro" id="stock"></svg></article>
+<article><h3>Ouro dos 10% mais ricos · %</h3><svg role="img" aria-label="Fração do ouro detida pelas 30 contas mais ricas" id="share"></svg></article>
+</div>
+<label><span id="read"></span><input id="day" aria-label="Dia da simulação" type="range" min="1" max="90" value="90"></label>
+<div class="scroll" id="compare"></div>
+<p>O quadro compara as três sementes no dia 90. A razão do mês 3 divide o ouro emitido pelo retirado entre os dias 61 e 90. As contagens cobrem os 90 dias inteiros.</p>
+<section><small>Nível 80　 ·　 Antes e depois</small><h2 id="wardTitle"></h2>
+<p id="wardInfo"></p>
+<div class="scroll" id="wardCompare"></div>
+<p>As setas mostram a mudança do preço fixo sem manutenção para o progressivo com manutenção e gastos do Legado nas mesmas sementes. VIP/F2P divide os saldos médios dos dois perfis no dia 90. A fatia F2P mede quanto do ouro total está com os 70% de contas gratuitas.</p>
+<div class="scroll" id="wardProfiles"></div>
+<p>O custo médio usa apenas as ativações realizadas nos 90 dias. Os saldos médios incluem todas as contas de cada perfil.</p>
+<div class="scroll" id="rituals"></div>
+<p>A retirada da bênção já está incluída no total do Templo. Uma razão entre 1,04 e 1,16 está dentro da faixa de referência. Valores maiores que 1 ainda aumentam o saldo de ouro.</p></section>
+<section><small>01　 Fluxos</small><h2>Quanto ouro fica no jogo?</h2>
+<p>Os saldos começam em zero. O saldo líquido é a emissão menos os gastos que retiram ouro do jogo. Transferências entre jogadores se anulam. Uma razão acima de 1,00 indica emissão maior que a retirada.</p>
+<div id="flows" class="scroll"></div>
+<div class="scroll" id="sinks"></div>
+<h2>Legado e expedições</h2>
+<p>Gastos opcionais por mundo. Cada conta simulada mantém uma reserva de 3 milhões e limita as compras a 35% do maior saldo observado antes dos gastos do Legado. A política começa a gastar após a isenção inicial da manutenção. Entradas gratuitas começam no nível 80. Cada grupo de dez pode fundar sua própria guilda.</p>
+<div class="scroll" id="legacy"></div><div class="scroll" id="runs"></div>
+</section>
+<section><small>02　 Concentração</small><h2>Quem acumula ouro?</h2>
+<p>O índice de Gini fica próximo de zero quando os saldos são parecidos e se aproxima de 1 quando poucas contas concentram o ouro. Os grupos são recalculados em cada dia. O grupo dos 10% mais ricos inclui o 1% do topo.</p>
+<div class="scroll" id="inequality"></div>
+<div class="bar"><h3>Saldo por perfil</h3><label>Data<select id="cut"><option>30</option><option>60</option><option selected>90</option></select></label></div>
+<div class="scroll" id="profiles"></div>
+<div class="charts">
+<article><h3>Curva de Lorenz · distribuição do ouro</h3>
+<svg role="img" aria-label="Percentual acumulado do ouro das contas ordenadas da mais pobre à mais rica" id="lorenz"></svg>
+<p>As contas estão ordenadas da menor para a maior carteira. A diagonal representa uma divisão igualitária. Quanto mais distante a curva, maior a concentração.</p></article>
+<article><h3>Distribuição dos saldos · milhões de ouro</h3><div class="scroll" id="percentiles"></div><p>O percentil 90, por exemplo, marca o saldo até o qual estão 90% das contas. Os percentis usam a posição de ordem mais próxima por excesso, e a mediana usa os dois valores centrais.</p></article>
+</div>
+<p>O perfil de alto gasto também tem VIP e joga mais horas. A diferença de saldo entre perfis reflete todas essas condições em conjunto.</p>
+</section>
+<section><small>03　 Genética</small><h2>Capturas por raridade e nota</h2>
+<p>Contagem antes da liberação automática e dos sacrifícios. As colunas P5 e Astral incluem os P5 Astrais, que entram uma única vez no total. A chance base é de 1/180.000 e a VIP é de 1/144.000.</p>
+<div class="scroll" id="counts"></div>
+<div class="bar"><label>Grupo<select id="group"><option value="normalP5">P5 normais</option><option value="p5">Todos os P5</option><option value="astral">Todos os Astrais</option><option value="both">P5 Astrais</option><option value="bins">Todas as capturas</option></select></label><label>Nota mínima<input id="lo" value="0" type="number" min="0" max="10" step=".01"></label><label>Nota máxima<input id="hi" value="10" type="number" min="0" max="10" step=".01"></label></div>
+<div class="scroll" id="scores"></div>
+<p>Os filtros incluem os extremos. As faixas de 6, 7 e 8 incluem toda a parte decimal. A cor mostra o peso de cada faixa dentro da raridade.</p>
+<h3>Exemplares especiais · 90 dias</h3>
+<p>Todos os P5 Astrais, os Lendários e Míticos P5 ou Astrais e as notas a partir de 9,00. Esta lista usa apenas o seletor de população.</p><div class="scroll" id="rare"></div></section>
+<footer>Modelo da Fase 7 · Mesmas regras em todas as sementes · O ouro considera apenas as carteiras, sem atribuir preço aos heróis, estoques ou créditos RMT.</footer>
+<script>
+const {worlds,profiles,groups,rarities,previous,ward,wardName,upkeep}=DATA_HERE
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),pct=(x,d=2)=>fmt(100*x,d)+'%'
+const sum=a=>a.reduce((s,x)=>s+x,0),mean=a=>sum(a)/a.length
+const chosen=()=>worlds.filter(w=>$('seed').value==='all'||w.seed===+$('seed').value)
+const colors=['#ffd080','#69e1c7','#8ebdff']
+function table(id,headers,rows,foot){
+ const row=(a,tag='td')=>'<tr>'+a.map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>'
+ $(id).innerHTML='<table><thead>'+row(headers,'th')+'</thead><tbody>'+rows.map(r=>row(r)).join('')+'</tbody>'+(foot?'<tfoot>'+row(foot)+'</tfoot>':'')+'</table>'
+}
+table('compare',['Semente','Ouro no dia 90','Razão mês 3','Gini','10% do topo','Capturas','P5','Astral','P5 Astral'],worlds.map(w=>{
+ const d=w.daily[89],month=w.daily.slice(60)
+ return [w.seed,fmt(d.stock),fmt(sum(month.map(t=>t.issued))/sum(month.map(t=>t.burned)),3),fmt(d.gini,3),pct(d.top10),...['bins','p5','astral','both'].map(k=>fmt(sum(w.counts[k])))]
+}))
+for(const w of worlds)$('seed').add(new Option('Semente '+w.seed,w.seed))
+const at=(day,key)=>mean(chosen().map(w=>w.daily[day-1][key]))
+const flow=(m,key)=>mean(chosen().map(w=>sum(w.daily.slice(m*30,m*30+30).map(d=>d[key]))))
+function chart(id,key,factor,step){
+ const data=chosen().map(w=>w.daily.map(d=>d[key]*factor))
+ const top=Math.ceil(Math.max(...data.flat())/step)*step
+ const x=i=>42+440*i/89,y=v=>178-160*v/top
+ const svg=$(id)
+ svg.setAttribute('viewBox','0 0 500 205')
+ let html=''
+ for(let k=0;k<=4;k++){
+  const val=top*k/4
+  html+='<path stroke="#314151" d="M42 '+y(val)+'h440"/><text x="36" text-anchor="end" y="'+(y(val)+4)+'">'+fmt(val,1)+'</text>'
+ }
+ for(const day of [1,15,30,45,60,75,90])html+='<text text-anchor="middle" x="'+x(day-1)+'" y="198">D'+day+'</text>'
+ const i=+$('day').value-1
+ html+='<path stroke="#fff" opacity=".45" d="M'+x(i)+' 16 V178"/>'
+ data.forEach((a,j)=>{
+  const color=colors[worlds.indexOf(chosen()[j])]
+  html+='<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+a.map((v,k)=>x(k)+','+y(v)).join(' ')+'"/><circle cx="'+x(i)+'" cy="'+y(a[i])+'" r="4" fill="'+color+'"/>'
+ })
+ svg.innerHTML=html
+}
+function graphs(){
+ chart('stock','stock',1e-9,1);chart('share','top10',100,10)
+ const i=+$('day').value
+ $('read').textContent='Dia '+i+'　 ·　 '+fmt(at(i,'stock'))+' de ouro　 ·　 Topo de 10% com '+pct(at(i,'top10'))+'　 ·　 Gini '+fmt(at(i,'gini'),3)
+}
+function lorenz(){
+ const m=+$('cut').value/30-1,worldsInView=chosen(),svg=$('lorenz')
+ const x=i=>45+410*i/100,y=v=>235-215*v/100
+ svg.setAttribute('viewBox','0 0 500 285')
+ let html='<path stroke="#8191a6" stroke-dasharray="4 5" d="M45 235L455 20"/>'
+ for(const i of [0,20,40,60,80,100]){
+  html+='<path stroke="#314151" d="M45 '+y(i)+'h410"/><text x="39" text-anchor="end" y="'+(y(i)+4)+'">'+i+'%</text><text text-anchor="middle" x="'+x(i)+'" y="252">'+i+'%</text>'
+ }
+ const sorted=worldsInView.map(w=>[...w.checkpoints[m]].sort((a,b)=>a-b))
+ sorted.forEach((a,j)=>{
+  const color=colors[worlds.indexOf(worldsInView[j])]
+  let accum=0
+  const total=sum(a)
+  html+='<polyline fill="none" stroke="'+color+'" stroke-width="2" points="45,235 '+a.map((v,k)=>{accum+=v;return x((k+1)*100/a.length)+','+y(accum*100/total)}).join(' ')+'"/>'
+ })
+ svg.innerHTML=html+'<text text-anchor="middle" x="250" y="279">Contas por saldo crescente</text><text x="45" y="12">Ouro acumulado</text>'
+ table('percentiles',['Posição','Saldo'],[10,25,50,75,90,99,100].map(q=>[q===50?'Mediana':'P'+q,fmt(mean(sorted.map(a=>q===50?(a[a.length/2-1]+a[a.length/2])/2:a[Math.ceil(q*a.length/100)-1]))/1e6,2)]))
+}
+$('wardTitle').textContent=wardName
+$('wardInfo').textContent='O custo fixo de '+fmt(previous.fee)+' passou a '+fmt(ward.minFee)+' de ouro mais '+ward.percent+'% do ouro de abates acima de '+fmt(ward.allowance)+' no dia UTC anterior, até '+fmt(ward.maxFee)+' por ativação. Quatro em cada cinco grupos tentam ativar a bênção nas visitas online quando têm ouro e reservas. O recuo cai para '+ward.respawn+' segundos durante '+ward.hours+' horas.'
+$('wardInfo').textContent+=' A manutenção corresponde a '+upkeep.percent+'% do ouro de caça acima de '+fmt(upkeep.dailyAllowance)+' por dia UTC após os primeiros '+fmt(upkeep.grace)+' de ouro por abates no nível 80. A parcela que também exceder '+fmt(upkeep.advancedAt)+' acumulados passa a '+upkeep.advancedPercent+'%.'
+function economy(){
+ lorenz()
+ const w=chosen(),months=[0,1,2],period=m=>'D'+(m*30+1)+'–'+(m*30+30)
+ const cards=[['Ouro no dia 90',fmt(at(90,'stock')/1e9,3)+' bi','por mundo de 300 contas'],
+ ['Desde o dia 30','+'+pct(mean(w.map(v=>v.daily[89].stock/v.daily[29].stock-1)),1),'crescimento do saldo'],
+ ['Gini no dia 90',fmt(at(90,'gini'),3),'dia 30 · '+fmt(at(30,'gini'),3)],
+ ['10% mais ricos',pct(at(90,'top10')),'dia 30 · '+pct(at(30,'top10'))]]
+ $('cards').innerHTML=cards.map(([label,value,note])=>'<article><span>'+label+'</span><b>'+value+'</b><span>'+note+'</span></article>').join('')
+ $('legend').innerHTML=w.map(v=>'<span style="color:'+colors[worlds.indexOf(v)]+'">Semente '+v.seed+'</span>').join('')
+ graphs()
+ const baseline=v=>previous.worlds.find(row=>row.seed===v.seed)
+ const comparison=w.map(v=>{
+  const prev=baseline(v),late=v.daily.slice(60),end=late[29],[free,vip]=end.profiles
+  const ratio=sum(late.map(d=>d.issued))/sum(late.map(d=>d.burned))
+  const change=(a,b,d=3)=>fmt(a,d)+' → '+fmt(b,d)
+  return [v.seed,change(prev.ratio,ratio),change(prev.balances[1]/prev.balances[0],vip.average/free.average,2),
+   pct(prev.f2pShare)+' → '+pct(free.stock/end.stock),change(prev.gini,end.gini),change(prev.stock/1e9,end.stock/1e9)]
+ })
+ table('wardCompare',['Semente','Razão mês 3','VIP/F2P','Fatia F2P','Gini','Ouro (bi)'],comparison)
+ table('wardProfiles',['Perfil','Custo médio por ativação','Saldo com preço fixo','Saldo atual','Variação'],profiles.map((p,j)=>{
+  const total=k=>sum(w.flatMap(v=>v.daily.map(d=>d.profiles[j][k])))
+  const before=mean(w.map(v=>baseline(v).balances[j])),after=mean(w.map(v=>v.daily[89].profiles[j].average))
+  return [p.name==='Whale'?'Alto gasto':p.name,total('wards')?fmt(total('wardGold')/total('wards')):'—',fmt(before),fmt(after),pct(after/before-1)]
+ }))
+ table('rituals',['Período','Ativações por mundo','Ouro retirado pela bênção','Ouro retirado pelo ritual de XP'],months.map(m=>{
+  const uses=flow(m,'wards'),paid=flow(m,'wardGold')
+  return [period(m),fmt(uses,1),fmt(paid),fmt(flow(m,'temple')-paid)]
+ }))
+ table('flows',['Período','Emitido','Retirado','Saldo líquido','Razão','Saldo final'],months.map(m=>{
+  const a=flow(m,'issued'),b=flow(m,'burned')
+  return [period(m),fmt(a),fmt(b),fmt(a-b),fmt(a/b,3),fmt(at(30*(m+1),'stock'))]
+ }))
+ table('sinks',['Retiradas','Poções','Orbes','Treino','Templo','Manutenção','Taxas'],months.map(m=>[period(m),...['potions','orbs','training','temple','upkeep','fees'].map(k=>fmt(flow(m,k)))]))
+ table('legacy',['Período','Vínculo','Prestígio','Box','Montarias','Guildas','Chefes','Raides'],months.map(m=>[period(m),...['bond','prestige','expansion','mount','guild','boss','raid'].map(k=>fmt(flow(m,k)))]))
+ table('runs',['Período','Chefes · entradas','Raides · entradas','Fragmentos','Sorteios','Usados na oficina','Variante','Armadura','Expedição','Prestígio de montaria','Forja'],months.map(m=>[period(m),...['bossRuns','raidRuns','fragments','rolls','usedFragments','astralMount','armor','expedition','renown','forge'].map(k=>fmt(flow(m,k),1))]))
+ table('inequality',['Dia','1% mais rico','10% mais ricos','Metade mais pobre','Gini','Mediana','Média'],[30,60,90].map(i=>[i,pct(at(i,'top1')),pct(at(i,'top10')),pct(at(i,'bottom50')),fmt(at(i,'gini'),3),fmt(at(i,'median')),fmt(at(i,'average'))]))
+ const i=+$('cut').value-1
+ table('profiles',['Perfil','Contas por mundo','Fatia do ouro','Saldo médio','Mediana','Gini interno'],profiles.map((p,j)=>{
+  const get=k=>mean(w.map(v=>v.daily[i].profiles[j][k]))
+  return [p.name==='Whale'?'Alto gasto':p.name,p.size*groups,pct(mean(w.map(v=>v.daily[i].profiles[j].stock/v.daily[i].stock))),fmt(get('average')),fmt(get('median')),fmt(get('gini'),3)]
+ }))
+}
+function genetics(){
+ const w=chosen(),key=$('group').value,lo=Math.max(0,Math.round(100*Number($('lo').value))),hi=Math.min(1000,Math.round(100*Number($('hi').value)))
+ const counts=[],rows=[],rare=[]
+ const grand=Array(7).fill(0),totals=Array(4).fill(0)
+ let weighted=0,maximum=-1
+ const scores=(name,a,total,max)=>{
+  const n=sum(a)
+  return [name,...a.map(v=>'<span style="display:block;padding:4px;background:rgba(38,177,148,'+(n?Math.sqrt(v/n)*.58:0)+')">'+fmt(v)+'</span>'),fmt(n),n?fmt(total/n/100,2):'—',n?fmt(max/100,2):'—']
+ }
+ rarities.forEach((name,r)=>{
+  const a=Array(7).fill(0),all=Array(4).fill(0)
+  let total=0,max=-1
+  for(let i=0;i<=1000;i++){
+   const k=1001*r+i
+   for(const v of w){
+    const c=v.counts
+    all[0]+=c.bins[k];all[1]+=c.p5[k];all[2]+=c.astral[k];all[3]+=c.both[k]
+    if(i>=lo&&i<=hi){
+     const n=key==='normalP5'?c.p5[k]-c.both[k]:c[key][k]
+     if(n){
+      a[i<350?0:i<=500?1:i<600?2:i<700?3:i<800?4:i<900?5:6]+=n
+      total+=i*n;max=i
+     }
+    }
+    if(r>=4||c.both[k]||i>=900){
+     const sub=[['P5 Astral',c.both[k]],['P5 normal',c.p5[k]-c.both[k]],['Astral sem P5',c.astral[k]-c.both[k]]]
+     for(const [label,n] of sub)if(n&&(r>=4||i>=900||label==='P5 Astral'))rare.push([name,label,fmt(i/100,2),v.seed,n])
+    }
+   }
+  }
+  rows.push(scores(name,a,total,max));counts.push([name,...all.map(x=>fmt(x))])
+  a.forEach((v,k)=>grand[k]+=v);all.forEach((v,k)=>totals[k]+=v)
+  weighted+=total;maximum=Math.max(maximum,max)
+ })
+ table('counts',['Raridade','Capturas','P5','Astrais','P5 Astral'],counts,['Total',...totals.map(x=>fmt(x))])
+ table('scores',['Raridade','< 3,50','3,50–5,00','5,01–5,99','6','7','8','9+','Total','Média','Máxima'],rows,scores('Total',grand,weighted,maximum))
+ table('rare',['Raridade','Grupo','Nota','Semente','Capturas'],rare)
+}
+$('seed').onchange=()=>{economy();genetics()}
+$('cut').onchange=economy;$('day').oninput=graphs
+for(const id of ['group','lo','hi'])$(id).oninput=genetics
+economy();genetics()
+</script></body></html>

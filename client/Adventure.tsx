@@ -1,77 +1,37 @@
+import {MapCanvas} from './src/features/map-canvas'
+import {Sprite} from './src/features/map-canvas/sprites'
+import {Pillars} from './src/features/map-canvas/Collection'
+import {rarities} from '../shared/map'
 import {dailyXPFactor} from '../shared/progression'
-import {useId,useState} from 'react'
-import {b,c,type Live,type Hero} from './session'
-import {Meter,Scene} from './ui'
-export type Page='Combate'|'Mapas'|'Box'|'Alquimia'|'Templo'|'Mercado'|'Passe'|'Carteira'|'VIP'
+import {useState} from 'react'
+import {b,c,fmt,type Live,type Hero} from './session'
+export type Page='Legado'|'Azeroth Dex'|'Combate'|'Mapas'|'Box'|'Alquimia'|'Templo'|'Mercado'|'Passe'|'Carteira'|'VIP'
 export type View={live:Live,go:(page:Page)=>void}
 type Data=Hero['data']
 
 export function Avatar({species,shiny}:{species:number,shiny:boolean}){
-  const def=c.heroes[species]??c.heroes[0]
-  const [cloth,trim]=shiny?def.shinyPalette:def.normalPalette
-  const filterId=useId()
-  if(def.sprite){
-    const filtered=shiny||def.lightBackdrop
-    const channel=(i:number)=>[0,...[cloth,trim].map(hex=>parseInt(hex.slice(i,i+2),16)/255),1].join(' ')
-    return <svg className="avatar" viewBox="0 0 120 146" aria-label={def.name}>
-      {filtered&&<filter id={filterId} colorInterpolationFilters="sRGB">
-        {/* Fade the baked-in light checkerboard before applying the astral palette. */}
-        {def.lightBackdrop&&<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -2 -1 0 3.4"/>}
-        {shiny&&<><feColorMatrix type="saturate" values="0"/>
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues={channel(1)}/>
-          <feFuncG type="table" tableValues={channel(3)}/>
-          <feFuncB type="table" tableValues={channel(5)}/>
-        </feComponentTransfer></>}
-      </filter>}
-      <ellipse cx="60" cy="136" rx="48" ry="8" fill={trim} opacity=".65"/>
-      <ellipse cx="60" cy="136" rx="44" ry="6" fill={cloth}/>
-      <image href={'/sprites/'+def.sprite+'.png'} width="120" height="137" preserveAspectRatio="xMidYMax meet"
-        filter={filtered?'url(#'+filterId+')':undefined}/>
-    </svg>
-  }
-  const i=def.portrait
-  return <svg className="avatar" viewBox="0 0 120 146" aria-hidden>
-    <path d="M40 43 Q14 48 9 81 L3 138 Q60 151 117 138 L111 81 Q106 48 80 43" fill={cloth} stroke={trim} strokeWidth="3"/>
-    <path d="M39 55 L24 136 L96 136 L81 55Z" fill="#101426" opacity=".55"/>
-    <path d="M36 52 L60 78 L84 52 L79 102 L92 137 L28 137 L41 102Z" fill={cloth} stroke={trim} strokeWidth="3"/>
-    <path d="M39 48 L7 57 L1 76 L30 81 L43 68 M81 48 L113 57 L119 76 L90 81 L77 68 M40 98 H80 V105 H40Z" fill={trim} stroke="#171824" strokeWidth="2"/>
-    <svg x="32" y="2" width="56" height="56" viewBox={i%4*100+' '+Math.floor(i/4)*100+' 100 100'} style={{clipPath:'circle(49%)'}}>
-      <image href="/races.webp" width="400" height="200" preserveAspectRatio="none"/>
-    </svg>
-    <circle cx="60" cy="30" r="28" fill="none" stroke={trim} strokeWidth="3"/>
-    <path d="M60 69 L69 83 L60 97 L51 83Z" fill={trim} stroke="white"/>
-  </svg>
+  return <span className="avatar"><Sprite id={species} shiny={shiny}/></span>
 }
 export function Details({d}:{d:Data}){
-  const sign=c.natures[d.nature]
-  return <div className="stack">
-    <div className="row"><Avatar {...d}/><div>
-      <b style={{color:c.rarityColors[d.rarity]}}>{d.shiny?'✦ Astral · ':''}{c.rarities[d.rarity]} · P{d.p} {c.awakening[d.p-1]}</b>
-      <h3>{d.name} · {d.score.toFixed(2)}</h3>
-      <small>{sign.name} · {sign.up<0?'Neutra':c.stats[sign.up]+(sign.down<0?' +8%':' +10% / '+c.stats[sign.down]+' −10%')}</small>
-    </div></div>
-    <div>Pureza · {d.purity.toFixed(1)}% · {c.purity[d.band]}
-      <div className="ruler">{b.purityMin.map(n=><i key={n} style={{left:n+'%'}}/>)}<strong style={{left:d.purity+'%'}}/></div>
-    </div>
-    <div>Sangue Ancestral · {d.total}/124 · {(d.total/1.24).toFixed(1)}%
-      <div className="grid grid-cols-2 gap-x-4">{d.ivs.map((iv,i)=><div key={i}><small>{c.stats[i]} · {iv}/31</small><Meter value={iv} max={31}/></div>)}</div>
-    </div>
-  </div>
+  return <Pillars s={d}/>
 }
-export function Combat({live:{game:g,hero},go}:View){
+export function Combat({live,go}:View){
+  const {game:g,hero}=live
   const today=g.state.xpDay===Math.floor(Date.now()/86400000)?g.state.dailyKills:0
   const nextXP=(100*dailyXPFactor(today+1)).toLocaleString('pt-BR',{maximumFractionDigits:2})
-  const s=g.state,e=s.enemy,front=g.heroes.find(h=>h.position!==null&&h.hp)
+  const s=g.state
   return <div className="stack">
-    <section className="arena"><Scene id={s.zone}/>
-      <div className="line"><span>{s.kills} abates</span><span>{g.nextXp?s.xp+' / '+g.nextXp+' XP':'Nível máximo'}</span></div>
-      <div className="line">
-        {front&&<div><Avatar {...front.data}/>{front.data.name}<Meter value={front.hp} max={front.stats[0]} color="green"/>{front.hp} / {front.stats[0]} HP</div>}
-        {e&&<div><Avatar {...e}/>{e.shiny?'✦ Astral · ':''}{c.heroes[e.species].name}<Meter value={e.hp} max={e.max}/>{e.hp} / {e.max} HP</div>}
-      </div>
-      <div className="ornament">{s.rest?'Acampamento · '+s.rest+' s':s.last}</div>
-    </section>
+    <MapCanvas live={live} go={go}/>
+    <div className="line"><span>{s.kills} abates</span><span>{g.nextXp?s.xp+' / '+g.nextXp+' XP':'Nível máximo'}</span></div>
+    {s.level===b.levelCap&&<details className="panel">
+      <summary>Manutenção de expedição · {g.upkeep.exempt>0?'Isenta por mais '+fmt(g.upkeep.exempt)+' de ouro':g.upkeep.rate+'% sobre o excedente'}</summary>
+      <p>Os primeiros {fmt(b.upkeep.grace)} de ouro de abates no nível {b.levelCap} são isentos.
+        Depois, a manutenção desconta {b.upkeep.percent}% apenas da parcela que ultrapassar {fmt(b.upkeep.dailyAllowance)} de ouro de abates no dia UTC, com ou sem Égide.
+        Acima de {fmt(b.upkeep.advancedAt)} acumulados no nível {b.levelCap}, a alíquota sobre a nova parcela excedente passa para {b.upkeep.advancedPercent}%.</p>
+      <small>Ouro de caça acumulado no nível {b.levelCap} · {fmt(s.endgameGold)}.</small>
+      <small>Ouro bruto de caça hoje · {fmt(g.upkeep.today)}. Isenção diária restante · {fmt(g.upkeep.dailyLeft)}. Reinicia às 00h UTC.</small>
+      <small>Isenção inicial restante · {fmt(g.upkeep.graceLeft)}. As duas isenções valem ao mesmo tempo.</small>
+    </details>}
     {s.level===c.zones[s.zone].max&&s.level<b.levelCap&&<div className="line panel wrap">
       <div><b>Limite de nível da zona</b><small>Viaje para continuar ganhando XP e aproveitar o bônus do Templo.</small></div>
       <button onClick={()=>go('Mapas')}>Ver mapas</button>
@@ -80,24 +40,22 @@ export function Combat({live:{game:g,hero},go}:View){
       <b>XP diário · {today} abates · Próximo abate com XP rende {nextXP}% da base</b>
       <small>Ganho integral até {b.progression.fullKills} abates. Nos {b.progression.taperKills} seguintes, o ganho cai aos poucos até {b.progression.tail*100}%. Reinicia às 00h UTC. Ouro e capturas continuam iguais.</small>
     </div>}
-    {s.templeUntil>Date.now()&&s.level<b.levelCap&&<b>Templo · +{b.temple.bonus*100}% de XP até {new Date(s.templeUntil).toLocaleString('pt-BR')}</b>}
-    <div className="line panel wrap"><div>{c.potions[s.potion]} × {s.potions[s.potion]}
-      <small>Auto · {s.threshold?s.threshold+'%':'Desligada'} · Recarga {s.cooldown}s</small>
-      {c.orbs[s.orb]} × {s.orbs[s.orb]}</div><button onClick={()=>go('Alquimia')}>Reabastecer</button></div>
     <div className="panel stack"><Details d={hero.data}/><div className="line wrap">{hero.stats.map((v,i)=><b key={i}>{c.stats[i]} {v}</b>)}</div></div>
   </div>
 }
-export function Maps({live:{game:{state:s},send}}:View){
+export function Maps({live:{game:{state:s},send},go}:View){
   return <div className="collection">{[...c.zones].sort((a,b)=>a.min-b.min).map(z=>
     <section key={z.id} className="panel stack"><h3>{z.name}</h3><b>Nv. {z.min}–{z.max} · {s.zoneKills[z.id]??0} abates</b>
+      <b>{rarities[z.id].map(r=>z.max<=20&&r===2?'Chefe local':c.rarities[r]).join(' · ')}</b>
       <div>{z.spawnTable.map(({hero})=><small key={hero} style={{color:c.rarityColors[c.heroes[hero].rarity]}}>{c.heroes[hero].name}</small>)}</div>
-      <button disabled={!!s.rest||s.zone===z.id||s.level<z.min} onClick={()=>send('map',{zone:z.id})}>{s.zone===z.id?'Zona atual':s.level<z.min?'Bloqueada':'Viajar'}</button>
+      <button disabled={!!s.rest||s.zone===z.id||s.level<z.min} onClick={()=>{send('map',{zone:z.id});go('Combate')}}>{s.zone===z.id?'Zona atual':s.level<z.min?'Bloqueada':'Viajar'}</button>
     </section>)}</div>
 }
 export function Shop({live:{game:g,send}}:View){
   const s=g.state
   const auto=(changes:object)=>send('auto',{potion:s.potion,orb:s.orb,threshold:s.threshold,...changes})
   return <div className="stack">
+    <button disabled={s.trainedUntil>Date.now()} onClick={()=>send("train")}>{s.trainedUntil>Date.now()?"Treino ativo":"Treinar por "+b.training.unit*s.level*s.level+" ouro"} · +{b.training.bonus*100}% dano por {b.training.hours}h</button>
     <div className="panel stack"><h3>Auto-Poção</h3><small>Cura a linha de frente abaixo do limite escolhido. Recarga de {b.cooldown} segundos.</small>
       <div className="line wrap">{[0,25,50,70].map(n=><button key={n} aria-pressed={s.threshold===n} onClick={()=>auto({threshold:n})}>{n?n+'%':'Desligada'}</button>)}</div></div>
     {(['potions','orbs'] as const).map(kind=><section key={kind} className="stack">
@@ -118,47 +76,92 @@ export function Shop({live:{game:g,send}}:View){
       })}</section>)}
   </div>
 }
-export function Box({live:{game:g,send}}:View){
+export function Box({live:{game:g,send},go}:View){
   const team=g.heroes.filter(h=>h.position!==null).map(h=>h.id)
   const update=(ids:number[])=>send('team',{ids})
   const [query,search]=useState('')
   const [order,sort]=useState('team')
+  const cutoff=g.state.releaseBelow??0
+  const [limit,setLimit]=useState((cutoff||b.temple.minScore).toFixed(2))
   const results=g.heroes.filter(h=>h.data.name.toLowerCase().includes(query.trim().toLowerCase()))
   if(order==='score')results.sort((a,b)=>b.data.score-a.data.score)
   if(order==='latest')results.sort((a,b)=>b.id-a.id)
-  return <div className="stack"><h3>{g.heroes.length} / {g.capacity} heróis</h3>
+  return <div className="stack"><div className="line wrap"><h3>{g.heroes.length} / {g.capacity} heróis</h3>
+    <button onClick={()=>go('Legado')}>Expandir Box · Vínculos</button></div>
+    <section className="panel stack">
+      <div className="line wrap"><b>Liberação automática · {cutoff?'abaixo de '+cutoff.toFixed(2).replace('.',','):'desligada'}</b>
+        <small>{g.state.released??0} liberados</small></div>
+      <small>Libera apenas novas duplicatas abaixo da nota, inclusive offline. Preserva o primeiro exemplar, {c.variantName}, P5, Lendário e Mítico. Não afeta heróis já guardados.</small>
+      {g.heroes.length>=g.capacity&&<p>Box cheia. Libere uma vaga manualmente para retomar as capturas.</p>}
+      <form className="line wrap" onSubmit={e=>{
+        e.preventDefault()
+        const below=Math.round(Number(limit)*100)
+        const warning=below>b.temple.minScore*100?' Isso inclui heróis elegíveis para o Templo.':''
+        if(confirm('Liberar permanentemente novas duplicatas com nota abaixo de '+(below/100).toFixed(2).replace('.',',')+'?'+warning))
+          send('autoRelease',{below})
+      }}>
+        <label>Nota mínima para guardar
+          <input type="number" min="0.01" max="10" step="0.01" value={limit} required onChange={e=>setLimit(e.target.value)}/>
+        </label>
+        <button disabled={Math.round(Number(limit)*100)===Math.round(cutoff*100)}>{cutoff?'Salvar limite':'Ativar'}</button>
+        {cutoff>0&&<button type="button" onClick={()=>send('autoRelease',{below:0})}>Desligar</button>}
+      </form>
+    </section>
     <div className="line"><input type="search" placeholder="Buscar herói" aria-label="Buscar herói" value={query} onChange={e=>search(e.target.value)}/>
       <select aria-label="Ordenar Box" value={order} onChange={e=>sort(e.target.value)}>
         <option value="team">Equipe primeiro</option><option value="score">Maior nota</option><option value="latest">Mais recentes</option>
       </select>
     </div>
-    <div className="collection">{results.map(({id,version,data,position,locked,listed,hp})=>{
+    <div className="collection">{results.map(({id,version,data,position,locked,listed,hp,bond})=>{
       const rest=team.filter(n=>n!==id)
       return <div key={id} className="panel stack">
-        <small>#{id} · {listed?'Em leilão':position===null?'Reserva':'Posição '+(position+1)} · {hp} HP</small>
+        <small>#{id} · {listed?'Em leilão':position===null?'Reserva':'Posição '+(position+1)} · {hp} HP · Vínculo {bond??0}</small>
         <Details d={data}/>
         {!listed&&<div className="row wrap">
-          <button disabled={position===null?team.length>=6:team.length===1} onClick={()=>update(position===null?[...team,id]:rest)}>{position===null?'Ativar':'Reservar'}</button>
+          <button disabled={position===null?team.length>=b.teamLimit:team.length===1} onClick={()=>update(position===null?[...team,id]:rest)}>{position===null?'Ativar':'Reservar'}</button>
           {position!==null&&position>0&&<button onClick={()=>update([id,...rest])}>Frente</button>}
-          {data.species>=0&&<button onClick={()=>send('lock',{id,version,locked:!locked})}>{locked?'Desbloquear':'Proteger'}</button>}
+          {data.species>=0&&!data.recruit&&<button onClick={()=>send('lock',{id,version,locked:!locked})}>{locked?'Desbloquear':'Proteger'}</button>}
           {!locked&&position===null&&<button onClick={()=>confirm('Libertar definitivamente '+data.name+' #'+id+'?')&&send('release',{id,version})}>Libertar</button>}
         </div>}
       </div>
     })}</div></div>
 }
 export function Temple({live:{game:g,send}}:View){
-  const [ids,set]=useState<number[]>([])
-  const t=b.temple,eligible=g.heroes.filter(h=>!h.listed&&!h.locked&&h.position===null&&h.data.score>=t.minScore)
-  if(g.state.level===b.levelCap)return <section className="panel"><h2>Templo dos Titãs</h2><p>Nível máximo atingido. O ritual de XP está encerrado.</p></section>
-  return <section className="panel stack"><h2>Templo dos Titãs</h2>
-    <p>Sacrifique {t.count} reservas desbloqueadas com nota ≥ {t.minScore.toFixed(2)} por +{t.bonus*100}% de XP durante {t.hours}h. Limite de {t.maxHours}h.</p>
-    {g.state.level===c.zones[g.state.zone].max&&<b>Você atingiu o teto desta zona. Viaje antes de iniciar o ritual.</b>}
+  const [selection,set]=useState<number[]>([])
+  const t=b.temple,eligible=g.heroes.filter(h=>!h.listed&&!h.locked&&h.position===null&&!h.data.shiny&&h.data.score>=t.minScore)
+  const ids=selection.filter(id=>eligible.some(h=>h.id===id))
+  const ward=g.state.level===b.levelCap
+  const fee=ward?g.wardQuote.fee:t.fee
+  const ritual=ward?t.ward:t,until=ward?g.state.wardUntil:g.state.templeUntil
+  const blocked=ward?until>Date.now():until>Date.now()+(t.maxHours-t.hours)*3600000
+  const name=ward?c.wardName:'Bênção de XP'
+  return <section className="panel stack altar">
+    <h2>✦ {name}</h2>
+    {ward?<p>Nível máximo atingido. Durante {ritual.hours}h, o recuo após derrota dura {t.ward.respawn}s em vez de {b.respawn}s. A bênção não acumula e não se renova automaticamente.</p>
+      :<p>+{t.bonus*100}% de XP durante {t.hours}h. Limite de {t.maxHours}h.</p>}
+    <p>O ritual consome {t.count} reservas não astrais desbloqueadas com nota ≥ {t.minScore.toFixed(2)} e {fmt(fee)} de ouro.</p>
+    {ward&&<div className="panel stack">
+      <div className="line wrap"><strong>Ouro de abates de ontem (UTC)</strong><b>{fmt(g.wardQuote.earned)}</b></div>
+      <div className="line wrap"><span>Preço base</span><b>{fmt(t.ward.minFee)}</b></div>
+      <div className="line wrap"><span>Adicional por caça</span><b>+{fmt(fee-t.ward.minFee)}</b></div>
+      <small>O adicional é de {t.ward.percent}% sobre a parcela acima de {fmt(t.ward.allowance)} de ouro. O total é limitado a {fmt(t.ward.maxFee)} por ativação. O preço muda à meia-noite UTC. Vendas e transferências não entram na conta.</small>
+    </div>}
+    {!ward&&g.state.level===c.zones[g.state.zone].max&&<b>Você atingiu o teto desta zona. Viaje antes de iniciar o ritual.</b>}
     <small>O tempo do ritual continua correndo offline. O servidor credita as últimas {g.vip?b.offlineHours.vip:b.offlineHours.free} horas da ausência.</small>
-    {g.state.templeUntil>Date.now()&&<b>Ativo até {new Date(g.state.templeUntil).toLocaleString('pt-BR')}</b>}
-    {eligible.map(({id,data:d})=><button key={id} aria-pressed={ids.includes(id)} onClick={()=>set(ids.includes(id)?ids.filter(n=>n!==id):[...ids,id])}>
-      #{id} {d.name} · {d.shiny?'Astral · ':''}P{d.p} · {d.score.toFixed(2)}</button>)}
-    <button className="primary" disabled={ids.length!==t.count||g.wallet.gold<t.fee} onClick={()=>{
-      if(confirm('Consumir permanentemente os heróis selecionados e '+t.fee+' ouro?')){send('sacrifice',{ids});set([])}
-    }}>Sacrificar {ids.length}/{t.count} · {t.fee} ouro</button>
+    {until>Date.now()&&<b>Ativo até {new Date(until).toLocaleString('pt-BR')}</b>}
+    <div className="runes">{Array.from({length:t.count},(_,k)=>{
+      const h=eligible.find(h=>h.id===ids[k])
+      return <button key={k} disabled={!h} aria-label={h?'Retirar '+h.data.name:'Runa '+(k+1)} onClick={()=>set(ids.filter(id=>id!==h?.id))}>
+        {h?<Sprite id={h.data.species} shiny={h.data.shiny}/>:k+1}</button>
+    })}</div>
+    <button onClick={()=>set(eligible.filter(h=>!h.bond&&(!ward||(h.data.p<5&&h.data.rarity<4))).sort((a,b)=>a.data.rarity-b.data.rarity||a.id-b.id).slice(0,t.count).map(h=>h.id))}>
+      Auto-Preencher {t.count} Heróis (Nota ≥ {t.minScore.toFixed(2)}, Menor Raridade Primeiro)</button>
+    <small>O preenchimento automático preserva heróis com vínculo{ward?' e também P5, Lendários e Míticos':''}.</small>
+    <h3>Reservas elegíveis · {eligible.length}</h3>
+    <div className="row wrap">{eligible.map(({id,data:d,bond})=><button key={id} disabled={ids.length>=t.count&&!ids.includes(id)} aria-pressed={ids.includes(id)} onClick={()=>set(ids.includes(id)?ids.filter(n=>n!==id):[...ids,id])}>
+      #{id} {d.name} · P{d.p} · {d.score.toFixed(2)}{bond?' · Vínculo '+bond:''}</button>)}</div>
+    <button className="primary" disabled={blocked||ids.length!==t.count||g.wallet.gold<fee} onClick={()=>{
+      if(confirm('Ativar '+name+' por '+ritual.hours+'h? Sacrificar permanentemente '+ids.map(id=>'#'+id+' '+g.heroes.find(h=>h.id===id)?.data.name).join(', ')+' e '+fmt(fee)+' ouro?')){send(ward?'ward':'sacrifice',ward?{ids,expectedFee:fee}:{ids});set([])}
+    }}>Sacrificar {ids.length}/{t.count} · {fmt(fee)} ouro</button>
   </section>
 }

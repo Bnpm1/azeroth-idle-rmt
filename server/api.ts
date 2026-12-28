@@ -1,3 +1,4 @@
+import {mapSize,type Visitor} from '../shared/map'
 import {isDemo} from './seed'
 import {pix,notification} from './pix'
 import {admin} from './admin'
@@ -10,7 +11,7 @@ import {WebSocket,WebSocketServer} from 'ws'
 import {z} from 'zod'
 import type {DB} from './db'
 import {play} from './game'
-import {RuleError,check} from './world'
+import {RuleError,check,World} from './world'
 import {c,heroName} from './combat'
 import {gateway,webhook} from './payments'
 import {economy} from './economy'
@@ -19,6 +20,7 @@ import {Limited,Quotas,operations,clientAddress} from './operations'
 
 const credentials=z.object({
   email:z.string().trim().email().max(254).toLowerCase(),
+  starterId:z.number().int().refine(id=>c.starterChoices.includes(id)).optional(),
   password:z.string().min(8).refine(p=>Buffer.byteLength(p)<=72)
 })
 class Unauthorized extends Error {}
@@ -62,7 +64,7 @@ export function api(db:DB,secret:string,g=gateway()){
   }
   async function auth(type:string,body:unknown,ip:string){
     quotas.take('auth:'+ip,30)
-    const {email,password}=credentials.parse(body)
+    const {email,password,starterId}=credentials.parse(body)
     quotas.take('account:'+email,8)
     let id:number
     if(type==='register'){
@@ -71,7 +73,9 @@ export function api(db:DB,secret:string,g=gateway()){
         const r=db.prepare('INSERT OR IGNORE INTO users(email,hash,last_ms) VALUES(?,?,?)').run(email,hash,Date.now())
         check(r.changes,'E-mail em uso')
         db.prepare('INSERT INTO wallets(user) VALUES(?)').run(r.lastInsertRowid)
-        return Number(r.lastInsertRowid)
+        const user=Number(r.lastInsertRowid)
+        new World(db,user,Date.now(),starterId??c.starterChoices[0])
+        return user
       }).immediate()
     } else {
       const row=db.prepare<[string],{id:number,hash:string}>('SELECT id,hash FROM users WHERE email=? AND banned=0').get(email)
@@ -152,12 +156,13 @@ export function api(db:DB,secret:string,g=gateway()){
   app.use(express.static(fileURLToPath(new URL('../dist/',import.meta.url))))
   app.get('/admin',(_req,res)=>res.sendFile(fileURLToPath(new URL('../dist/index.html',import.meta.url))))
   const sessions=new Map<WebSocket,string>()
+  const visitors=new Map<WebSocket,Visitor & {user:number,at:number}>()
   const pending=new Set<WebSocket>()
   ws.on('connection',(socket,request)=>{
     socket.on('pong',()=>pending.delete(socket))
     const timeout=setTimeout(()=>{if(!sessions.has(socket)) socket.close(1008)},30000)
     socket.on('error',()=>socket.terminate())
-    socket.on('close',()=>{clearTimeout(timeout);sessions.delete(socket);pending.delete(socket)})
+    socket.on('close',()=>{clearTimeout(timeout);sessions.delete(socket);visitors.delete(socket);pending.delete(socket)})
     const inbound=new Quotas()
     socket.on('message',async data=>{
       try {
@@ -172,6 +177,21 @@ export function api(db:DB,secret:string,g=gateway()){
           const token=msg.type==='auth'?msg.token:sessions.get(socket)
           const id=verify(token)
           quotas.take('user:'+id,1800)
+          if(msg.type==='position'){
+            const pos=z.object({x:z.number().min(0).max(mapSize.x),y:z.number().min(0).max(mapSize.y)}).parse(msg)
+            const h=db.prepare<[number],{species:number,shiny:number,zone:number,vip:number,mount:number,style:string|null,trail:number,prestige:number}>(`
+              SELECT json_extract(h.data,'$.species') species,json_extract(h.data,'$.shiny') shiny,
+                CASE WHEN json_extract(t.state,'$.auto') OR json_extract(t.state,'$.rest') THEN -1
+                  ELSE coalesce(json_extract(t.state,'$.legacy.equipped'),-1) END mount,
+                json_extract(t.state,'$.legacy.workshop.styles.' || coalesce(json_extract(t.state,'$.legacy.equipped'),-1)) style,
+                coalesce(json_extract(t.state,'$.legacy.workshop.trail'),-1) trail,
+                coalesce(json_extract(t.state,'$.legacy.prestige'),0) prestige,json_extract(t.state,'$.zone') zone,coalesce(v.expires_ms,0)>unixepoch()*1000 vip
+              FROM heroes h JOIN hunts t ON t.user=h.user LEFT JOIN vip v ON v.user=h.user
+              WHERE h.user=? AND h.position IS NOT NULL ORDER BY h.hp>0 DESC,h.position LIMIT 1`).get(id)
+            if(h)visitors.set(socket,{at:Date.now(),user:id,...pos,zone:h.zone,name:(c.heroes[h.species]?.name??c.starter)+' #'+id,
+              mount:h.mount,style:h.mount>=0&&h.style?JSON.parse(h.style):undefined,trail:h.trail,prestige:h.prestige,vip:!!h.vip,id:h.species,shiny:!!h.shiny})
+            return
+          }
           if(msg.type==='economy'){
             const result=await economy(db,id,msg,g)
             if(socket.readyState===WebSocket.OPEN) socket.send(JSON.stringify({type:'economy',result}))
@@ -190,6 +210,7 @@ export function api(db:DB,secret:string,g=gateway()){
   const timer=setInterval(()=>{
     const start=performance.now()
     try{expire(db)}catch{counters.auctionErrors++;console.error('Falha ao liquidar leilões')}
+    for(const [socket,v] of visitors)if(Date.now()-v.at>3000)visitors.delete(socket)
     const frames=new Map<number,string>()
     for(const [socket,token] of sessions){
       if(socket.readyState!==WebSocket.OPEN) continue
@@ -198,6 +219,11 @@ export function api(db:DB,secret:string,g=gateway()){
         const user=verify(token)
         if(!frames.has(user)) frames.set(user,JSON.stringify({type:'tick',...play(db,user,{type:'tick'})}))
         socket.send(frames.get(user)!)
+        const me=visitors.get(socket)
+        if(me){
+          const players=Array.from(visitors.values()).filter(v=>v.zone===me.zone&&v.user!==user).map(({user,at,...v})=>v)
+          socket.send(JSON.stringify({type:'presence',players}))
+        }
       } catch(e){
         counters.wsErrors++
         socket.send(JSON.stringify({type:'error',...failure(e)}))

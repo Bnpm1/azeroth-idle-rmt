@@ -9,5 +9,5 @@ export type Filters=z.infer<typeof filters>
 export function matches(d:Soul|null,f:Filters){
   if(!d)return !Object.values(f).some(v=>v!==undefined)
   return (['rarity','p','band','nature'] as const).every(k=>f[k]===undefined||d[k]===f[k])&&
-    d.total>=(f.minTotal??0)&&Math.min(...d.ivs)>=(f.minIV??0)&&d.score>=(f.minScore??0)&&(!f.shiny||d.shiny)
+    d.total>=(f.minTotal??0)&&Math.min(...d.ivs)>=(f.minIV??0)&&d.score>=(f.minScore??0)&&(f.shiny===undefined||d.shiny===f.shiny)
 }

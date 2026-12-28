@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto'
 import {afterEach,beforeEach,expect,it,vi} from 'vitest'
 import {openDB,type DB} from '../server/db'
-import {awardXP,initial,required,b,c,band,roll,score,shinyChance,soul,stats,type Hunt} from '../server/combat'
+import {awardXP,killGold,initial,required,b,c,band,roll,grade,readSoul,score,shinyChance,soul,stats,type Hunt} from '../server/combat'
 import {addHero,roster} from '../server/world'
 import {play} from '../server/game'
 import {economy} from '../server/economy'
@@ -14,6 +14,7 @@ const cmd=(x:object)=>play(db,1,x)
 const tick=(seconds=1)=>{now+=seconds*1000;return cmd({type:'tick'})}
 const send=(user:number,x:object)=>economy(db,user,{key:randomUUID(),...x})
 const perfect={p:5,purity:100,ivs:[31,31,31,31],nature:13}
+const offering=()=>addHero(db,1,soul(90,false,perfect))
 const grant=()=>addHero(db,1,soul(90,true,perfect))
 function fixture(changes:Partial<Hunt>,hp:number){
   const {state}=cmd({type:'state'})
@@ -59,33 +60,41 @@ it('protege o recruta, limita a formação e recusa criação e captura pelo cli
   expect(team[0].data).toMatchObject({p:1,score:3.5})
   expect(()=>cmd({type:'create'})).toThrow()
   expect(()=>cmd({type:'capture'})).toThrow()
-  const ids=Array.from({length:6},grant)
+  const ids=Array.from({length:5},grant)
   expect(()=>cmd({type:'team',ids:[1,...ids]})).toThrow()
   expect(()=>cmd({type:'team',ids:[1,1]})).toThrow()
   cmd({type:'team',ids})
+  expect(roster(db,1,true)).toHaveLength(5)
   const starter=roster(db,1).find(h=>h.id===1)!
   await expect(send(1,{action:'list',item:1,version:starter.version,currency:'credits',price:100})).rejects.toThrow()
 })
 it('aplica as probabilidades, faixas e limites da nota e da variante astral',()=>{
-  expect(b.awakening.map(x=>x.probability)).toEqual([.5,.3,.16,.039,.001])
+  expect(b.awakening.map(x=>x.probability)).toEqual([.5,.3,.16,.0391,.0009])
   expect(b.awakening.reduce((n,x)=>n+x.probability,0)).toBeCloseTo(1)
   expect(b.awakening.map(x=>x.growth)).toEqual([1,1.08,1.18,1.33,1.55])
   expect(b.purityWeights[5]).toBeLessThan(.8)
   expect([0,24.9,25,50,70,85,96,100].map(band)).toEqual([0,0,1,2,3,4,5,5])
   expect(c.natures).toHaveLength(16)
   expect(b.sovereign).toBe(.02)
-  expect(shinyChance(false,1)).toBe(1/16384)
-  expect(shinyChance(true,1000)).toBe(2/16384)
+  expect(shinyChance(false,1)).toBe(1/180000)
+  expect(shinyChance(true,1)).toBeCloseTo(1/144000,14)
+  expect(shinyChance(true,1000)).toBe(2/180000)
   expect(score({p:1,purity:0,ivs:[0,0,0,0],nature:10})).toBe(0)
-  expect(score(perfect)).toBe(10)
+  expect(score(perfect)).toBe(6)
+  expect(score({...perfect,shiny:true})).toBe(10)
+  expect(grade(6.99,false)).toBe(3.49)
+  expect(grade(7,false)).toBe(3.5)
+  expect(readSoul(JSON.stringify({...soul(90,false,perfect),score:10})).score).toBe(6)
   for(const change of [{p:4},{purity:95.9},{ivs:[25,25,25,25]},{nature:1}])
-    expect(score({...perfect,...change})).toBeLessThan(9.8)
-  expect(score({p:3,purity:80,ivs:[22,22,22,22],nature:0})).toBe(7.25)
+    expect(score({...perfect,...change,shiny:true})).toBeLessThan(9.5)
+  expect(score({p:3,purity:80,ivs:[22,22,22,22],nature:0})).toBe(3.86)
   for(let i=0;i<500;i++){
     const d=roll()
     expect(d.ivs.every(v=>v>=0&&v<=31)).toBe(true)
     expect(score(d)).toBeGreaterThanOrEqual(0)
-    expect(score(d)).toBeLessThanOrEqual(10)
+    expect(score(d)).toBeLessThanOrEqual(6)
+    expect(score(d,true)).toBeGreaterThanOrEqual(6)
+    expect(score(d,true)).toBeLessThanOrEqual(10)
   }
   const normal=stats(soul(50,false,perfect),80),astral=stats(soul(50,true,perfect),80)
   normal.forEach((v,i)=>expect(Math.abs(astral[i]-v*1.15)).toBeLessThan(1.1))
@@ -121,12 +130,12 @@ it('recolhe a equipe abatida no endgame e impede retorno antecipado',()=>{
   expect(recovered.heroes[0].hp).toBe(recovered.heroes[0].stats[0])
 })
 it('reverte o ritual por nota baixa, duplicação, bloqueio ou custódia',async()=>{
-  const ids=Array.from({length:9},grant)
+  const ids=Array.from({length:9},offering)
   const low=addHero(db,1,soul(0,false,{...perfect,p:1}))
   const ritual=(id:number)=>cmd({type:'sacrifice',ids:[...ids,id]})
   expect(()=>ritual(low)).toThrow('nota')
   expect(()=>ritual(ids[0])).toThrow()
-  const id=grant()
+  const id=offering()
   cmd({type:'lock',id,version:0,locked:true})
   expect(()=>ritual(id)).toThrow()
   cmd({type:'lock',id,version:1,locked:false})
@@ -136,7 +145,7 @@ it('reverte o ritual por nota baixa, duplicação, bloqueio ou custódia',async(
   expect(wallet(db,1).gold).toBe(50000)
 })
 it('estende o bônus até 12h e aplica 35% de XP ao abate',()=>{
-  const ritual=()=>cmd({type:'sacrifice',ids:Array.from({length:10},grant)})
+  const ritual=()=>cmd({type:'sacrifice',ids:Array.from({length:10},offering)})
   for(let i=1;i<=3;i++)expect(ritual().state.templeUntil).toBe(now+i*14400000)
   expect(()=>ritual()).toThrow('Limite')
   expect(wallet(db,1).gold).toBe(50000-3*b.temple.fee)
@@ -168,7 +177,7 @@ it('alcança o nível 80 com capturas locais e viagens autorizadas',()=>{
     if(state.rest)tick(state.rest)
   }
   leaveCamp()
-  cmd({type:'team',ids:first.heroes.slice(0,6).map(h=>h.id)})
+  cmd({type:'team',ids:first.heroes.slice(0,b.teamLimit).map(h=>h.id)})
   for(const zone of [2,4,6,7,8,10,11,12,15]){
     leaveCamp()
     cmd({type:'map',zone})
@@ -191,7 +200,7 @@ it('reserva orbes para a raridade escolhida e prioriza encontros astrais',()=>{
 })
 
 it('reverte o consumo dos dez heróis quando a carteira não cobre a taxa',()=>{
-  const ids=Array.from({length:b.temple.count},grant)
+  const ids=Array.from({length:b.temple.count},offering)
   db.transaction(()=>move(db,1,{gold:-50000},'fixture',1)).immediate()
   expect(()=>cmd({type:'sacrifice',ids})).toThrow('Saldo')
   expect(roster(db,1).map(h=>h.id)).toEqual([1,...ids])
@@ -219,7 +228,7 @@ it('preserva a curva crescente e a virada UTC sem perder o bônus do Templo',()=
 })
 
 it('não consome reservas nem ouro por XP no nível máximo',()=>{
-  const ids=Array.from({length:b.temple.count},grant)
+  const ids=Array.from({length:b.temple.count},offering)
   fixture({zone:15,level:80},100)
   expect(()=>cmd({type:'sacrifice',ids})).toThrow('Nível máximo')
   expect(roster(db,1)).toHaveLength(11)
@@ -289,4 +298,135 @@ it('resolve o nome de capturas antigas na Box e no mercado sem regravar a alma',
   await send(1,{action:'list',item,currency:'credits',version:0,price:100,buyout:100})
   expect(offers(db).find(o=>o.item===item)?.data).toEqual(current)
   expect(db.prepare('SELECT data FROM heroes WHERE id=?').pluck().get(item)).toBe(JSON.stringify(data))
+})
+
+it('pausa a exploração e troca o orbe só na manifestação após abate',()=>{
+  const settings={type:'auto',potion:0,orb:0,threshold:50,smart:true}
+  cmd({...settings,auto:false})
+  fixture({orbs:[10,0,0,1],enemy:{hp:30,max:30,damage:5,species:0,shiny:true}},100)
+  expect(tick(10).state.enemy?.hp).toBe(30)
+  cmd({...settings,auto:true})
+  const first=tick().state
+  expect(first.event?.hp).toBeGreaterThan(0)
+  expect(first.event?.orb).toBeUndefined()
+  const end=tick().state
+  expect(end.event).toMatchObject({hp:0,orb:3,caught:true})
+  expect(end.orb).toBe(0)
+  expect(end.orbs).toEqual([10,0,0,0])
+  expect(end.seen).toContain(0)
+})
+
+it('desarma limites antigos de liberação e preserva os escolhidos na nova escala',()=>{
+  fixture({scoreVersion:2,releaseBelow:3.5},100)
+  expect(cmd({type:'state'}).state.releaseBelow).toBe(3.5)
+  fixture({scoreVersion:2,releaseBelow:5},100)
+  expect(cmd({type:'state'}).state.releaseBelow).toBe(0)
+  fixture({scoreVersion:undefined,releaseBelow:7},100)
+  expect(cmd({type:'state'}).state.releaseBelow).toBe(0)
+  cmd({type:'autoRelease',below:350})
+  expect(cmd({type:'state'}).state.releaseBelow).toBe(3.5)
+})
+
+it('rejeita Astral no fim do ritual e reverte as nove reservas normais',()=>{
+  const ids=[...Array.from({length:9},offering),grant()]
+  expect(()=>cmd({type:'sacrifice',ids})).toThrow('Astrais')
+  expect(roster(db,1).map(h=>h.id)).toEqual([1,...ids])
+  expect(wallet(db,1).gold).toBe(50000)
+})
+
+it('a Égide exige nível 80, dura 12 horas e usa o instante da derrota inclusive offline',()=>{
+  const ids=Array.from({length:b.temple.count},offering)
+  const ward=()=>cmd({type:'ward',expectedFee:12000,ids})
+  expect(()=>ward()).toThrow('nível máximo')
+  const enemy={hp:10000,max:10000,damage:100000,species:90,shiny:false}
+  fixture({zone:22,level:80,enemy},1)
+  const active=ward()
+  expect(active.state.wardUntil).toBe(now+12*3600000)
+  expect(active.state.templeUntil).toBe(0)
+  expect(active.wallet.gold).toBe(38000)
+  expect(active.heroes).toHaveLength(1)
+  expect(()=>ward()).toThrow('já ativa')
+  expect(tick().state.rest).toBe(5)
+  expect(tick(5).state.rest).toBe(0)
+  // Settlement finishes after expiry but the lethal tick occurred before expiry.
+  fixture({enemy,wardUntil:now+2000},1)
+  expect(tick(3).state.rest).toBe(3)
+  tick(3)
+  fixture({enemy,wardUntil:now+1000},1)
+  expect(tick().state.rest).toBe(15)
+  expect(reconcile(db).ok).toBe(true)
+})
+
+it('reverte a Égide quando a última reserva é Astral ou falta ouro',()=>{
+  fixture({zone:22,level:80},100)
+  const ids=Array.from({length:9},offering)
+  const ward=(id:number)=>cmd({type:'ward',expectedFee:12000,ids:[...ids,id]})
+  const astral=grant(),last=offering()
+  expect(()=>ward(astral)).toThrow('Astrais')
+  db.transaction(()=>move(db,1,{gold:-38001},'fixture',1)).immediate()
+  expect(()=>ward(last)).toThrow('Saldo')
+  expect(wallet(db,1).gold).toBe(11999)
+  expect(roster(db,1)).toHaveLength(12)
+  expect(cmd({type:'state'}).state.wardUntil).toBe(0)
+})
+
+it('todos os mapas de 76 a 80 oferecem Lendários mais frequentes que Míticos',()=>{
+  for(const zone of c.zones.filter(z=>z.min>=76)){
+    const weight=(r:number)=>zone.spawnTable.reduce((n,t)=>n+(c.heroes[t.hero].rarity===r?t.weight:0),0)
+    expect(weight(5)).toBeGreaterThan(0)
+    expect(weight(4)).toBeGreaterThan(weight(5))
+    expect(new Set(zone.spawnTable.map(t=>t.hero)).size).toBe(zone.spawnTable.length)
+  }
+})
+
+it('rejeita cotação desatualizada da Égide sem consumir reservas ou ouro',()=>{
+  const huntIncome={day:Math.floor(now/86400000)-1,current:2450000,previous:0}
+  fixture({zone:22,level:80,huntIncome},100)
+  const ids=Array.from({length:b.temple.count},offering)
+  const {wardQuote}=cmd({type:'state'})
+  expect(wardQuote).toEqual({earned:2450000,fee:32000})
+  expect(()=>cmd({type:'ward',ids,expectedFee:12000})).toThrow('preço')
+  expect(wallet(db,1).gold).toBe(50000)
+  expect(roster(db,1)).toHaveLength(11)
+  cmd({type:'ward',ids,expectedFee:wardQuote.fee})
+  expect(wallet(db,1).gold).toBe(18000)
+  expect(reconcile(db).ok).toBe(true)
+})
+
+it('usa a hora do abate offline e ignora o saldo preexistente na cotação',()=>{
+  now=(Math.floor(now/86400000)+1)*86400000-2000
+  db.prepare('UPDATE users SET last_ms=? WHERE id=1').run(now)
+  const enemy={hp:1,max:1,damage:1,species:90,shiny:false}
+  fixture({level:80,zone:22,enemy,auto:true,huntIncome:undefined},100)
+  const result=tick(2)
+  expect(result.wardQuote).toEqual({earned:killGold(80),fee:12000})
+  expect(result.progress.gold).toBeGreaterThanOrEqual(killGold(80))
+  expect(cmd({type:'state'}).wardQuote).toEqual(result.wardQuote)
+})
+
+it('debita a manutenção uma vez por acerto com o valor bruto e a retirada no livro de ouro',()=>{
+  const huntIncome={day:Math.floor(now/86400000),current:b.upkeep.dailyAllowance,previous:0}
+  const enemy={hp:1,max:1,damage:1,species:90,shiny:false}
+  fixture({zone:22,level:80,huntIncome,endgameGold:b.upkeep.grace,enemy},100)
+  const {progress,state}=tick(60)
+  expect(progress.gold).toBeGreaterThan(0)
+  expect(progress.upkeep).toBe(Math.floor(progress.gold*b.upkeep.percent/100))
+  expect(state.endgameGold).toBe(b.upkeep.grace+progress.gold)
+  expect(state.huntIncome.current).toBe(huntIncome.current+progress.gold)
+  expect(cmd({type:'state'}).progress.upkeep).toBe(0)
+  expect(wallet(db,1).gold).toBe(50000+progress.gold-progress.upkeep)
+  expect(db.prepare("SELECT count(*) FROM transaction_logs WHERE action='expedition_upkeep'").pluck().get()).toBe(1)
+  expect(reconcile(db).ok).toBe(true)
+})
+
+it('isenta o abate de meia-noite ao processar uma caçada offline',()=>{
+  now=(Math.floor(now/86400000)+1)*86400000-1000
+  db.prepare('UPDATE users SET last_ms=? WHERE id=1').run(now)
+  const huntIncome={day:Math.floor(now/86400000),current:b.upkeep.dailyAllowance+50000,previous:0}
+  const enemy={hp:1,max:1,damage:1,species:90,shiny:false}
+  fixture({zone:22,level:80,huntIncome,endgameGold:b.upkeep.grace,enemy},100)
+  const {progress,upkeep}=tick()
+  expect(progress.gold).toBe(killGold(80))
+  expect(progress.upkeep).toBe(0)
+  expect(upkeep.dailyLeft).toBe(b.upkeep.dailyAllowance-progress.gold)
 })

@@ -1,3 +1,4 @@
+import {initialHero,score,c} from '../server/combat'
 import {afterEach,beforeEach,expect,it,vi} from 'vitest'
 import request from 'supertest'
 import {once} from 'node:events'
@@ -60,4 +61,62 @@ it('autentica REST e WebSocket e envia tick real',async()=>{
     socket.terminate()
     server.shutdown()
   }
+})
+
+it('registra apenas a escolha inicial autorizada e mantém o herói protegido no login',async()=>{
+  const server=api(db,randomUUID())
+  const http=request(server)
+  const creds={email:'start@example.org',password:randomUUID()}
+  try{
+    await http.post('/api/register').send({...creds,starterId:90}).expect(400)
+    const {body}=await http.post('/api/register').send({...creds,starterId:42,shiny:true,score:10,p:5}).expect(200)
+    expect(body.heroes).toHaveLength(1)
+    const [hero]=body.heroes
+    expect(hero).toMatchObject({position:0,locked:1,data:{species:42,shiny:false,p:2,recruit:true}})
+    expect(body.state.auto).toBe(true)
+    expect(()=>play(db,hero.user,{type:'lock',id:hero.id,version:hero.version,locked:false})).toThrow()
+    const login=await http.post('/api/login').send({...creds,starterId:43}).expect(200)
+    expect(login.body.heroes.map((h:{id:number})=>h.id)).toEqual([hero.id])
+    expect(login.body.heroes[0].data.species).toBe(42)
+  }finally{server.shutdown()}
+},20000)
+
+it('migra seis posições para cinco sem perder a coleção nem deixar o único sobrevivente na reserva',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'team-limit-'))
+  const path=join(dir,'old.sqlite')
+  const old=openDB(path)
+  try{
+    old.exec(`DROP TRIGGER team_update; DROP TRIGGER team_insert;
+      PRAGMA ignore_check_constraints=ON;
+      INSERT INTO users(email,hash,last_ms) VALUES('one','hash',0),('two','hash',0);`)
+    for(let slot=0;slot<6;slot++)for(const user of [1,2]){
+      old.prepare('INSERT INTO heroes(user,data,hp,position) VALUES(?,?,?,?)')
+        .run(user,JSON.stringify({species:slot}),user===1||slot===5?100:0,slot)
+    }
+    old.close()
+    const migrated=openDB(path)
+    try{
+      const team=migrated.prepare("SELECT json_extract(data,'$.species') FROM heroes WHERE user=? AND position IS NOT NULL ORDER BY position").pluck()
+      expect(team.all(1)).toEqual([0,1,2,3,4])
+      expect(team.all(2)).toEqual([0,1,2,3,5])
+      expect(migrated.prepare('SELECT count(*) FROM heroes WHERE position IS NULL').pluck().get()).toBe(2)
+      expect(()=>migrated.exec('UPDATE heroes SET position=5 WHERE position IS NULL')).toThrow()
+    }finally{migrated.close()}
+  }finally{
+    if(old.open)old.close()
+    rmSync(dir,{recursive:true,force:true})
+  }
+})
+
+it('sorteia os pilares dentro da faixa inicial e calcula a nota real',()=>{
+  const values=new Set<number>()
+  for(const id of c.starterChoices)for(let i=0;i<16;i++){
+    const h=initialHero(id,n=>i%n)
+    expect(h).toMatchObject({rarity:2,p:2,shiny:false,score:(220+i)/100})
+    expect(score(h)).toBe(h.score)
+    expect(h.ivs).toHaveLength(4)
+    expect(h.ivs.every(v=>v>=0&&v<=31)).toBe(true)
+    values.add(h.purity)
+  }
+  expect(values.size).toBeGreaterThan(1)
 })
