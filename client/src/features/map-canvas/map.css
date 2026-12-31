@@ -1,0 +1,38 @@
+.fieldmap,.altar.panel{background:radial-gradient(ellipse at top,#273849,#10151e 65%);border:1px solid #a2804e;box-shadow:inset 0 0 0 3px #0a0c12,0 10px 24px #0006;border-radius:8px}
+.fieldmap{padding:14px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.fieldmap canvas{width:100%;image-rendering:pixelated;cursor:crosshair;border:1px solid #806c47}
+.fieldmap .row,.tactics .stack{gap:8px}
+.tactics,.soulGrid,.runes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.tactics section{padding:12px;background:#090f18;border-top:2px solid #aa5350}
+.tactics section+section{border-color:#559cd6}
+.tactics select,.tactics button{padding:7px}
+.tactics b,.pure,.blessing,.q6{color:#ffdb86}
+.blessing{position:sticky;top:0;text-align:center;display:block;background:#312418;z-index:6}
+.soulGrid canvas,.runes canvas,.pillars canvas{image-rendering:pixelated;max-width:32%}
+.pillars{display:grid;gap:7px;font-size:14px}
+.pillars strong{margin-top:6px;color:#efe4cb}
+.pillars .pure{color:#ffe082}
+.pillars progress{width:38%;accent-color:#64bba7;margin-left:auto}
+.medal,.titan,.runes button{border:2px double #dfb267;color:#ffe599;background:radial-gradient(#4c392a,#13131e);border-radius:50%;padding:8px;text-align:center;font:bold 19px var(--serif)}
+.titan{display:inline-block;padding:3px}
+.titan,.astral{animation:shine 1.8s infinite alternate}
+@keyframes shine{to{filter:drop-shadow(0 0 6px #ffe190)}}
+.purity{display:flex;background:linear-gradient(90deg,#787687,#62a981,#5799ee,#9c75e1,#f69350,#ffdf75);position:relative;height:10px}
+.purity span{border-right:2px solid #111}
+.purity i{position:absolute;top:-3px;height:16px;width:3px;background:white;box-shadow:0 0 3px black}
+.soulFilters input{width:90px}
+.runes{grid-template-columns:repeat(5,minmax(0,1fr));padding:4%}
+.runes button{aspect-ratio:1;padding:0;min-width:0}
+.runes canvas{max-width:90%}
+@media(max-width:550px){.fieldmap{padding:8px}.fieldmap button{padding:7px}.runes{gap:5px}.pillars .line{gap:5px}}
+
+.inspect{cursor:help;color:#ecc57b;text-decoration:underline dotted}
+.inspect [role=tooltip]{display:none;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:#111823;color:#e5ded5;border:1px solid #ac854f;box-shadow:0 12px 60px #000b;z-index:7;width:min(340px,94vw);padding:16px;pointer-events:none}
+.inspect:is(:hover,:focus) [role=tooltip]{display:block}
+.fieldmap .pillars canvas{border:0}
+.loot[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
+.avatar canvas{width:100%;height:auto;image-rendering:pixelated}
+.tactics .check{display:flex;align-items:center;gap:6px}
+.fieldmap .check input{width:16px;height:16px;margin:0}
+.fieldmap .check{display:flex;align-items:center;gap:6px}
+.fieldmap .pillars canvas{width:auto;max-width:32%}

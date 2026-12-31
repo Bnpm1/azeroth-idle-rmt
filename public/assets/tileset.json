@@ -1,0 +1,449 @@
+{
+  "image": "tileset.png",
+  "directory": "../sprites/portraits/",
+  "tileSize": 48,
+  "columns": 7,
+  "rows": 7,
+  "tiles": [
+    {
+      "original": "akama.png",
+      "id": 67,
+      "file": "67.png",
+      "index": 0,
+      "row": 0,
+      "column": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "original": "alexsztrasza.png",
+      "id": 89,
+      "file": "89.png",
+      "index": 1,
+      "row": 0,
+      "column": 1,
+      "x": 48,
+      "y": 0
+    },
+    {
+      "original": "alleria.png",
+      "id": 68,
+      "file": "68.png",
+      "index": 2,
+      "row": 0,
+      "column": 2,
+      "x": 96,
+      "y": 0
+    },
+    {
+      "original": "anduin.png",
+      "id": 73,
+      "file": "73.png",
+      "index": 3,
+      "row": 0,
+      "column": 3,
+      "x": 144,
+      "y": 0
+    },
+    {
+      "original": "anubarak.png",
+      "id": 66,
+      "file": "66.png",
+      "index": 4,
+      "row": 0,
+      "column": 4,
+      "x": 192,
+      "y": 0
+    },
+    {
+      "original": "archimonde.png",
+      "id": 83,
+      "file": "83.png",
+      "index": 5,
+      "row": 0,
+      "column": 5,
+      "x": 240,
+      "y": 0
+    },
+    {
+      "original": "asa_da_morte.png",
+      "id": 88,
+      "file": "88.png",
+      "index": 6,
+      "row": 0,
+      "column": 6,
+      "x": 288,
+      "y": 0
+    },
+    {
+      "original": "cairne.png",
+      "id": 63,
+      "file": "63.png",
+      "index": 7,
+      "row": 1,
+      "column": 0,
+      "x": 0,
+      "y": 48
+    },
+    {
+      "original": "chen.png",
+      "id": 46,
+      "file": "46.png",
+      "index": 8,
+      "row": 1,
+      "column": 1,
+      "x": 48,
+      "y": 48
+    },
+    {
+      "original": "edwin_vancleef.png",
+      "id": 40,
+      "file": "40.png",
+      "index": 9,
+      "row": 1,
+      "column": 2,
+      "x": 96,
+      "y": 48
+    },
+    {
+      "original": "garona.png",
+      "id": 42,
+      "file": "42.png",
+      "index": 10,
+      "row": 1,
+      "column": 3,
+      "x": 144,
+      "y": 48
+    },
+    {
+      "original": "gazlowe.png",
+      "id": 47,
+      "file": "47.png",
+      "index": 11,
+      "row": 1,
+      "column": 4,
+      "x": 192,
+      "y": 48
+    },
+    {
+      "original": "greymane.png",
+      "id": 56,
+      "file": "56.png",
+      "index": 12,
+      "row": 1,
+      "column": 5,
+      "x": 240,
+      "y": 48
+    },
+    {
+      "original": "grommash.png",
+      "id": 70,
+      "file": "70.png",
+      "index": 13,
+      "row": 1,
+      "column": 6,
+      "x": 288,
+      "y": 48
+    },
+    {
+      "original": "guldan.png",
+      "id": 86,
+      "file": "86.png",
+      "index": 14,
+      "row": 2,
+      "column": 0,
+      "x": 0,
+      "y": 96
+    },
+    {
+      "original": "hogger.png",
+      "id": 38,
+      "file": "38.png",
+      "index": 15,
+      "row": 2,
+      "column": 1,
+      "x": 48,
+      "y": 96
+    },
+    {
+      "original": "illidan.png",
+      "id": 85,
+      "file": "85.png",
+      "index": 16,
+      "row": 2,
+      "column": 2,
+      "x": 96,
+      "y": 96
+    },
+    {
+      "original": "jaina.png",
+      "id": 77,
+      "file": "77.png",
+      "index": 17,
+      "row": 2,
+      "column": 3,
+      "x": 144,
+      "y": 96
+    },
+    {
+      "original": "kaelthas.png",
+      "id": 62,
+      "file": "62.png",
+      "index": 18,
+      "row": 2,
+      "column": 4,
+      "x": 192,
+      "y": 96
+    },
+    {
+      "original": "kelthuzad.png",
+      "id": 81,
+      "file": "81.png",
+      "index": 19,
+      "row": 2,
+      "column": 5,
+      "x": 240,
+      "y": 96
+    },
+    {
+      "original": "khadgar.png",
+      "id": 78,
+      "file": "78.png",
+      "index": 20,
+      "row": 2,
+      "column": 6,
+      "x": 288,
+      "y": 96
+    },
+    {
+      "original": "kiljaeden.png",
+      "id": 84,
+      "file": "84.png",
+      "index": 21,
+      "row": 3,
+      "column": 0,
+      "x": 0,
+      "y": 144
+    },
+    {
+      "original": "liadrin.png",
+      "id": 54,
+      "file": "54.png",
+      "index": 22,
+      "row": 3,
+      "column": 1,
+      "x": 48,
+      "y": 144
+    },
+    {
+      "original": "lich_rei.png",
+      "id": 80,
+      "file": "80.png",
+      "index": 23,
+      "row": 3,
+      "column": 2,
+      "x": 96,
+      "y": 144
+    },
+    {
+      "original": "maiev.png",
+      "id": 65,
+      "file": "65.png",
+      "index": 24,
+      "row": 3,
+      "column": 3,
+      "x": 144,
+      "y": 144
+    },
+    {
+      "original": "malfurion.png",
+      "id": 79,
+      "file": "79.png",
+      "index": 25,
+      "row": 3,
+      "column": 4,
+      "x": 192,
+      "y": 144
+    },
+    {
+      "original": "medivh.png",
+      "id": 87,
+      "file": "87.png",
+      "index": 26,
+      "row": 3,
+      "column": 5,
+      "x": 240,
+      "y": 144
+    },
+    {
+      "original": "mograine.png",
+      "id": 55,
+      "file": "55.png",
+      "index": 27,
+      "row": 3,
+      "column": 6,
+      "x": 288,
+      "y": 144
+    },
+    {
+      "original": "muradin.png",
+      "id": 57,
+      "file": "57.png",
+      "index": 28,
+      "row": 4,
+      "column": 0,
+      "x": 0,
+      "y": 192
+    },
+    {
+      "original": "r_mograine.png",
+      "id": 51,
+      "file": "51.png",
+      "index": 29,
+      "row": 4,
+      "column": 1,
+      "x": 48,
+      "y": 192
+    },
+    {
+      "original": "ragnaros.png",
+      "id": 82,
+      "file": "82.png",
+      "index": 30,
+      "row": 4,
+      "column": 2,
+      "x": 96,
+      "y": 192
+    },
+    {
+      "original": "rexxar.png",
+      "id": 43,
+      "file": "43.png",
+      "index": 31,
+      "row": 4,
+      "column": 3,
+      "x": 144,
+      "y": 192
+    },
+    {
+      "original": "saurfang.png",
+      "id": 59,
+      "file": "59.png",
+      "index": 32,
+      "row": 4,
+      "column": 4,
+      "x": 192,
+      "y": 192
+    },
+    {
+      "original": "sylvanas.png",
+      "id": 74,
+      "file": "74.png",
+      "index": 33,
+      "row": 4,
+      "column": 5,
+      "x": 240,
+      "y": 192
+    },
+    {
+      "original": "thrall.png",
+      "id": 71,
+      "file": "71.png",
+      "index": 34,
+      "row": 4,
+      "column": 6,
+      "x": 288,
+      "y": 192
+    },
+    {
+      "original": "turalyon.png",
+      "id": 69,
+      "file": "69.png",
+      "index": 35,
+      "row": 5,
+      "column": 0,
+      "x": 0,
+      "y": 240
+    },
+    {
+      "original": "tyrande.png",
+      "id": 76,
+      "file": "76.png",
+      "index": 36,
+      "row": 5,
+      "column": 1,
+      "x": 48,
+      "y": 240
+    },
+    {
+      "original": "uther.png",
+      "id": 75,
+      "file": "75.png",
+      "index": 37,
+      "row": 5,
+      "column": 2,
+      "x": 96,
+      "y": 240
+    },
+    {
+      "original": "varian.png",
+      "id": 72,
+      "file": "72.png",
+      "index": 38,
+      "row": 5,
+      "column": 3,
+      "x": 144,
+      "y": 240
+    },
+    {
+      "original": "vashj.png",
+      "id": 61,
+      "file": "61.png",
+      "index": 39,
+      "row": 5,
+      "column": 4,
+      "x": 192,
+      "y": 240
+    },
+    {
+      "original": "voljin.png",
+      "id": 64,
+      "file": "64.png",
+      "index": 40,
+      "row": 5,
+      "column": 5,
+      "x": 240,
+      "y": 240
+    },
+    {
+      "original": "whitemane.png",
+      "id": 50,
+      "file": "50.png",
+      "index": 41,
+      "row": 5,
+      "column": 6,
+      "x": 288,
+      "y": 240
+    },
+    {
+      "original": "yogg_saron.png",
+      "id": 90,
+      "file": "90.png",
+      "index": 42,
+      "row": 6,
+      "column": 0,
+      "x": 0,
+      "y": 288
+    },
+    {
+      "original": "ysera.png",
+      "id": 91,
+      "file": "91.png",
+      "index": 43,
+      "row": 6,
+      "column": 1,
+      "x": 48,
+      "y": 288
+    }
+  ]
+}

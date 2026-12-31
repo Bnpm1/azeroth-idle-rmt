@@ -1,0 +1,42 @@
+{
+  "users": 50,
+  "heroes": 50,
+  "elapsedMs": 5492,
+  "failures": 0,
+  "http": {
+    "n": 250,
+    "medianMs": 72,
+    "p95Ms": 108,
+    "maxMs": 109
+  },
+  "offline": {
+    "n": 8,
+    "medianMs": 160,
+    "p95Ms": 236,
+    "maxMs": 236
+  },
+  "tickInterval": {
+    "n": 200,
+    "medianMs": 972,
+    "p95Ms": 1037,
+    "maxMs": 1037
+  },
+  "minTicks": 5,
+  "metrics": {
+    "requests": 250,
+    "errors": 0,
+    "rejected": 0,
+    "limited": 0,
+    "httpMaxMs": 6,
+    "ticks": 5,
+    "tickMaxMs": 57,
+    "tickOverruns": 0,
+    "wsErrors": 0,
+    "auctionErrors": 0,
+    "webhookErrors": 0,
+    "connections": 50,
+    "authenticated": 50,
+    "uptimeSeconds": 6,
+    "rssBytes": 124182528
+  }
+}

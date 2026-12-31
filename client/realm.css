@@ -1,0 +1,28 @@
+@font-face{font-family:Cinzel;src:url(/fonts/Cinzel.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;src:url(/fonts/AlegreyaSans.ttf);font-display:swap}
+@font-face{font-family:RPG;src:url(/fonts/RPG.woff);font-display:block}
+:root{--serif:Cinzel,Georgia,serif;--line:#574939;--dim:#c6c1b7;--gold:#f6ce83}
+body,button,input,select,.check{font-family:Alegreya,Arial,sans-serif}
+body{font-size:17px}
+.sigil{display:inline-block;font:normal 21px/1 RPG;vertical-align:middle;flex:none}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px;text-shadow:0 2px 4px black}
+.wordmark .sigil{font-size:34px}
+button,input,select{border-radius:3px;font-size:16px}
+.primary{background:linear-gradient(#bc462d,#861c14 50%,#5a0e0a);box-shadow:inset 0 0 0 2px #3c150d,inset 0 0 0 3px #ffcb685e,0 3px 12px #000b;color:#ffebad;border:1px solid #d5a553;text-shadow:0 2px 2px #280604}
+.game{--land:url(/limiar.webp);background:linear-gradient(#070911bb,#090b10f2),var(--land) center/cover fixed}
+.game header{background:#0d0c0bf0;border-color:#976938}
+.game h1,.game h2,.game h3,dialog h2{font-weight:600;text-shadow:0 2px 4px #000}
+aside,.panel,dialog{background:linear-gradient(130deg,#242628f5,#14161af7 65%,#211d19fa)}
+aside,.panel,dialog{border:1px solid #967248;border-radius:4px;box-shadow:inset 0 0 0 2px #0b0908,inset 0 0 0 3px #c6985044,0 6px 20px #0006}
+aside{padding:15px;align-self:start}
+nav .sigil{color:#dcb776}
+nav button{color:#f3e6d2}
+nav button[aria-current=page]{background:linear-gradient(90deg,#75261b,#381816);border-color:#a47841}
+.heroes button:not([aria-pressed=true]){background:#0f1014}
+@media(max-width:600px){
+ .game .wordmark{display:none}
+ .game .wallet{margin:auto}
+ .game h3{font-size:17px}
+ .game h2{font-size:22px}
+ nav button{font-size:13px}
+}

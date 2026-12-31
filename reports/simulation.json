@@ -1,0 +1,520 @@
+{
+  "cfg": {
+    "seed": 42731,
+    "rounds": 2,
+    "step": 60,
+    "maxHours": 6,
+    "soloCandidates": [
+      0.65,
+      0.85,
+      0.95,
+      1,
+      1.05,
+      1.1
+    ],
+    "minCompletion": 0.98,
+    "maxMedianRatio": 1.2
+  },
+  "original": 1.05,
+  "recommended": 1.05,
+  "selected": 1.05,
+  "acceptable": true,
+  "ratio": 1.0754716981132075,
+  "overall": {
+    "runs": 432,
+    "completed": 432,
+    "median": 3360,
+    "p90": 3900,
+    "max": 7560,
+    "meanAttempts": 14.525462962962964,
+    "kills": 571616,
+    "gold": 25062122,
+    "drops": 11444
+  },
+  "validation": {
+    "dps": {
+      "runs": 304,
+      "completed": 304,
+      "median": 3360,
+      "p90": 3960,
+      "max": 7560,
+      "meanAttempts": 14.759868421052632,
+      "kills": 403235,
+      "gold": 17643520,
+      "drops": 8105
+    },
+    "tank": {
+      "runs": 48,
+      "completed": 48,
+      "median": 3180,
+      "p90": 3600,
+      "max": 4140,
+      "meanAttempts": 13.666666666666666,
+      "kills": 63990,
+      "gold": 2854574,
+      "drops": 1250
+    },
+    "healer": {
+      "runs": 80,
+      "completed": 80,
+      "median": 3420,
+      "p90": 3900,
+      "max": 4920,
+      "meanAttempts": 14.15,
+      "kills": 104391,
+      "gold": 4564028,
+      "drops": 2089
+    }
+  },
+  "dps": {
+    "runs": 304,
+    "completed": 304,
+    "median": 3360,
+    "p90": 3900,
+    "max": 5400,
+    "meanAttempts": 14.381578947368421,
+    "kills": 402445,
+    "gold": 17675312,
+    "drops": 8073
+  },
+  "tank": {
+    "runs": 48,
+    "completed": 48,
+    "median": 3240,
+    "p90": 3660,
+    "max": 4740,
+    "meanAttempts": 14.0625,
+    "kills": 64181,
+    "gold": 2852293,
+    "drops": 1256
+  },
+  "healer": {
+    "runs": 80,
+    "completed": 80,
+    "median": 3360,
+    "p90": 3840,
+    "max": 4920,
+    "meanAttempts": 13.2,
+    "kills": 103082,
+    "gold": 4538704,
+    "drops": 2019
+  },
+  "candidates": [
+    {
+      "multiplier": 1.05,
+      "metrics": {
+        "runs": 80,
+        "completed": 80,
+        "median": 3360,
+        "p90": 3840,
+        "max": 4920,
+        "meanAttempts": 13.2,
+        "kills": 103082,
+        "gold": 4538704,
+        "drops": 2019
+      },
+      "score": 0
+    },
+    {
+      "multiplier": 0.65,
+      "metrics": {
+        "runs": 80,
+        "completed": 80,
+        "median": 7680,
+        "p90": 10080,
+        "max": 11880,
+        "meanAttempts": 72.275,
+        "kills": 161977,
+        "gold": 5193387,
+        "drops": 3246
+      },
+      "score": 0.8266785731844679
+    },
+    {
+      "multiplier": 0.85,
+      "metrics": {
+        "runs": 80,
+        "completed": 80,
+        "median": 4380,
+        "p90": 5160,
+        "max": 8460,
+        "meanAttempts": 26.2,
+        "kills": 115357,
+        "gold": 4548144,
+        "drops": 2314
+      },
+      "score": 0.2651077504132419
+    },
+    {
+      "multiplier": 0.95,
+      "metrics": {
+        "runs": 80,
+        "completed": 80,
+        "median": 3840,
+        "p90": 4740,
+        "max": 7680,
+        "meanAttempts": 20.175,
+        "kills": 109600,
+        "gold": 4530979,
+        "drops": 2126
+      },
+      "score": 0.13353139262452257
+    },
+    {
+      "multiplier": 1,
+      "metrics": {
+        "runs": 80,
+        "completed": 80,
+        "median": 3600,
+        "p90": 4320,
+        "max": 4860,
+        "meanAttempts": 16.5125,
+        "kills": 106679,
+        "gold": 4553740,
+        "drops": 2150
+      },
+      "score": 0.06899287148695142
+    },
+    {
+      "multiplier": 1.1,
+      "metrics": {
+        "runs": 80,
+        "completed": 80,
+        "median": 3300,
+        "p90": 3540,
+        "max": 3840,
+        "meanAttempts": 12,
+        "kills": 102287,
+        "gold": 4564048,
+        "drops": 2010
+      },
+      "score": 0.018018505502678365
+    }
+  ],
+  "profiles": [
+    {
+      "name": "Guerreiro / Armas",
+      "runs": 16,
+      "completed": 16,
+      "median": 3180,
+      "p90": 3600,
+      "max": 3840,
+      "meanAttempts": 12.6875,
+      "kills": 21029,
+      "gold": 946568,
+      "drops": 426
+    },
+    {
+      "name": "Guerreiro / Fúria",
+      "runs": 16,
+      "completed": 16,
+      "median": 3120,
+      "p90": 3720,
+      "max": 3720,
+      "meanAttempts": 12.5625,
+      "kills": 20779,
+      "gold": 932641,
+      "drops": 422
+    },
+    {
+      "name": "Guerreiro / Proteção",
+      "runs": 16,
+      "completed": 16,
+      "median": 3120,
+      "p90": 3660,
+      "max": 3840,
+      "meanAttempts": 13.375,
+      "kills": 21292,
+      "gold": 953150,
+      "drops": 428
+    },
+    {
+      "name": "Paladino / Sagrado",
+      "runs": 16,
+      "completed": 16,
+      "median": 3420,
+      "p90": 3660,
+      "max": 4920,
+      "meanAttempts": 14.375,
+      "kills": 21106,
+      "gold": 924787,
+      "drops": 432
+    },
+    {
+      "name": "Paladino / Proteção",
+      "runs": 16,
+      "completed": 16,
+      "median": 3240,
+      "p90": 3480,
+      "max": 3720,
+      "meanAttempts": 13.625,
+      "kills": 21288,
+      "gold": 949244,
+      "drops": 397
+    },
+    {
+      "name": "Paladino / Retribuição",
+      "runs": 16,
+      "completed": 16,
+      "median": 3060,
+      "p90": 3480,
+      "max": 3540,
+      "meanAttempts": 12.25,
+      "kills": 20961,
+      "gold": 951224,
+      "drops": 432
+    },
+    {
+      "name": "Caçador / Domínio das Feras",
+      "runs": 16,
+      "completed": 16,
+      "median": 3240,
+      "p90": 3780,
+      "max": 3840,
+      "meanAttempts": 13.3125,
+      "kills": 21124,
+      "gold": 942881,
+      "drops": 372
+    },
+    {
+      "name": "Caçador / Precisão",
+      "runs": 16,
+      "completed": 16,
+      "median": 3060,
+      "p90": 3600,
+      "max": 5280,
+      "meanAttempts": 14.5625,
+      "kills": 21525,
+      "gold": 954129,
+      "drops": 415
+    },
+    {
+      "name": "Caçador / Sobrevivência",
+      "runs": 16,
+      "completed": 16,
+      "median": 3060,
+      "p90": 3840,
+      "max": 4320,
+      "meanAttempts": 13.125,
+      "kills": 20993,
+      "gold": 937090,
+      "drops": 410
+    },
+    {
+      "name": "Ladino / Assassinato",
+      "runs": 16,
+      "completed": 16,
+      "median": 3000,
+      "p90": 3240,
+      "max": 3300,
+      "meanAttempts": 11.5625,
+      "kills": 20765,
+      "gold": 945471,
+      "drops": 431
+    },
+    {
+      "name": "Ladino / Combate",
+      "runs": 16,
+      "completed": 16,
+      "median": 3120,
+      "p90": 3900,
+      "max": 3960,
+      "meanAttempts": 13.25,
+      "kills": 21239,
+      "gold": 947824,
+      "drops": 443
+    },
+    {
+      "name": "Ladino / Subterfúgio",
+      "runs": 16,
+      "completed": 16,
+      "median": 3180,
+      "p90": 3300,
+      "max": 3360,
+      "meanAttempts": 11.9375,
+      "kills": 20983,
+      "gold": 949163,
+      "drops": 425
+    },
+    {
+      "name": "Sacerdote / Disciplina",
+      "runs": 16,
+      "completed": 16,
+      "median": 3360,
+      "p90": 4020,
+      "max": 4200,
+      "meanAttempts": 13.5,
+      "kills": 20712,
+      "gold": 908881,
+      "drops": 404
+    },
+    {
+      "name": "Sacerdote / Sagrado",
+      "runs": 16,
+      "completed": 16,
+      "median": 3300,
+      "p90": 3960,
+      "max": 4380,
+      "meanAttempts": 13.4375,
+      "kills": 20708,
+      "gold": 911672,
+      "drops": 415
+    },
+    {
+      "name": "Sacerdote / Sombra",
+      "runs": 16,
+      "completed": 16,
+      "median": 3660,
+      "p90": 5520,
+      "max": 5880,
+      "meanAttempts": 20.8125,
+      "kills": 22326,
+      "gold": 916064,
+      "drops": 448
+    },
+    {
+      "name": "Xamã / Elemental",
+      "runs": 16,
+      "completed": 16,
+      "median": 3420,
+      "p90": 4140,
+      "max": 5220,
+      "meanAttempts": 16.125,
+      "kills": 21251,
+      "gold": 907383,
+      "drops": 447
+    },
+    {
+      "name": "Xamã / Aperfeiçoamento",
+      "runs": 16,
+      "completed": 16,
+      "median": 3180,
+      "p90": 3480,
+      "max": 3660,
+      "meanAttempts": 12.6875,
+      "kills": 20893,
+      "gold": 939978,
+      "drops": 423
+    },
+    {
+      "name": "Xamã / Restauração",
+      "runs": 16,
+      "completed": 16,
+      "median": 3540,
+      "p90": 4380,
+      "max": 4740,
+      "meanAttempts": 16.1875,
+      "kills": 21239,
+      "gold": 912033,
+      "drops": 418
+    },
+    {
+      "name": "Mago / Arcano",
+      "runs": 16,
+      "completed": 16,
+      "median": 3480,
+      "p90": 4080,
+      "max": 4980,
+      "meanAttempts": 15.875,
+      "kills": 21194,
+      "gold": 908567,
+      "drops": 445
+    },
+    {
+      "name": "Mago / Fogo",
+      "runs": 16,
+      "completed": 16,
+      "median": 3600,
+      "p90": 4440,
+      "max": 4440,
+      "meanAttempts": 15.9375,
+      "kills": 21287,
+      "gold": 914610,
+      "drops": 422
+    },
+    {
+      "name": "Mago / Gelo",
+      "runs": 16,
+      "completed": 16,
+      "median": 3660,
+      "p90": 4020,
+      "max": 4140,
+      "meanAttempts": 14.4375,
+      "kills": 20704,
+      "gold": 895386,
+      "drops": 412
+    },
+    {
+      "name": "Bruxo / Suplício",
+      "runs": 16,
+      "completed": 16,
+      "median": 3540,
+      "p90": 4320,
+      "max": 7560,
+      "meanAttempts": 19.125,
+      "kills": 21936,
+      "gold": 914263,
+      "drops": 436
+    },
+    {
+      "name": "Bruxo / Demonologia",
+      "runs": 16,
+      "completed": 16,
+      "median": 3540,
+      "p90": 4320,
+      "max": 4620,
+      "meanAttempts": 16.875,
+      "kills": 21496,
+      "gold": 919285,
+      "drops": 443
+    },
+    {
+      "name": "Bruxo / Destruição",
+      "runs": 16,
+      "completed": 16,
+      "median": 3660,
+      "p90": 4260,
+      "max": 4680,
+      "meanAttempts": 16.6875,
+      "kills": 21307,
+      "gold": 904952,
+      "drops": 400
+    },
+    {
+      "name": "Druida / Equilíbrio",
+      "runs": 16,
+      "completed": 16,
+      "median": 3540,
+      "p90": 4440,
+      "max": 4800,
+      "meanAttempts": 16.625,
+      "kills": 21443,
+      "gold": 916041,
+      "drops": 453
+    },
+    {
+      "name": "Druida / Feral",
+      "runs": 16,
+      "completed": 16,
+      "median": 3180,
+      "p90": 3600,
+      "max": 4140,
+      "meanAttempts": 14,
+      "kills": 21410,
+      "gold": 952180,
+      "drops": 425
+    },
+    {
+      "name": "Druida / Restauração",
+      "runs": 16,
+      "completed": 16,
+      "median": 3360,
+      "p90": 3720,
+      "max": 3720,
+      "meanAttempts": 13.25,
+      "kills": 20626,
+      "gold": 906655,
+      "drops": 420
+    }
+  ]
+}
