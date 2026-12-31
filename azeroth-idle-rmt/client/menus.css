@@ -1,0 +1,296 @@
+/* Navegação do reino e hierarquia comum às páginas */
+:root{--bronze:#ab7c40;--slate:#172337;--lapis:#243956;--ivory:#ffe5ac}
+html{scroll-padding-block:10px 52px}
+.game header{background:linear-gradient(#263750,#101928 85%,#0b1220);box-shadow:0 2px #382621,0 5px 14px #04081499}
+.game .page{min-height:68px;padding:8px 16px;border-block:1px solid #83633d;background:linear-gradient(100deg,#354867aa,#182237c9 55%,#0c1221bb),repeating-linear-gradient(135deg,#334261 0 2px,transparent 2px 6px);box-shadow:inset 0 2px #091021,inset 0 -2px #0b1322}
+.game .page h1{font-size:28px;line-height:1.12}
+.crest{flex:none;display:grid;place-items:center;width:46px;height:46px;margin:2px 8px 2px 0;background:radial-gradient(#445878,#111c30);border:2px solid var(--bronze);box-shadow:inset 0 0 0 2px #0e1420,0 0 0 2px #090f1a}
+.crest .sigil{transform:scale(2)}
+.routes nav{display:grid;gap:9px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid #897146}
+.navGroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.navGroup small{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:#edc987;font:700 12px Alegreya;letter-spacing:.18em;text-transform:uppercase}
+.navGroup small:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#b28c56,transparent)}
+.navGroup button{padding:5px 2px;font-size:15px;gap:4px}
+.navGroup button:nth-child(4){grid-column:1/-1}
+.dock{display:none}
+.allRoutes{display:grid;gap:14px}
+.game :is(.vault,.controls,.sanctuary,.profile),.administration .panel{background:radial-gradient(ellipse at 0% 0%,#324b69aa,transparent 70%),linear-gradient(#18263c,#0d1728);box-shadow:inset 0 0 0 2px #524530,0 5px #040912}
+.game .sanctuary{background:radial-gradient(ellipse at 50% 290px,#482c6655,transparent 380px),linear-gradient(#181d38,#0e1426)}
+.game .sanctuary h2,.game .vault h2{color:var(--ivory)}
+.ritualInfo,.perks,.vault .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;text-align:center;background:#605342;border:1px solid #7f6645}
+.ritualInfo b,.perks span,.vault .metrics b{padding:10px 6px;background:var(--slate);overflow-wrap:anywhere}
+.perks{margin:18px 0;grid-template-columns:1.6fr 1fr 1fr}
+.perks span:nth-child(3n){color:#ffda8d;background:#362933}
+.perks span:nth-child(3n+1){text-align:left}
+.perks span:nth-child(-n+3){font:600 16px Runas;color:#ffe6b8;background:#0e1524}
+.game .vault .metrics b{font-size:17px}
+.game .vault .metrics b:nth-child(2){color:#89e4ff}
+.game .vault .metrics b:last-child{color:#a8ebaa}
+.mapTools,.collectionPage>.line:first-child{padding:8px 12px;background:#16253c;border:1px solid #485a73;box-shadow:inset 3px 0 var(--bronze)}
+.game .boxGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffdb89,inset 0 0 25px #edac3f55}
+.game .boxGrid button small{font:600 14px Runas}
+.game .boxGrid button b{font:600 16px Runas}
+.profile{scroll-margin-top:8px}
+.game .filters summary{cursor:pointer;color:var(--ivory);padding:5px 0}
+.game .switches button{min-width:105px;font-size:16px;font-weight:bold}
+.game .controls,.shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(306px,100%),1fr));gap:14px}
+.game .controls .row,.game .controls select{width:100%;margin:8px 0}
+.controls label small{font:15px Alegreya;text-transform:none;letter-spacing:0}
+.game .supplyItem{display:grid;gap:12px;background:radial-gradient(ellipse at left,#273956,#121b2a);box-shadow:0 3px #040815,inset 0 0 0 2px #0d1527}
+.supplyItem h3{font-size:18px}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.track .tier{display:flex;flex-direction:column;padding:5px;gap:8px}
+.track .tier b{white-space:nowrap;font-size:17px}
+.track .tier button{flex:1;width:100%;font-size:15px;flex-direction:column;gap:4px;min-height:106px}
+.track .tier button span{font:600 14px Runas}
+.game .economy>.line:first-child{padding-inline:8px}
+.game .economy .link{margin:0}
+.game dialog{overflow-wrap:anywhere}
+dialog .icon,.game header .icon,.ticker .audio,.ticker select{min-width:40px;min-height:40px}
+dialog .line:first-child h2{font-size:23px;flex:1}
+@media(min-width:901px) and (max-height:1000px), (min-width:901px) and (max-width:1255px){
+ .game .hunt{display:grid;grid-template-columns:minmax(504px,1.7fr) minmax(184px,1fr);align-items:start;gap:10px}
+ .hunt>*{grid-column:1/-1}
+ .game .hunt .arena{grid-column:1;grid-row:1/4;width:100%}
+ .game .hunt .rates,.game .hunt .goal,.game .hunt .supplies{display:grid;grid-column:2;padding:10px;gap:8px}
+ .game .hunt .rates{grid-template-columns:1fr 1fr}
+ .game .hunt .rates>div{border:0}
+ .game .hunt .supplies{grid-template-columns:1fr}
+ .game .hunt .supplies>button{width:100%}
+ .game .hunt .goal{font-size:16px}
+}
+@media(max-width:900px){
+ html{scroll-padding-bottom:110px}
+ .game{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+ .routes nav,.game aside:not(.inBattle)>.heroes,.game aside>.line{display:none}
+ .game aside:not(.inBattle){padding:0;border:none;box-shadow:none}
+ .dock{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#080e19;padding:3px 3px calc(3px + env(safe-area-inset-bottom));z-index:7}
+ .dock button{min-height:52px;flex-direction:column;gap:3px;padding:3px 1px;font:600 15px Alegreya}
+ .game footer{bottom:calc(58px + env(safe-area-inset-bottom))}
+ .game .page{min-height:54px;padding:6px 9px}
+ .game .page h1{font-size:22px}
+ .game .page .eyebrow{letter-spacing:.08em;font-size:12px}
+ .game .page>.row{gap:5px}
+ .game .page .crest{width:30px;height:30px}
+ .crest .sigil{transform:none}
+ .game .heroes{margin:0}
+ .game .hunt{gap:8px}
+ .game .hunt .supplies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px;gap:6px;font-size:14px}
+ .game .hunt .supplies>button{grid-column:1/-1;padding:4px;min-height:40px}
+ .game .hunt .supplies>small{font-size:13px}
+ .game .hunt .goal{padding:5px;gap:3px}
+ .game .hunt .rates{gap:3px;padding:5px 0}
+ .game .hunt .rates small{font-size:13px}
+ .game .hunt .rates b{font-size:15px}
+ .game .ticker{padding:3px}
+ .game .ticker .audio,.game .ticker select,.allRoutes button,.game .switches button{min-height:44px}
+ .game .controls .row{gap:5px}
+ .game .controls button{padding-inline:6px;flex:auto}
+ .ritualInfo b,.perks span,.game .vault .metrics b{font-size:14px;padding:8px 4px}
+ .game .boxWindow{height:224px}
+ .game .pharmacy .switches button{font-size:15px}
+}
+@media(max-width:700px){
+ .track{grid-template-columns:1fr;gap:5px}
+ .track .tier{display:grid;grid-template-columns:44px 1fr 1fr;gap:4px}
+ .track .tier button{min-height:70px;padding:4px}
+ .track .tier b{white-space:normal;font-size:15px}
+ .game .economy .line button{font-size:14px;padding:6px}
+ .game .economy .line.wrap{gap:5px}
+ .game .economy .panel{padding:10px}
+ .game .economy .line.wrap>button{flex:1}
+ .game .panel h2{font-size:22px}
+ .game .vault .metrics{grid-template-columns:1fr;text-align:left}
+ .game .page .travel{padding:4px 6px}
+ .game .page[data-page=Combate]>.row:last-child{flex-direction:column}
+}
+.game .page{position:relative;isolation:isolate;overflow:hidden}
+.page .connected{padding:3px 6px;background:#091323cd}
+.navGroup button[aria-current]{box-shadow:inset 3px 0 #ffcb69,inset 0 2px #dd6342,0 2px #080c18}
+.game aside{max-height:calc(100svh - 50px)}
+.entry{padding:12px 15px;background:#152236;border:1px solid #394966;box-shadow:inset 3px 0 #9f7846}
+.entry span{color:#ffdb92;font-variant-numeric:tabular-nums;text-align:right}
+.teamLink{margin:12px auto 0}
+.astralLoot{box-shadow:0 0 14px #83fff7,inset 0 0 16px #417a8d}
+.game .season .meter{margin-block:7px}
+.game .season p{margin:3px 0}
+.track .tier button span{display:block}
+@media(min-width:1024px){
+ .game .season{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px;align-items:center}
+ .season h2{grid-column:1}
+ .season>button{grid-column:2;grid-row:1;justify-self:end}
+ .season>.mission{grid-row:2}
+ .season>small{grid-column:2;grid-row:4}
+ .season>.meter{grid-column:1;grid-row:4}
+}
+@media(min-width:1256px) and (min-height:1001px) and (max-height:1130px){
+ .game .hunt{gap:6px}
+ .game .hunt .arena .battleHeads{min-height:56px;padding-block:3px}
+ .game .hunt .supplies{padding-block:5px}
+ .game .hunt .goal{padding-block:4px}
+ .game .hunt .rates{padding-block:4px}
+ .game .layout{padding-top:5px}
+ .game header>.line{padding-block:4px}
+}
+@media(max-width:900px){
+ .toast{bottom:calc(98px + env(safe-area-inset-bottom))}
+ .game .page>.row:first-of-type,.game .page .row{flex-direction:row}
+ .game .page[data-page=Combate]>.row:last-child{flex-direction:column;gap:1px}
+ .game .page .eyebrow{display:block}
+ .game .page .connected{font-size:12px}
+ .game .page h1{font-size:20px}
+ .game .hunt .supplies>button{grid-column:auto}
+ .game .hunt .supplies>button:last-child:nth-child(3){grid-column:1/-1}
+ .game header>.line{padding-block:2px}
+ .game .inBattle{border:none;padding:0}
+ .game .inBattle .heroes{padding:0}
+ .game .inBattle .heroes button{padding:2px 6px}
+ .game .hunt .arena .battleHeads{min-height:50px}
+ .game .hunt .rates>div{line-height:1.1}
+ .game .hunt .rates b{display:block}
+ .game .hunt .rates{padding-block:4px}
+ .game .hunt .goal{line-height:1.1}
+ .game .hunt .supplies .meter{margin:2px 0}
+ .game .hunt .supplies{line-height:1.15}
+ .game .hunt .supplies>div{overflow-wrap:anywhere}
+ .game .hunt .supplies b{white-space:nowrap}
+
+ .game .hunt{gap:5px}
+}
+@media(max-width:900px) and (max-height:800px){
+ .game .inBattle>.heroes{display:none}
+ .game .hunt .rates{grid-row:1}
+ .game .hunt{display:grid;grid-template-columns:minmax(0,1fr)}
+ .game .hunt .arena{grid-row:2}
+ .game .hunt .goal{grid-row:4}
+}
+@media(max-width:370px){
+ .game .switches button{min-width:85px;padding-inline:3px}
+ .game .page .crest{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .game main .page{animation:unveil .28s steps(6)}
+ .gateway .trio:has(.runeGate){animation:unveil .42s steps(7)}
+ @keyframes unveil{from{opacity:.4;translate:0 4px}}
+}
+.game .destinations button{height:auto;min-height:80px}
+@media(max-width:760px){
+ .game .destinations button{min-height:92px}
+}
+
+/* The terrain is three 512 × 270 layers. Keep their native pixel grid. */
+.game{--tint:#37577d;--edge:#86c2ea}
+.game[data-section=Alquimia]{--tint:#17463d;--edge:#89edc1}
+.game[data-section=Templo]{--tint:#452f69;--edge:#c69aff}
+.game[data-section=Mapas]{--tint:#21575f;--edge:#9edfe9}
+.game[data-section=Mercado]{--tint:#5c3927;--edge:#ffc381}
+.game[data-section=Carteira]{--tint:#45402c;--edge:#ffe3a8}
+.game[data-section=Passe]{--tint:#632934;--edge:#ffa39a}
+.game[data-section=VIP]{--tint:#502d55;--edge:#ffe095}
+.game .page:not([data-page=Combate]){
+ background:linear-gradient(105deg,var(--tint),#0b1322 95%);
+ border-block-color:var(--edge);min-height:80px
+}
+.panorama{position:absolute;inset:0 0 0 auto;width:min(100%,512px);z-index:-1;
+ background-repeat:no-repeat;background-position:center -618px,center -348px,center -78px;
+ mask-image:linear-gradient(90deg,transparent,#000 43%,#000 76%,transparent);image-rendering:pixelated}
+.game .page .eyebrow{color:var(--edge)}
+.game .page .crest{background:radial-gradient(var(--tint),#080e1b);border-color:var(--edge)}
+.game .routes button[aria-current=page],.game .routes nav button[aria-current=page],
+.game :is(.controls,.switches,.encounters,.destinations) button[aria-pressed=true]{
+ background:linear-gradient(105deg,var(--tint),#101b2a);border-color:var(--edge);
+ box-shadow:inset 3px 0 var(--edge),inset 0 2px #ffffff15;color:#ffefce;text-shadow:1px 2px #0a0c18}
+.game :is(.controls,.profile,.vault,.sanctuary,.rewards,.atlasPage),.game .economy .panel.line{
+ border:1px solid #736146;border-top:2px solid var(--edge);padding:16px;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 50%,#101b2c),#101726 72%);
+ box-shadow:inset 0 0 0 3px #090e1a88,0 3px 0 #060c17}
+.game .stack.economy,.game .economy>.stack,.game .atlasPage{gap:9px}
+.exchange p{margin:0}
+.exchange span{font-size:15px;color:#f1d9b5}
+.game .track .tier button:disabled{opacity:1;color:#c7d8eb}
+.game .track .tier button:last-child{color:#ffdc98;background:linear-gradient(#443030,#241a26)}
+.game .track .tier button:enabled{border-color:#90efbd;color:#baffcc;box-shadow:inset 0 0 16px #43e7ab44}
+.game .profile .soulCard>.row{padding:12px;border-block:1px solid #c5a06788;background:radial-gradient(ellipse at 20% 50%,#305581,#0a1324 75%)}
+.game .profile .grade{display:block;color:#ffe6a7;font:600 17px Runas;margin:6px 0}
+.game .profile .soulCard>.row>div{min-width:0;overflow-wrap:anywhere}
+.game .profile .soulCard>.row>span{flex-shrink:0}
+.game .supplyItem.equipped button[aria-pressed=true]{background:#13372d;color:#acffcb;border-color:#66ae8b;box-shadow:none}
+.relic{width:48px;height:48px;flex:none;filter:drop-shadow(0 3px #070c18)}
+.supplyItem .relic{background:radial-gradient(#405368,#080f1b);outline:1px solid #bb945c}
+.supplies .relic{display:inline-block;vertical-align:middle;width:24px;height:24px}
+.game .hunt .supplies>div:has(b){line-height:1.2}
+.game .hunt .rates>div:nth-child(3) b{color:#89edc1}
+.game .hunt .rates>div:nth-child(4) b{color:#d4aaff}
+.rite{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,42%);gap:16px;align-items:center}
+.shrine{display:grid;place-items:center;min-height:280px;
+ background:radial-gradient(circle,#2d164cee 10%,#190f3f88 50%,#0b1123aa),url(/pixel/zone-22.png) center -540px no-repeat;
+ border-block:1px solid #b18ed7;box-shadow:inset 0 0 30px #06071c}
+.shrine .altar{filter:drop-shadow(0 0 10px #bb71ff66)}
+@media(min-width:1240px) and (max-height:1000px){
+ .game .hunt{grid-template-columns:minmax(664px,2.1fr) minmax(240px,1fr)}
+}
+@media(min-width:901px) and (max-width:1023px){
+ .game .layout{grid-template-columns:170px minmax(0,1fr);gap:8px;padding-inline:5px}
+ .game .navGroup{grid-template-columns:1fr}
+ .game .hunt .rates,.game .hunt .supplies{padding:6px;gap:5px}
+ .game .hunt .rates b{font-size:16px}
+}
+@media(max-width:1000px){
+ .game .wallet em{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:900px){
+ .game .page:not([data-page=Combate]){min-height:62px}
+ .game .panorama{opacity:.65;mask-image:linear-gradient(90deg,transparent 27%,#000 72%,transparent)}
+ .game .page .eyebrow,.game .page h1{text-shadow:1px 2px #030913,0 0 5px #000}
+ .game .hunt .supplies .relic{display:none}
+ .game .profile .soulCard>.row{padding:5px}
+ .game .inBattle .heroes{display:none}
+}
+@media(max-width:700px),(min-width:901px) and (max-width:1000px){
+ .rite{grid-template-columns:1fr}
+ .game .sanctuary,.game .rewards,.game .vault,.game .controls{padding:10px}
+ .shrine{min-height:254px}
+}
+@media(max-width:900px) and (max-height:610px){
+ .game .hunt .arena{grid-row:1}
+ .game .hunt .rates{grid-row:2}
+}
+@media(max-width:900px) and (max-height:610px){
+ .game .page[data-page=Combate] .eyebrow,.game .page[data-page=Combate] .connected{display:none}
+ .game .page[data-page=Combate]{min-height:38px;padding:1px 6px;margin:0 0 3px}
+ .game .hunt .arena .battleHeads{padding-block:2px;min-height:42px}
+ .game .hunt .rates{padding-block:1px}
+ .game .hunt .rates small,.game .hunt .rates b{display:inline;font-size:13px}
+ .game .hunt .rates>div{padding:1px}
+ .game .hunt .rates b{margin-left:4px}
+ .game .hunt .rates small .sigil{display:none}
+}
+
+.game .hunt [role=alert] .link{margin:0;color:#ffce81}
+.administration main>.line:first-child{background:linear-gradient(90deg,#243855,#111b2e);border-block:1px solid #9d7b51;padding:10px 14px}
+.administration main>.grid .panel{border:1px solid #594c3e;border-top:2px solid var(--edge);padding:14px;overflow-wrap:anywhere}
+.administration main>.grid .panel:nth-child(2){border-top-color:#ff9c89}
+.administration main>.grid .panel:nth-child(n+3){border-top-color:#f3c36f}
+
+.wallet .balanceSummary{
+ display:flex;flex:1;align-items:center;justify-content:space-between;gap:inherit;
+ border:0;padding:0;background:none;box-shadow:none;min-height:44px
+}
+.wallet .balanceSummary:hover{background:#ffdf8710}
+.balances{display:grid;grid-template-columns:auto 1fr;gap:12px;font-variant-numeric:tabular-nums}
+.balances dd{margin:0;text-align:right;overflow-wrap:anywhere;color:var(--gold)}
+.game .hunt .rates>div:first-child b{color:#ffe097}
+.game .hunt .rates>div:nth-child(3) b.loss{color:#ff9682;background:#541b25;padding-inline:4px}
+@media(max-width:900px){
+ .game .wallet{gap:8px}
+ .game .wallet .balanceSummary span{white-space:nowrap}
+ .game .page .travel{padding-inline:9px}
+ .game .hunt .ticker select{width:110px;padding-inline:4px}
+ .game .hunt .ticker strong{font-family:Alegreya;font-size:15px}
+}
+@media(max-width:360px){
+ .game .wallet{gap:3px}
+ .game .wallet span{font:600 13px Alegreya;gap:2px}
+ .game .wallet .sigil{width:14px;height:14px}
+}
+.game .page .travel,.game .economy .link,.game header .icon,dialog .icon,.game .hunt .ticker :is(button,select){min-height:44px;min-width:44px}

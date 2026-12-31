@@ -1,0 +1,2327 @@
+{
+  "title": "Azeroth Idle",
+  "commerce": {
+    "pass": "Crônicas de Azeroth",
+    "vip": "Bênção dos Titãs",
+    "title": "Guardião das Crônicas",
+    "lot": "Cofre de ouro"
+  },
+  "starter": "Recruta de Ventobravo",
+  "heroes": [
+    {
+      "id": 0,
+      "name": "Kobold Vermin",
+      "rarity": 0,
+      "portrait": 0,
+      "normalPalette": [
+        "#981b1b",
+        "#eabe8a"
+      ],
+      "shinyPalette": [
+        "#67e4d5",
+        "#c7f5ce"
+      ],
+      "npcId": 6,
+      "nameEn": "Kobold Vermin"
+    },
+    {
+      "id": 1,
+      "name": "Kobold Worker",
+      "rarity": 0,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b3f98",
+        "#a28aea"
+      ],
+      "shinyPalette": [
+        "#e4b167",
+        "#f5c7cd"
+      ],
+      "npcId": 257,
+      "nameEn": "Kobold Worker"
+    },
+    {
+      "id": 2,
+      "name": "Defias Thug",
+      "rarity": 0,
+      "portrait": 2,
+      "normalPalette": [
+        "#64981b",
+        "#8eea8a"
+      ],
+      "shinyPalette": [
+        "#8c67e4",
+        "#c7daf5"
+      ],
+      "npcId": 38,
+      "nameEn": "Defias Thug"
+    },
+    {
+      "id": 3,
+      "name": "Forest Spider",
+      "rarity": 0,
+      "portrait": 3,
+      "normalPalette": [
+        "#981b88",
+        "#ea8aaa"
+      ],
+      "shinyPalette": [
+        "#67e468",
+        "#e8f5c7"
+      ],
+      "npcId": 30,
+      "nameEn": "Forest Spider"
+    },
+    {
+      "id": 4,
+      "name": "Timber Wolf",
+      "rarity": 0,
+      "portrait": 4,
+      "normalPalette": [
+        "#1b9883",
+        "#8ac6ea"
+      ],
+      "shinyPalette": [
+        "#e4678b",
+        "#f5c7f5"
+      ],
+      "npcId": 358,
+      "nameEn": "Timber Wolf"
+    },
+    {
+      "id": 5,
+      "name": "Mottled Boar",
+      "rarity": 0,
+      "portrait": 5,
+      "normalPalette": [
+        "#985e1b",
+        "#e3ea8a"
+      ],
+      "shinyPalette": [
+        "#67b0e4",
+        "#c7f5e7"
+      ],
+      "npcId": 3098,
+      "nameEn": "Mottled Boar"
+    },
+    {
+      "id": 6,
+      "name": "Scorpid Worker",
+      "rarity": 0,
+      "portrait": 6,
+      "normalPalette": [
+        "#3a1b98",
+        "#d68aea"
+      ],
+      "shinyPalette": [
+        "#d4e467",
+        "#f5dac7"
+      ],
+      "npcId": 3124,
+      "nameEn": "Scorpid Worker"
+    },
+    {
+      "id": 7,
+      "name": "Vile Familiar",
+      "rarity": 0,
+      "portrait": 7,
+      "normalPalette": [
+        "#20981b",
+        "#8aeaba"
+      ],
+      "shinyPalette": [
+        "#d067e4",
+        "#ccc7f5"
+      ],
+      "npcId": 3101,
+      "nameEn": "Vile Familiar"
+    },
+    {
+      "id": 8,
+      "name": "Burning Blade Thug",
+      "rarity": 0,
+      "portrait": 0,
+      "normalPalette": [
+        "#981b45",
+        "#ea9e8a"
+      ],
+      "shinyPalette": [
+        "#67e4ab",
+        "#cff5c7"
+      ],
+      "npcId": 3195,
+      "nameEn": "Burning Blade Thug"
+    },
+    {
+      "id": 9,
+      "name": "Venomtail Scorpid",
+      "rarity": 0,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b6998",
+        "#8a92ea"
+      ],
+      "shinyPalette": [
+        "#e48767",
+        "#f5c7dc"
+      ],
+      "npcId": 3127,
+      "nameEn": "Venomtail Scorpid"
+    },
+    {
+      "id": 10,
+      "name": "Defias Trapper",
+      "rarity": 0,
+      "portrait": 2,
+      "normalPalette": [
+        "#8e981b",
+        "#afea8a"
+      ],
+      "shinyPalette": [
+        "#676ce4",
+        "#c7eaf5"
+      ],
+      "npcId": 504,
+      "nameEn": "Defias Trapper"
+    },
+    {
+      "id": 11,
+      "name": "Defias Smuggler",
+      "rarity": 0,
+      "portrait": 3,
+      "normalPalette": [
+        "#7d1b98",
+        "#ea8acb"
+      ],
+      "shinyPalette": [
+        "#91e467",
+        "#f5f3c7"
+      ],
+      "npcId": 95,
+      "nameEn": "Defias Smuggler"
+    },
+    {
+      "id": 12,
+      "name": "Harvest Watcher",
+      "rarity": 0,
+      "portrait": 4,
+      "normalPalette": [
+        "#1b9859",
+        "#8ae7ea"
+      ],
+      "shinyPalette": [
+        "#e467b5",
+        "#e5c7f5"
+      ],
+      "npcId": 114,
+      "nameEn": "Harvest Watcher"
+    },
+    {
+      "id": 13,
+      "name": "Riverpaw Scout",
+      "rarity": 0,
+      "portrait": 5,
+      "normalPalette": [
+        "#98341b",
+        "#ead28a"
+      ],
+      "shinyPalette": [
+        "#67dae4",
+        "#c7f5d8"
+      ],
+      "npcId": 500,
+      "nameEn": "Riverpaw Scout"
+    },
+    {
+      "id": 14,
+      "name": "Dust Devil",
+      "rarity": 0,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b2698",
+        "#b68aea"
+      ],
+      "shinyPalette": [
+        "#e4ca67",
+        "#f5cac7"
+      ],
+      "npcId": 832,
+      "nameEn": "Dust Devil"
+    },
+    {
+      "id": 15,
+      "name": "Razormane Quilboar",
+      "rarity": 0,
+      "portrait": 7,
+      "normalPalette": [
+        "#4a981b",
+        "#8aea99"
+      ],
+      "shinyPalette": [
+        "#a667e4",
+        "#c7d1f5"
+      ],
+      "npcId": 3111,
+      "nameEn": "Razormane Quilboar"
+    },
+    {
+      "id": 16,
+      "name": "Greater Plainstrider",
+      "rarity": 0,
+      "portrait": 0,
+      "normalPalette": [
+        "#981b6f",
+        "#ea8a97"
+      ],
+      "shinyPalette": [
+        "#67e481",
+        "#def5c7"
+      ],
+      "npcId": 3244,
+      "nameEn": "Greater Plainstrider"
+    },
+    {
+      "id": 17,
+      "name": "Zhevra Runner",
+      "rarity": 0,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b9398",
+        "#8ab3ea"
+      ],
+      "shinyPalette": [
+        "#e46772",
+        "#f5c7ec"
+      ],
+      "npcId": 3242,
+      "nameEn": "Zhevra Runner"
+    },
+    {
+      "id": 18,
+      "name": "Savannah Huntress",
+      "rarity": 0,
+      "portrait": 2,
+      "normalPalette": [
+        "#98781b",
+        "#cfea8a"
+      ],
+      "shinyPalette": [
+        "#6796e4",
+        "#c7f5f1"
+      ],
+      "npcId": 3415,
+      "nameEn": "Savannah Huntress"
+    },
+    {
+      "id": 19,
+      "name": "Kolkar Wrangler",
+      "rarity": 0,
+      "portrait": 3,
+      "normalPalette": [
+        "#531b98",
+        "#ea8aea"
+      ],
+      "shinyPalette": [
+        "#bbe467",
+        "#f5e3c7"
+      ],
+      "npcId": 3272,
+      "nameEn": "Kolkar Wrangler"
+    },
+    {
+      "id": 20,
+      "name": "Riverpaw Runt",
+      "rarity": 1,
+      "portrait": 4,
+      "normalPalette": [
+        "#1b982f",
+        "#8aeacd"
+      ],
+      "shinyPalette": [
+        "#e467df",
+        "#d5c7f5"
+      ],
+      "npcId": 97,
+      "nameEn": "Riverpaw Runt"
+    },
+    {
+      "id": 21,
+      "name": "Defias Cutpurse",
+      "rarity": 1,
+      "portrait": 5,
+      "normalPalette": [
+        "#981b2b",
+        "#eab18a"
+      ],
+      "shinyPalette": [
+        "#67e4c5",
+        "#c7f5c8"
+      ],
+      "npcId": 94,
+      "nameEn": "Defias Cutpurse"
+    },
+    {
+      "id": 22,
+      "name": "Burning Blade Apprentice",
+      "rarity": 1,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b5098",
+        "#958aea"
+      ],
+      "shinyPalette": [
+        "#e4a067",
+        "#f5c7d3"
+      ],
+      "npcId": 3198,
+      "nameEn": "Burning Blade Apprentice"
+    },
+    {
+      "id": 23,
+      "name": "Kul Tiras Sailor",
+      "rarity": 1,
+      "portrait": 7,
+      "normalPalette": [
+        "#74981b",
+        "#9bea8a"
+      ],
+      "shinyPalette": [
+        "#7c67e4",
+        "#c7e0f5"
+      ],
+      "npcId": 3128,
+      "nameEn": "Kul Tiras Sailor"
+    },
+    {
+      "id": 24,
+      "name": "Defias Highwayman",
+      "rarity": 1,
+      "portrait": 0,
+      "normalPalette": [
+        "#971b98",
+        "#ea8ab7"
+      ],
+      "shinyPalette": [
+        "#77e467",
+        "#eef5c7"
+      ],
+      "npcId": 122,
+      "nameEn": "Defias Highwayman"
+    },
+    {
+      "id": 25,
+      "name": "Defias Pirate",
+      "rarity": 1,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b9872",
+        "#8ad3ea"
+      ],
+      "shinyPalette": [
+        "#e4679c",
+        "#efc7f5"
+      ],
+      "npcId": 657,
+      "nameEn": "Defias Pirate"
+    },
+    {
+      "id": 26,
+      "name": "Kolkar Stormer",
+      "rarity": 1,
+      "portrait": 2,
+      "normalPalette": [
+        "#984e1b",
+        "#eae58a"
+      ],
+      "shinyPalette": [
+        "#67c0e4",
+        "#c7f5e1"
+      ],
+      "npcId": 3273,
+      "nameEn": "Kolkar Stormer"
+    },
+    {
+      "id": 27,
+      "name": "Razormane Defender",
+      "rarity": 1,
+      "portrait": 3,
+      "normalPalette": [
+        "#291b98",
+        "#c98aea"
+      ],
+      "shinyPalette": [
+        "#e4e467",
+        "#f5d3c7"
+      ],
+      "npcId": 3266,
+      "nameEn": "Razormane Defender"
+    },
+    {
+      "id": 28,
+      "name": "Bloodscalp Warrior",
+      "rarity": 1,
+      "portrait": 4,
+      "normalPalette": [
+        "#31981b",
+        "#8aeaad"
+      ],
+      "shinyPalette": [
+        "#bf67e4",
+        "#c7c7f5"
+      ],
+      "npcId": 587,
+      "nameEn": "Bloodscalp Warrior"
+    },
+    {
+      "id": 29,
+      "name": "Skullsplitter Warrior",
+      "rarity": 1,
+      "portrait": 5,
+      "normalPalette": [
+        "#981b55",
+        "#ea918a"
+      ],
+      "shinyPalette": [
+        "#67e49b",
+        "#d5f5c7"
+      ],
+      "npcId": 667,
+      "nameEn": "Skullsplitter Warrior"
+    },
+    {
+      "id": 30,
+      "name": "Night Watch Guard",
+      "rarity": 1,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b7a98",
+        "#8a9fea"
+      ],
+      "shinyPalette": [
+        "#e47667",
+        "#f5c7e2"
+      ],
+      "npcId": 10038,
+      "nameEn": "Night Watch Guard"
+    },
+    {
+      "id": 31,
+      "name": "Skeletal Raider",
+      "rarity": 1,
+      "portrait": 7,
+      "normalPalette": [
+        "#98911b",
+        "#bbea8a"
+      ],
+      "shinyPalette": [
+        "#677de4",
+        "#c7f0f5"
+      ],
+      "npcId": 1110,
+      "nameEn": "Skeletal Raider"
+    },
+    {
+      "id": 32,
+      "name": "Wastewander Bandit",
+      "rarity": 1,
+      "portrait": 0,
+      "normalPalette": [
+        "#6d1b98",
+        "#ea8ad7"
+      ],
+      "shinyPalette": [
+        "#a1e467",
+        "#f5edc7"
+      ],
+      "npcId": 5618,
+      "nameEn": "Wastewander Bandit"
+    },
+    {
+      "id": 33,
+      "name": "Southsea Pirate",
+      "rarity": 1,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b9848",
+        "#8aeae1"
+      ],
+      "shinyPalette": [
+        "#e467c6",
+        "#dfc7f5"
+      ],
+      "npcId": 7855,
+      "nameEn": "Southsea Pirate"
+    },
+    {
+      "id": 34,
+      "name": "Dark Iron Taskmaster",
+      "rarity": 1,
+      "portrait": 2,
+      "normalPalette": [
+        "#98241b",
+        "#eac58a"
+      ],
+      "shinyPalette": [
+        "#67e4de",
+        "#c7f5d1"
+      ],
+      "npcId": 5846,
+      "nameEn": "Dark Iron Taskmaster"
+    },
+    {
+      "id": 35,
+      "name": "Dark Iron Slaver",
+      "rarity": 1,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b3698",
+        "#a98aea"
+      ],
+      "shinyPalette": [
+        "#e4ba67",
+        "#f5c7c9"
+      ],
+      "npcId": 5844,
+      "nameEn": "Dark Iron Slaver"
+    },
+    {
+      "id": 36,
+      "name": "Scarlet Monk",
+      "rarity": 1,
+      "portrait": 4,
+      "normalPalette": [
+        "#5b981b",
+        "#8aea8d"
+      ],
+      "shinyPalette": [
+        "#9567e4",
+        "#c7d7f5"
+      ],
+      "npcId": 4540,
+      "nameEn": "Scarlet Monk"
+    },
+    {
+      "id": 37,
+      "name": "Scarlet Chaplain",
+      "rarity": 1,
+      "portrait": 5,
+      "normalPalette": [
+        "#981b7f",
+        "#ea8aa3"
+      ],
+      "shinyPalette": [
+        "#67e471",
+        "#e5f5c7"
+      ],
+      "npcId": 4299,
+      "nameEn": "Scarlet Chaplain"
+    },
+    {
+      "id": 38,
+      "name": "Hogger",
+      "rarity": 2,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b988c",
+        "#8ac0ea"
+      ],
+      "shinyPalette": [
+        "#e46782",
+        "#f5c7f2"
+      ],
+      "sprite": "hogger",
+      "npcId": 448,
+      "nameEn": "Hogger"
+    },
+    {
+      "id": 39,
+      "name": "Burning Blade Fanatic",
+      "rarity": 2,
+      "portrait": 7,
+      "normalPalette": [
+        "#98671b",
+        "#dcea8a"
+      ],
+      "shinyPalette": [
+        "#67a7e4",
+        "#c7f5ea"
+      ],
+      "npcId": 3197,
+      "nameEn": "Burning Blade Fanatic"
+    },
+    {
+      "id": 40,
+      "name": "Edwin VanCleef",
+      "rarity": 2,
+      "portrait": 0,
+      "normalPalette": [
+        "#431b98",
+        "#dd8aea"
+      ],
+      "shinyPalette": [
+        "#cbe467",
+        "#f5ddc7"
+      ],
+      "sprite": "edwin_vancleef",
+      "npcId": 639,
+      "nameEn": "Edwin VanCleef"
+    },
+    {
+      "id": 41,
+      "name": "Kolkar Pack Runner",
+      "rarity": 2,
+      "portrait": 1,
+      "normalPalette": [
+        "#1b981e",
+        "#8aeac1"
+      ],
+      "shinyPalette": [
+        "#d967e4",
+        "#cfc7f5"
+      ],
+      "npcId": 3274,
+      "nameEn": "Kolkar Pack Runner"
+    },
+    {
+      "id": 42,
+      "name": "Garona",
+      "rarity": 2,
+      "portrait": 2,
+      "normalPalette": [
+        "#981b3c",
+        "#eaa58a"
+      ],
+      "shinyPalette": [
+        "#67e4b4",
+        "#cbf5c7"
+      ],
+      "sprite": "garona",
+      "npcId": 6767,
+      "nameEn": "Garona"
+    },
+    {
+      "id": 43,
+      "name": "Rexxar",
+      "rarity": 2,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b6098",
+        "#8a8bea"
+      ],
+      "shinyPalette": [
+        "#e49067",
+        "#f5c7d9"
+      ],
+      "sprite": "rexxar",
+      "npcId": 21984,
+      "nameEn": "Rexxar"
+    },
+    {
+      "id": 44,
+      "name": "Skeletal Horror",
+      "rarity": 2,
+      "portrait": 4,
+      "normalPalette": [
+        "#85981b",
+        "#a8ea8a"
+      ],
+      "shinyPalette": [
+        "#6b67e4",
+        "#c7e7f5"
+      ],
+      "npcId": 202,
+      "nameEn": "Skeletal Horror"
+    },
+    {
+      "id": 45,
+      "name": "Nightbane Dark Runner",
+      "rarity": 2,
+      "portrait": 5,
+      "normalPalette": [
+        "#861b98",
+        "#ea8ac4"
+      ],
+      "shinyPalette": [
+        "#88e467",
+        "#f4f5c7"
+      ],
+      "npcId": 205,
+      "nameEn": "Nightbane Dark Runner"
+    },
+    {
+      "id": 46,
+      "name": "Chen Malte do Trovão",
+      "rarity": 2,
+      "portrait": 6,
+      "normalPalette": [
+        "#15583d",
+        "#c09958"
+      ],
+      "shinyPalette": [
+        "#5a43ad",
+        "#f3ce75"
+      ],
+      "npcId": 56133,
+      "nameEn": "Chen Stormstout",
+      "sprite": "chen",
+      "lightBackdrop": true
+    },
+    {
+      "id": 47,
+      "name": "Gazlowe",
+      "rarity": 2,
+      "portrait": 7,
+      "normalPalette": [
+        "#983d1b",
+        "#ead98a"
+      ],
+      "shinyPalette": [
+        "#67d1e4",
+        "#c7f5db"
+      ],
+      "sprite": "gazlowe",
+      "npcId": 3391,
+      "nameEn": "Gazlowe"
+    },
+    {
+      "id": 48,
+      "name": "Dark Iron Geologist",
+      "rarity": 2,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b1d98",
+        "#bc8aea"
+      ],
+      "shinyPalette": [
+        "#e4d367",
+        "#f5cdc7"
+      ],
+      "npcId": 5839,
+      "nameEn": "Dark Iron Geologist"
+    },
+    {
+      "id": 49,
+      "name": "Dark Iron Steamsmith",
+      "rarity": 2,
+      "portrait": 1,
+      "normalPalette": [
+        "#41981b",
+        "#8aeaa0"
+      ],
+      "shinyPalette": [
+        "#af67e4",
+        "#c7cef5"
+      ],
+      "npcId": 5840,
+      "nameEn": "Dark Iron Steamsmith"
+    },
+    {
+      "id": 50,
+      "name": "Sally Whitemane",
+      "rarity": 2,
+      "portrait": 2,
+      "normalPalette": [
+        "#981b66",
+        "#ea8a90"
+      ],
+      "shinyPalette": [
+        "#67e48a",
+        "#dbf5c7"
+      ],
+      "sprite": "whitemane",
+      "npcId": 20357,
+      "nameEn": "Sally Whitemane"
+    },
+    {
+      "id": 51,
+      "name": "Renault Mograine",
+      "sprite": "r_mograine",
+      "rarity": 2,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b8a98",
+        "#8aacea"
+      ],
+      "shinyPalette": [
+        "#e46769",
+        "#f5c7e9"
+      ],
+      "npcId": 20358,
+      "nameEn": "Renault Mograine"
+    },
+    {
+      "id": 52,
+      "name": "Defias Blackguard",
+      "rarity": 2,
+      "portrait": 4,
+      "normalPalette": [
+        "#98811b",
+        "#c8ea8a"
+      ],
+      "shinyPalette": [
+        "#678de4",
+        "#c7f5f4"
+      ],
+      "npcId": 636,
+      "nameEn": "Defias Blackguard"
+    },
+    {
+      "id": 53,
+      "name": "Scarlet Paladin",
+      "rarity": 2,
+      "portrait": 5,
+      "normalPalette": [
+        "#5c1b98",
+        "#ea8ae4"
+      ],
+      "shinyPalette": [
+        "#b2e467",
+        "#f5e6c7"
+      ],
+      "npcId": 1834,
+      "nameEn": "Scarlet Paladin"
+    },
+    {
+      "id": 54,
+      "name": "Lady Liadrin",
+      "rarity": 3,
+      "portrait": 6,
+      "normalPalette": [
+        "#1b9838",
+        "#8aead4"
+      ],
+      "shinyPalette": [
+        "#e467d6",
+        "#d9c7f5"
+      ],
+      "sprite": "liadrin",
+      "npcId": 17076,
+      "nameEn": "Lady Liadrin"
+    },
+    {
+      "id": 55,
+      "name": "Darion Mograine",
+      "rarity": 3,
+      "portrait": 7,
+      "normalPalette": [
+        "#981b22",
+        "#eab88a"
+      ],
+      "shinyPalette": [
+        "#67e4ce",
+        "#c7f5cb"
+      ],
+      "sprite": "mograine",
+      "npcId": 29228,
+      "nameEn": "Darion Mograine"
+    },
+    {
+      "id": 56,
+      "name": "Genn Greymane",
+      "rarity": 3,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b4798",
+        "#9c8aea"
+      ],
+      "shinyPalette": [
+        "#e4a967",
+        "#f5c7d0"
+      ],
+      "sprite": "greymane",
+      "npcId": 119338,
+      "nameEn": "Genn Greymane"
+    },
+    {
+      "id": 57,
+      "name": "Muradin Barbabronze",
+      "rarity": 3,
+      "portrait": 1,
+      "normalPalette": [
+        "#6b981b",
+        "#94ea8a"
+      ],
+      "shinyPalette": [
+        "#8567e4",
+        "#c7ddf5"
+      ],
+      "sprite": "muradin",
+      "npcId": 36948,
+      "nameEn": "Muradin Bronzebeard"
+    },
+    {
+      "id": 58,
+      "name": "Fireguard Destroyer",
+      "rarity": 3,
+      "portrait": 2,
+      "normalPalette": [
+        "#981b90",
+        "#ea8ab0"
+      ],
+      "shinyPalette": [
+        "#6ee467",
+        "#ebf5c7"
+      ],
+      "npcId": 8911,
+      "nameEn": "Fireguard Destroyer"
+    },
+    {
+      "id": 59,
+      "name": "Varok Saurfang",
+      "rarity": 3,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b987b",
+        "#8accea"
+      ],
+      "shinyPalette": [
+        "#e46793",
+        "#f2c7f5"
+      ],
+      "sprite": "saurfang",
+      "npcId": 14720,
+      "nameEn": "High Overlord Saurfang"
+    },
+    {
+      "id": 60,
+      "name": "Mag'har Grunt",
+      "rarity": 3,
+      "portrait": 4,
+      "normalPalette": [
+        "#98571b",
+        "#e8ea8a"
+      ],
+      "shinyPalette": [
+        "#67b7e4",
+        "#c7f5e4"
+      ],
+      "npcId": 16846,
+      "nameEn": "Mag'har Grunt"
+    },
+    {
+      "id": 61,
+      "name": "Lady Vashj",
+      "rarity": 3,
+      "portrait": 5,
+      "normalPalette": [
+        "#321b98",
+        "#d08aea"
+      ],
+      "shinyPalette": [
+        "#dce467",
+        "#f5d7c7"
+      ],
+      "sprite": "vashj",
+      "npcId": 21212,
+      "nameEn": "Lady Vashj"
+    },
+    {
+      "id": 62,
+      "name": "Kael'thas Andassol",
+      "rarity": 3,
+      "portrait": 6,
+      "normalPalette": [
+        "#28981b",
+        "#8aeab4"
+      ],
+      "shinyPalette": [
+        "#c867e4",
+        "#c9c7f5"
+      ],
+      "sprite": "kaelthas",
+      "npcId": 19622,
+      "nameEn": "Kael'thas Sunstrider"
+    },
+    {
+      "id": 63,
+      "name": "Cairne Casco Sangrento",
+      "rarity": 3,
+      "portrait": 7,
+      "normalPalette": [
+        "#981b4c",
+        "#ea988a"
+      ],
+      "shinyPalette": [
+        "#67e4a4",
+        "#d2f5c7"
+      ],
+      "sprite": "cairne",
+      "npcId": 3057,
+      "nameEn": "Cairne Bloodhoof"
+    },
+    {
+      "id": 64,
+      "name": "Vol'jin",
+      "rarity": 3,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b7198",
+        "#8a98ea"
+      ],
+      "shinyPalette": [
+        "#e47f67",
+        "#f5c7df"
+      ],
+      "sprite": "voljin",
+      "npcId": 10540,
+      "nameEn": "Vol'jin"
+    },
+    {
+      "id": 65,
+      "name": "Maiev Cantonegro",
+      "rarity": 3,
+      "portrait": 1,
+      "normalPalette": [
+        "#95981b",
+        "#b4ea8a"
+      ],
+      "shinyPalette": [
+        "#6774e4",
+        "#c7edf5"
+      ],
+      "sprite": "maiev",
+      "npcId": 21699,
+      "nameEn": "Maiev Shadowsong"
+    },
+    {
+      "id": 66,
+      "name": "Anub'arak",
+      "rarity": 3,
+      "portrait": 2,
+      "normalPalette": [
+        "#761b98",
+        "#ea8ad1"
+      ],
+      "shinyPalette": [
+        "#98e467",
+        "#f5f0c7"
+      ],
+      "sprite": "anubarak",
+      "npcId": 29120,
+      "nameEn": "Anub'arak"
+    },
+    {
+      "id": 67,
+      "name": "Akama",
+      "rarity": 3,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b9851",
+        "#8aeae8"
+      ],
+      "shinyPalette": [
+        "#e467bd",
+        "#e2c7f5"
+      ],
+      "sprite": "akama",
+      "npcId": 21700,
+      "nameEn": "Akama"
+    },
+    {
+      "id": 68,
+      "name": "Alleria Correventos",
+      "rarity": 4,
+      "portrait": 4,
+      "normalPalette": [
+        "#982d1b",
+        "#eacc8a"
+      ],
+      "shinyPalette": [
+        "#67e1e4",
+        "#c7f5d5"
+      ],
+      "sprite": "alleria",
+      "npcId": 125443,
+      "nameEn": "Alleria Windrunner"
+    },
+    {
+      "id": 69,
+      "name": "Turalyon",
+      "rarity": 4,
+      "portrait": 5,
+      "normalPalette": [
+        "#1b2d98",
+        "#b08aea"
+      ],
+      "shinyPalette": [
+        "#e4c367",
+        "#f5c7c7"
+      ],
+      "sprite": "turalyon",
+      "npcId": 120953,
+      "nameEn": "High Exarch Turalyon"
+    },
+    {
+      "id": 70,
+      "name": "Grommash Grito Infernal",
+      "rarity": 4,
+      "portrait": 6,
+      "normalPalette": [
+        "#52981b",
+        "#8aea94"
+      ],
+      "shinyPalette": [
+        "#9e67e4",
+        "#c7d4f5"
+      ],
+      "sprite": "grommash",
+      "npcId": 142275,
+      "nameEn": "Grommash Hellscream"
+    },
+    {
+      "id": 71,
+      "name": "Thrall",
+      "rarity": 4,
+      "portrait": 7,
+      "normalPalette": [
+        "#981b76",
+        "#ea8a9c"
+      ],
+      "shinyPalette": [
+        "#67e47a",
+        "#e1f5c7"
+      ],
+      "sprite": "thrall",
+      "npcId": 4949,
+      "nameEn": "Thrall"
+    },
+    {
+      "id": 72,
+      "name": "Varian Wrynn",
+      "rarity": 4,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b9895",
+        "#8ab9ea"
+      ],
+      "shinyPalette": [
+        "#e46779",
+        "#f5c7ef"
+      ],
+      "sprite": "varian",
+      "npcId": 11699,
+      "nameEn": "Varian Wrynn"
+    },
+    {
+      "id": 73,
+      "name": "Anduin Wrynn",
+      "rarity": 4,
+      "portrait": 1,
+      "normalPalette": [
+        "#98701b",
+        "#d5ea8a"
+      ],
+      "shinyPalette": [
+        "#679ee4",
+        "#c7f5ee"
+      ],
+      "sprite": "anduin",
+      "npcId": 1747,
+      "nameEn": "Anduin Wrynn"
+    },
+    {
+      "id": 74,
+      "name": "Sylvanas Correventos",
+      "rarity": 4,
+      "portrait": 2,
+      "normalPalette": [
+        "#392255",
+        "#a58cb9"
+      ],
+      "shinyPalette": [
+        "#194e32",
+        "#ffd56e"
+      ],
+      "sprite": "sylvanas",
+      "npcId": 10181,
+      "nameEn": "Lady Sylvanas Windrunner"
+    },
+    {
+      "id": 75,
+      "name": "Uther o Arauto da Luz",
+      "rarity": 4,
+      "portrait": 3,
+      "normalPalette": [
+        "#1b9827",
+        "#8aeac8"
+      ],
+      "shinyPalette": [
+        "#e267e4",
+        "#d3c7f5"
+      ],
+      "sprite": "uther",
+      "npcId": 26528,
+      "nameEn": "Uther the Lightbringer"
+    },
+    {
+      "id": 76,
+      "name": "Tyrande Murmuréolo",
+      "rarity": 4,
+      "portrait": 4,
+      "normalPalette": [
+        "#981b33",
+        "#eaab8a"
+      ],
+      "shinyPalette": [
+        "#67e4bd",
+        "#c8f5c7"
+      ],
+      "sprite": "tyrande",
+      "npcId": 7999,
+      "nameEn": "Tyrande Whisperwind"
+    },
+    {
+      "id": 77,
+      "name": "Jaina Proudmoore",
+      "rarity": 4,
+      "portrait": 5,
+      "normalPalette": [
+        "#3666b3",
+        "#eceaff"
+      ],
+      "shinyPalette": [
+        "#a41137",
+        "#efeff4"
+      ],
+      "sprite": "jaina",
+      "npcId": 4968,
+      "nameEn": "Lady Jaina Proudmoore"
+    },
+    {
+      "id": 78,
+      "name": "Khadgar",
+      "rarity": 4,
+      "portrait": 6,
+      "normalPalette": [
+        "#7c981b",
+        "#a1ea8a"
+      ],
+      "shinyPalette": [
+        "#7467e4",
+        "#c7e3f5"
+      ],
+      "sprite": "khadgar",
+      "npcId": 18166,
+      "nameEn": "Khadgar"
+    },
+    {
+      "id": 79,
+      "name": "Malfurion Tempesfúria",
+      "rarity": 4,
+      "portrait": 7,
+      "normalPalette": [
+        "#8f1b98",
+        "#ea8abd"
+      ],
+      "shinyPalette": [
+        "#7fe467",
+        "#f1f5c7"
+      ],
+      "sprite": "malfurion",
+      "npcId": 15362,
+      "nameEn": "Malfurion Stormrage"
+    },
+    {
+      "id": 80,
+      "name": "Arthas (O Lich Rei)",
+      "rarity": 5,
+      "portrait": 0,
+      "normalPalette": [
+        "#273446",
+        "#78cdff"
+      ],
+      "shinyPalette": [
+        "#fffaf0",
+        "#edba46"
+      ],
+      "sprite": "lich_rei",
+      "npcId": 24266,
+      "nameEn": "Arthas, Lich King"
+    },
+    {
+      "id": 81,
+      "name": "Kel'Thuzad",
+      "rarity": 5,
+      "portrait": 1,
+      "normalPalette": [
+        "#98461b",
+        "#eae08a"
+      ],
+      "shinyPalette": [
+        "#67c8e4",
+        "#c7f5de"
+      ],
+      "sprite": "kelthuzad",
+      "npcId": 15990,
+      "nameEn": "Kel'Thuzad"
+    },
+    {
+      "id": 82,
+      "name": "Ragnaros",
+      "rarity": 5,
+      "portrait": 2,
+      "normalPalette": [
+        "#ec4314",
+        "#ffcc42"
+      ],
+      "shinyPalette": [
+        "#1865ed",
+        "#84eaff"
+      ],
+      "sprite": "ragnaros",
+      "npcId": 11502,
+      "nameEn": "Ragnaros"
+    },
+    {
+      "id": 83,
+      "name": "Archimonde",
+      "rarity": 5,
+      "portrait": 3,
+      "normalPalette": [
+        "#38981b",
+        "#8aeaa7"
+      ],
+      "shinyPalette": [
+        "#b867e4",
+        "#c7caf5"
+      ],
+      "sprite": "archimonde",
+      "npcId": 17968,
+      "nameEn": "Archimonde"
+    },
+    {
+      "id": 84,
+      "name": "Kil'jaeden",
+      "rarity": 5,
+      "portrait": 4,
+      "normalPalette": [
+        "#981b5d",
+        "#ea8b8a"
+      ],
+      "shinyPalette": [
+        "#67e493",
+        "#d8f5c7"
+      ],
+      "sprite": "kiljaeden",
+      "npcId": 25315,
+      "nameEn": "Kil'jaeden"
+    },
+    {
+      "id": 85,
+      "name": "Illidan Tempesfúria",
+      "rarity": 5,
+      "portrait": 5,
+      "normalPalette": [
+        "#452458",
+        "#76ef2b"
+      ],
+      "shinyPalette": [
+        "#fffaf4",
+        "#fac54d"
+      ],
+      "sprite": "illidan",
+      "npcId": 22917,
+      "nameEn": "Illidan Stormrage"
+    },
+    {
+      "id": 86,
+      "name": "Gul'dan",
+      "rarity": 5,
+      "portrait": 6,
+      "normalPalette": [
+        "#988a1b",
+        "#c1ea8a"
+      ],
+      "shinyPalette": [
+        "#6784e4",
+        "#c7f3f5"
+      ],
+      "sprite": "guldan",
+      "npcId": 17008,
+      "nameEn": "Gul'dan"
+    },
+    {
+      "id": 87,
+      "name": "Medivh",
+      "rarity": 5,
+      "portrait": 7,
+      "normalPalette": [
+        "#651b98",
+        "#ea8add"
+      ],
+      "shinyPalette": [
+        "#a9e467",
+        "#f5eac7"
+      ],
+      "sprite": "medivh",
+      "npcId": 15608,
+      "nameEn": "Medivh"
+    },
+    {
+      "id": 88,
+      "name": "Asa da Morte (Deathwing)",
+      "rarity": 5,
+      "portrait": 0,
+      "normalPalette": [
+        "#1b9841",
+        "#8aeadb"
+      ],
+      "shinyPalette": [
+        "#e467cd",
+        "#dcc7f5"
+      ],
+      "sprite": "asa_da_morte",
+      "npcId": 56173,
+      "nameEn": "Deathwing"
+    },
+    {
+      "id": 89,
+      "name": "Alexstrasza",
+      "rarity": 5,
+      "portrait": 1,
+      "normalPalette": [
+        "#981c1b",
+        "#eabf8a"
+      ],
+      "shinyPalette": [
+        "#67e4d7",
+        "#c7f5cf"
+      ],
+      "sprite": "alexsztrasza",
+      "npcId": 33536,
+      "nameEn": "Alexstrasza"
+    },
+    {
+      "id": 90,
+      "name": "Yogg-Saron",
+      "rarity": 5,
+      "portrait": 2,
+      "normalPalette": [
+        "#1b3e98",
+        "#a38aea"
+      ],
+      "shinyPalette": [
+        "#e4b267",
+        "#f5c7cc"
+      ],
+      "sprite": "yogg_saron",
+      "npcId": 33288,
+      "nameEn": "Yogg-Saron"
+    },
+    {
+      "id": 91,
+      "name": "Ysera",
+      "rarity": 5,
+      "portrait": 3,
+      "normalPalette": [
+        "#62981b",
+        "#8dea8a"
+      ],
+      "shinyPalette": [
+        "#8e67e4",
+        "#c7daf5"
+      ],
+      "sprite": "ysera",
+      "npcId": 27789,
+      "nameEn": "Ysera"
+    }
+  ],
+  "zones": [
+    {
+      "id": 0,
+      "name": "Floresta de Elwynn",
+      "scene": 0,
+      "min": 1,
+      "max": 10,
+      "spawnTable": [
+        {
+          "hero": 0,
+          "weight": 1000
+        },
+        {
+          "hero": 1,
+          "weight": 1000
+        },
+        {
+          "hero": 2,
+          "weight": 1000
+        },
+        {
+          "hero": 3,
+          "weight": 1000
+        },
+        {
+          "hero": 4,
+          "weight": 1000
+        },
+        {
+          "hero": 20,
+          "weight": 250
+        },
+        {
+          "hero": 21,
+          "weight": 250
+        },
+        {
+          "hero": 38,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Durotar",
+      "scene": 1,
+      "min": 1,
+      "max": 10,
+      "spawnTable": [
+        {
+          "hero": 5,
+          "weight": 1000
+        },
+        {
+          "hero": 6,
+          "weight": 1000
+        },
+        {
+          "hero": 7,
+          "weight": 1000
+        },
+        {
+          "hero": 8,
+          "weight": 1000
+        },
+        {
+          "hero": 9,
+          "weight": 1000
+        },
+        {
+          "hero": 22,
+          "weight": 250
+        },
+        {
+          "hero": 23,
+          "weight": 250
+        },
+        {
+          "hero": 39,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Cerro Oeste",
+      "scene": 0,
+      "min": 10,
+      "max": 20,
+      "spawnTable": [
+        {
+          "hero": 10,
+          "weight": 1000
+        },
+        {
+          "hero": 11,
+          "weight": 1000
+        },
+        {
+          "hero": 12,
+          "weight": 1000
+        },
+        {
+          "hero": 13,
+          "weight": 1000
+        },
+        {
+          "hero": 14,
+          "weight": 1000
+        },
+        {
+          "hero": 24,
+          "weight": 250
+        },
+        {
+          "hero": 25,
+          "weight": 250
+        },
+        {
+          "hero": 40,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Sertões",
+      "scene": 1,
+      "min": 10,
+      "max": 20,
+      "spawnTable": [
+        {
+          "hero": 15,
+          "weight": 1000
+        },
+        {
+          "hero": 16,
+          "weight": 1000
+        },
+        {
+          "hero": 17,
+          "weight": 1000
+        },
+        {
+          "hero": 18,
+          "weight": 1000
+        },
+        {
+          "hero": 19,
+          "weight": 1000
+        },
+        {
+          "hero": 26,
+          "weight": 250
+        },
+        {
+          "hero": 27,
+          "weight": 250
+        },
+        {
+          "hero": 41,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Selva do Espinhaço",
+      "scene": 0,
+      "min": 20,
+      "max": 35,
+      "spawnTable": [
+        {
+          "hero": 28,
+          "weight": 250
+        },
+        {
+          "hero": 29,
+          "weight": 250
+        },
+        {
+          "hero": 42,
+          "weight": 80
+        },
+        {
+          "hero": 43,
+          "weight": 80
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Vila Sombria",
+      "scene": 2,
+      "min": 20,
+      "max": 35,
+      "spawnTable": [
+        {
+          "hero": 30,
+          "weight": 250
+        },
+        {
+          "hero": 31,
+          "weight": 250
+        },
+        {
+          "hero": 44,
+          "weight": 80
+        },
+        {
+          "hero": 45,
+          "weight": 80
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Tanaris",
+      "scene": 1,
+      "min": 35,
+      "max": 45,
+      "spawnTable": [
+        {
+          "hero": 32,
+          "weight": 250
+        },
+        {
+          "hero": 33,
+          "weight": 250
+        },
+        {
+          "hero": 46,
+          "weight": 80
+        },
+        {
+          "hero": 47,
+          "weight": 80
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Garganta Abrasadora",
+      "scene": 3,
+      "min": 40,
+      "max": 50,
+      "spawnTable": [
+        {
+          "hero": 34,
+          "weight": 250
+        },
+        {
+          "hero": 35,
+          "weight": 250
+        },
+        {
+          "hero": 48,
+          "weight": 80
+        },
+        {
+          "hero": 49,
+          "weight": 80
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Terras Pestilentas",
+      "scene": 2,
+      "min": 50,
+      "max": 60,
+      "spawnTable": [
+        {
+          "hero": 53,
+          "weight": 80
+        },
+        {
+          "hero": 54,
+          "weight": 20
+        },
+        {
+          "hero": 55,
+          "weight": 20
+        },
+        {
+          "hero": 56,
+          "weight": 20
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Montanha Rocha Negra",
+      "scene": 3,
+      "min": 50,
+      "max": 60,
+      "spawnTable": [
+        {
+          "hero": 48,
+          "weight": 80
+        },
+        {
+          "hero": 57,
+          "weight": 20
+        },
+        {
+          "hero": 58,
+          "weight": 20
+        },
+        {
+          "hero": 59,
+          "weight": 20
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Península Fogo do Inferno",
+      "scene": 3,
+      "min": 60,
+      "max": 65,
+      "spawnTable": [
+        {
+          "hero": 49,
+          "weight": 80
+        },
+        {
+          "hero": 60,
+          "weight": 20
+        },
+        {
+          "hero": 61,
+          "weight": 20
+        },
+        {
+          "hero": 62,
+          "weight": 20
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Nagrand",
+      "scene": 4,
+      "min": 62,
+      "max": 68,
+      "spawnTable": [
+        {
+          "hero": 43,
+          "weight": 80
+        },
+        {
+          "hero": 63,
+          "weight": 20
+        },
+        {
+          "hero": 64,
+          "weight": 20
+        },
+        {
+          "hero": 65,
+          "weight": 20
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Vale da Lua Negra",
+      "scene": 4,
+      "min": 68,
+      "max": 76,
+      "spawnTable": [
+        {
+          "hero": 62,
+          "weight": 20
+        },
+        {
+          "hero": 67,
+          "weight": 20
+        },
+        {
+          "hero": 68,
+          "weight": 0.08
+        },
+        {
+          "hero": 69,
+          "weight": 0.08
+        },
+        {
+          "hero": 70,
+          "weight": 0.08
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Tundra Boreana",
+      "scene": 5,
+      "min": 68,
+      "max": 74,
+      "spawnTable": [
+        {
+          "hero": 64,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 71,
+          "weight": 0.08
+        },
+        {
+          "hero": 72,
+          "weight": 0.08
+        },
+        {
+          "hero": 73,
+          "weight": 0.08
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Ermo das Serpes",
+      "scene": 5,
+      "min": 72,
+      "max": 76,
+      "spawnTable": [
+        {
+          "hero": 55,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 74,
+          "weight": 0.08
+        },
+        {
+          "hero": 75,
+          "weight": 0.08
+        },
+        {
+          "hero": 76,
+          "weight": 0.08
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Coroa de Gelo",
+      "scene": 5,
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 55,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 80,
+          "weight": 0.015
+        },
+        {
+          "hero": 81,
+          "weight": 0.015
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Monastério Escarlate",
+      "scene": 4,
+      "min": 30,
+      "max": 45,
+      "spawnTable": [
+        {
+          "hero": 36,
+          "weight": 250
+        },
+        {
+          "hero": 37,
+          "weight": 250
+        },
+        {
+          "hero": 50,
+          "weight": 80
+        },
+        {
+          "hero": 51,
+          "weight": 80
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Minas Mortas",
+      "scene": 5,
+      "min": 15,
+      "max": 20,
+      "spawnTable": [
+        {
+          "hero": 24,
+          "weight": 250
+        },
+        {
+          "hero": 25,
+          "weight": 250
+        },
+        {
+          "hero": 40,
+          "weight": 3
+        },
+        {
+          "hero": 52,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Dalaran",
+      "scene": 0,
+      "min": 68,
+      "max": 76,
+      "spawnTable": [
+        {
+          "hero": 56,
+          "weight": 20
+        },
+        {
+          "hero": 65,
+          "weight": 20
+        },
+        {
+          "hero": 77,
+          "weight": 0.08
+        },
+        {
+          "hero": 78,
+          "weight": 0.08
+        },
+        {
+          "hero": 79,
+          "weight": 0.08
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Núcleo Derretido",
+      "scene": 1,
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 58,
+          "weight": 20
+        },
+        {
+          "hero": 59,
+          "weight": 20
+        },
+        {
+          "hero": 82,
+          "weight": 0.015
+        },
+        {
+          "hero": 83,
+          "weight": 0.015
+        },
+        {
+          "hero": 84,
+          "weight": 0.015
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Templo Negro",
+      "scene": 2,
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 61,
+          "weight": 20
+        },
+        {
+          "hero": 67,
+          "weight": 20
+        },
+        {
+          "hero": 85,
+          "weight": 0.015
+        },
+        {
+          "hero": 86,
+          "weight": 0.015
+        },
+        {
+          "hero": 87,
+          "weight": 0.015
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Grim Batol",
+      "scene": 3,
+      "min": 76,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 57,
+          "weight": 20
+        },
+        {
+          "hero": 63,
+          "weight": 20
+        },
+        {
+          "hero": 88,
+          "weight": 0.015
+        },
+        {
+          "hero": 89,
+          "weight": 0.015
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Ulduar",
+      "scene": 4,
+      "min": 80,
+      "max": 80,
+      "spawnTable": [
+        {
+          "hero": 65,
+          "weight": 20
+        },
+        {
+          "hero": 66,
+          "weight": 20
+        },
+        {
+          "hero": 90,
+          "weight": 0.015
+        },
+        {
+          "hero": 91,
+          "weight": 0.015
+        }
+      ]
+    }
+  ],
+  "rarities": [
+    "Comum",
+    "Incomum",
+    "Raro",
+    "Épico",
+    "Lendário",
+    "Mítico"
+  ],
+  "rarityColors": [
+    "#ffffff",
+    "#1eff00",
+    "#0070dd",
+    "#a335ee",
+    "#ff8000",
+    "#ff5266"
+  ],
+  "stats": [
+    "Vigor",
+    "Poder",
+    "Guarda",
+    "Celeridade"
+  ],
+  "awakening": [
+    "Mortal",
+    "Forjado",
+    "Heroico",
+    "Dracônico",
+    "Titânico"
+  ],
+  "purity": [
+    "Estilhaçada",
+    "Mortal",
+    "Honrada",
+    "Reverenciada",
+    "Exaltada",
+    "Primordial"
+  ],
+  "potions": [
+    "Poção de Cura Menor",
+    "Poção de Cura Inferior",
+    "Poção de Cura Maior",
+    "Poção de Cura Superior",
+    "Poção de Cura Vil",
+    "Poção de Cura Rúnica"
+  ],
+  "orbs": [
+    "Orbe de Alma Comum",
+    "Grande Orbe Rúnico",
+    "Ultra Orbe Arcano",
+    "Orbe Mestre"
+  ],
+  "natures": [
+    {
+      "name": "Sede de Sangue",
+      "up": 1,
+      "down": 2
+    },
+    {
+      "name": "Muralha de Ferro",
+      "up": 2,
+      "down": 3
+    },
+    {
+      "name": "Vento Etéreo",
+      "up": 3,
+      "down": 0
+    },
+    {
+      "name": "Foco Arcano",
+      "up": 1,
+      "down": 0
+    },
+    {
+      "name": "Punho de Pedra",
+      "up": 2,
+      "down": 1
+    },
+    {
+      "name": "Passo Silente",
+      "up": 3,
+      "down": 2
+    },
+    {
+      "name": "Vigília",
+      "up": 0,
+      "down": 1
+    },
+    {
+      "name": "Devoção",
+      "up": 0,
+      "down": 3
+    },
+    {
+      "name": "Ímpeto",
+      "up": 1,
+      "down": 3
+    },
+    {
+      "name": "Resistência",
+      "up": 0,
+      "down": 2
+    },
+    {
+      "name": "Equilíbrio Cenariano",
+      "up": -1,
+      "down": -1
+    },
+    {
+      "name": "Serenidade",
+      "up": -1,
+      "down": -1
+    },
+    {
+      "name": "Calma",
+      "up": -1,
+      "down": -1
+    },
+    {
+      "name": "Bênção dos Aspectos",
+      "up": 0,
+      "down": -1
+    },
+    {
+      "name": "Fúria Imortal",
+      "up": 1,
+      "down": -1
+    },
+    {
+      "name": "Soberania dos Titãs",
+      "up": 2,
+      "down": -1
+    }
+  ]
+}

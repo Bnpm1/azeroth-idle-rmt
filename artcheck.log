@@ -1,0 +1,11 @@
+
+> azeroth-idle-rmt@1.0.0 art
+> python3 scripts/pixel/scenes.py && python3 scripts/pixel/actors.py && python3 scripts/pixel/effects.py && python3 scripts/pixel/hud.py && python3 scripts/pixel/check.py && python3 scripts/pixel/inventory.py
+
+93 rigs verified, five actions, two palettes
+23 distinct zones and seven shared textures verified
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

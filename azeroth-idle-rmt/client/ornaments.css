@@ -1,0 +1,46 @@
+/* Separate the engraved outer frame from slim tool and inventory edges. */
+:root{--engraving:url('./filigree.svg') 26 / 26px / 0 stretch}
+.game .hunt .arena,dialog[open],.gateway form.panel,.game .layout aside{
+ border-image:var(--engraving)
+}
+.game .page::before,.game :is(.vault,.sanctuary,.profile,.atlasPage,.rewards,.controls)::before,
+.administration .panel::before{
+ content:'';position:absolute;inset:-1px;border:1px solid transparent;
+ border-image:url('./filigree.svg') 26 / 17px stretch;pointer-events:none
+}
+.game :is(.vault,.sanctuary,.profile,.atlasPage,.rewards,.controls),.administration .panel{position:relative}
+.game .page::before{inset:0;border-image-width:24px;z-index:1}
+.game .page{padding-inline:22px}
+.game .page .crest{position:relative;box-shadow:inset 0 0 0 2px #101528,inset 0 0 0 3px #946034,0 0 0 2px #080e17,0 0 14px var(--tint)}
+.game .page .crest:before,.game .page .crest:after,.navGroup small:before{
+ content:'';width:6px;height:6px;background:var(--edge);border:1px solid #ffe399;
+ box-shadow:0 0 0 1px #573119,0 0 0 2px #111322;transform:rotate(45deg)
+}
+.crest:before,.crest:after{position:absolute;left:calc(50% - 3px);top:-4px}
+.crest:after{top:auto;bottom:-4px}
+.navGroup small:before{margin-left:4px}
+.game .page::after,.gateway .intro::after,dialog[open]>.line:first-child::after{
+ content:'';pointer-events:none;position:absolute;bottom:-1px;left:calc(50% - 60px);
+ width:120px;height:13px;background:var(--edge,#ffd179);
+ clip-path:polygon(0 74%,25% 74%,28% 48%,37% 48%,40% 70%,44% 70%,50% 0,56% 70%,60% 70%,63% 48%,72% 48%,75% 74%,100% 74%,100% 86%,74% 86%,71% 65%,65% 65%,62% 88%,56% 88%,50% 45%,44% 88%,38% 88%,35% 65%,29% 65%,26% 86%,0 86%)
+}
+.gateway .intro,dialog[open]>.line:first-child{position:relative}
+dialog[open]>.line:first-child{border-bottom:1px solid #846038;padding-bottom:11px;margin-bottom:12px}
+.game .arena[data-boss] .battleHeads{background:linear-gradient(95deg,#11233b 30%,#30162c 62%,#64242a);border-bottom:2px solid #ed964d}
+.arena[data-boss] .versus{position:relative;isolation:isolate}
+.arena[data-boss] .versus:before{
+ position:absolute;content:'';left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%) rotate(45deg);z-index:-1;
+ background:#571e24;border:2px solid #ffba57;box-shadow:0 0 0 2px #180f1e,0 0 14px #e74b2c
+}
+.game .arena[data-boss] .meter.red{position:relative}
+.game .arena[data-boss] .meter.red::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#311624 calc(25% - 2px) calc(25% - 1px),#ffdc8a calc(25% - 1px) 25%)}
+@media(max-width:900px){
+ .game .layout aside{border-image:none}
+ .game .page{padding-inline:13px}
+ .game .page::before{border-image-width:14px}
+ .game .page::after,.gateway .intro::after{display:none}
+ .arena[data-boss] .versus:before{width:19px;height:19px}
+ .game .arena[data-boss] .unitLabel{letter-spacing:0}
+ .game .hunt .arena{border-image-width:12px}
+ .game :is(.vault,.sanctuary,.profile,.atlasPage,.rewards,.controls)::before{border-image-width:11px}
+}

@@ -1,0 +1,75 @@
+
+> azeroth-idle-rmt@1.0.0 typecheck
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> azeroth-idle-rmt@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /workspace/azeroth-idle-rmt
+
+ ✓ tests/phase3-economy.test.ts (13 tests) 3405ms
+   ✓ compartilha as regras entre WebSocket e REST e nunca retorna a chave Pix de terceiros 508ms
+   ✓ serializa compradores em workers concorrentes com conexões WAL independentes 2529ms
+ ✓ tests/phase5-wow-collector.test.ts (19 tests) 6159ms
+   ✓ alcança o nível 80 com capturas locais e viagens autorizadas 5849ms
+ ✓ tests/phase5-balance.test.ts (6 tests) 2062ms
+   ✓ reproduz os marcos do primeiro dia com o motor atual e a semente publicada 1818ms
+ ✓ tests/phase4-operations.test.ts (4 tests) 1439ms
+   ✓ verifica prontidão e protege as métricas com o papel atual do banco 1188ms
+ ✓ tests/phase2-rmt-concurrency.test.ts (8 tests) 11442ms
+   ✓ 20 compras concorrentes e 20 saques preservam a propriedade e o lastro 6313ms
+   ✓ reserva e entrega exatamente um lote fechado 4775ms
+ ✓ tests/phase3-dashboard.test.ts (3 tests) 1276ms
+   ✓ mantém as contas, os dois mercados e a custódia conciliados após reinício 512ms
+   ✓ restringe o painel, simula apenas na própria conta demo e impede crédito repetido 538ms
+ ✓ tests/phase2-client.test.ts (5 tests) 228ms
+ ✓ tests/render.test.ts (3 tests) 29ms
+ ✓ tests/phase4-e2e-economy.test.ts (1 test) 746ms
+   ✓ negocia um drop real via HTTP, ativa os benefícios e concilia a custódia e o rake 745ms
+ ✓ tests/phase1-engine.test.ts (2 tests) 1043ms
+   ✓ autentica REST e WebSocket e envia tick real 1012ms
+
+ Test Files  10 passed (10)
+      Tests  64 passed (64)
+   Start at  23:54:04
+   Duration  14.20s (transform 1.04s, setup 0ms, collect 8.02s, tests 27.83s, environment 2ms, prepare 1.74s)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> azeroth-idle-rmt@1.0.0 build
+> npm run typecheck && vite build
+
+
+> azeroth-idle-rmt@1.0.0 typecheck
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+vite v5.4.21 building for production...
+transforming...
+✓ 63 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                   0.39 kB │ gzip:  0.28 kB
+../dist/assets/index-CrZvkfvC.css   21.10 kB │ gzip:  6.18 kB
+../dist/assets/index-DzuHBqYh.js   277.99 kB │ gzip: 85.38 kB
+✓ built in 1.33s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

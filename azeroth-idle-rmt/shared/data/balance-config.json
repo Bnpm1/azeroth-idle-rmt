@@ -1,0 +1,471 @@
+{
+  "demo": {
+    "wallet": {
+      "gold": 30000,
+      "credits": 5000,
+      "gems": 1000
+    },
+    "offers": [
+      [
+        1,
+        25
+      ],
+      [
+        2,
+        80
+      ],
+      [
+        3,
+        250
+      ],
+      [
+        4,
+        350
+      ],
+      [
+        5,
+        1200
+      ]
+    ],
+    "lotPrice": 500
+  },
+  "offlineHours": {
+    "free": 6,
+    "vip": 24
+  },
+  "auctionFee": 0.15,
+  "economy": {
+    "rake": 0.12,
+    "vipFee": 0.08,
+    "holdHours": 24,
+    "bounds": {
+      "10000": [
+        100,
+        10000
+      ],
+      "50000": [
+        500,
+        50000
+      ],
+      "100000": [
+        1000,
+        100000
+      ]
+    },
+    "goldLimitByRarity": [
+      10000,
+      20000,
+      50000,
+      100000,
+      500000,
+      1000000
+    ],
+    "freeRewards": [
+      "chest",
+      "chest",
+      "boost",
+      "title",
+      "chest"
+    ],
+    "premiumRewards": [
+      "pet",
+      "mount",
+      "boost",
+      "chest",
+      "chest"
+    ],
+    "eliteGems": 500,
+    "eliteLevels": 15,
+    "daily": [
+      100,
+      250,
+      500
+    ],
+    "weekly": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "missionXP": 100,
+    "bag": 500,
+    "bagGems": 25,
+    "boost": 0.15,
+    "boostMinutes": 60,
+    "chestGold": 500,
+    "listingHours": 24,
+    "maxPrice": 100000000,
+    "maxListings": 30,
+    "bidIncrement": 1,
+    "vipDays": 30,
+    "vipGems": 300,
+    "premiumGems": 200,
+    "seasonDays": 30,
+    "killPoints": 1,
+    "pointsPerTier": 100,
+    "freeGems": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      60,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "premiumGemsByTier": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "packs": [
+      {
+        "cents": 1000,
+        "credits": 1000,
+        "gems": 0
+      },
+      {
+        "cents": 2500,
+        "credits": 2500,
+        "gems": 0
+      },
+      {
+        "cents": 1000,
+        "credits": 0,
+        "gems": 500
+      },
+      {
+        "cents": 2500,
+        "credits": 0,
+        "gems": 1400
+      }
+    ],
+    "withdrawMin": 500,
+    "unitsPerCredit": 100,
+    "withdrawMax": 100000,
+    "centsPerCredit": 100,
+    "withdrawFee": 0.05,
+    "heroCredits": [
+      10,
+      50000
+    ]
+  },
+  "levelCap": 80,
+  "xpKill": [
+    8,
+    2
+  ],
+  "goldKill": [
+    2,
+    1
+  ],
+  "awakening": [
+    {
+      "probability": 0.5,
+      "growth": 1
+    },
+    {
+      "probability": 0.3,
+      "growth": 1.08
+    },
+    {
+      "probability": 0.16,
+      "growth": 1.18
+    },
+    {
+      "probability": 0.039,
+      "growth": 1.33
+    },
+    {
+      "probability": 0.001,
+      "growth": 1.55
+    }
+  ],
+  "purityMin": [
+    0,
+    25,
+    50,
+    70,
+    85,
+    96
+  ],
+  "purityWeights": [
+    12,
+    22,
+    32,
+    24,
+    9.4,
+    0.6
+  ],
+  "sovereign": 0.02,
+  "natureBonus": 0.1,
+  "sovereignBonus": 0.08,
+  "scoreWeights": [
+    0.35,
+    0.25,
+    0.3,
+    0.1
+  ],
+  "scoreP": [
+    0,
+    0.38,
+    0.72,
+    0.9,
+    1
+  ],
+  "scoreNature": [
+    0.6,
+    0,
+    1
+  ],
+  "shiny": {
+    "denominator": 16384,
+    "maxMultiplier": 2,
+    "vipBonus": 0.25,
+    "bonus": 0.15
+  },
+  "temple": {
+    "count": 10,
+    "minScore": 7,
+    "fee": 15500,
+    "hours": 4,
+    "maxHours": 12,
+    "bonus": 0.35
+  },
+  "potions": [
+    {
+      "min": 1,
+      "max": 15,
+      "cost": 2,
+      "heal": 65
+    },
+    {
+      "min": 15,
+      "max": 30,
+      "cost": 7,
+      "heal": 180
+    },
+    {
+      "min": 30,
+      "max": 45,
+      "cost": 15,
+      "heal": 320
+    },
+    {
+      "min": 45,
+      "max": 60,
+      "cost": 28,
+      "heal": 520
+    },
+    {
+      "min": 60,
+      "max": 70,
+      "cost": 46,
+      "heal": 800
+    },
+    {
+      "min": 70,
+      "max": 80,
+      "cost": 76,
+      "heal": 1200
+    }
+  ],
+  "orbs": [
+    {
+      "cost": 4,
+      "chance": 0.45
+    },
+    {
+      "cost": 22,
+      "chance": 0.7
+    },
+    {
+      "cost": 92,
+      "chance": 0.9
+    },
+    {
+      "cost": 130,
+      "chance": 1
+    }
+  ],
+  "captureFactor": [
+    1,
+    0.85,
+    0.65,
+    0.45,
+    0.25,
+    0.12
+  ],
+  "manifest": 0.15,
+  "cooldown": 3,
+  "respawn": 15,
+  "startingPotions": 15,
+  "startingOrbs": 20,
+  "base": [
+    100,
+    10,
+    3,
+    10
+  ],
+  "growth": [
+    22,
+    2,
+    1,
+    0.3
+  ],
+  "rarityPower": 0.18,
+  "ivPower": 0.25,
+  "purityPower": 0.2,
+  "enemyHP": [
+    48,
+    17,
+    0.52
+  ],
+  "enemyAttack": [
+    7,
+    1,
+    0.055
+  ],
+  "danger": [
+    1,
+    1.1,
+    1.25,
+    1.5,
+    2,
+    2.6
+  ],
+  "speedScale": 100,
+  "defenseScale": 0.75,
+  "eliteIV": 116,
+  "eliteFloor": 9.8,
+  "progression": {
+    "killsByLevel": [
+      [
+        1,
+        40
+      ],
+      [
+        9,
+        320
+      ],
+      [
+        15,
+        2600
+      ],
+      [
+        25,
+        5000
+      ],
+      [
+        45,
+        6800
+      ],
+      [
+        59,
+        8050
+      ],
+      [
+        65,
+        8400
+      ],
+      [
+        79,
+        9100
+      ]
+    ],
+    "fatigueLevel": 60,
+    "fullKills": 9900,
+    "taperKills": 800,
+    "tail": 0.05
+  }
+}

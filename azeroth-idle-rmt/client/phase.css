@@ -1,0 +1,237 @@
+@font-face{font-family:Runas;src:url(/fonts/PixelifySans.ttf);font-weight:400 700;font-display:swap}
+@font-face{font-family:Alegreya;src:url(/fonts/AlegreyaSans.ttf);font-display:swap}
+:root{--serif:Runas,monospace;--gold:#ffc867;--pale:#fff0c4;--ink:#090e1b;--line:#49516a;--dim:#bec5cf;--text:#ebe8d8}
+body,button,input,select,.check{font-family:Alegreya,sans-serif;font-size:17px}
+body{background:#0b0f1c}
+button,input,select,aside,.panel,dialog,.meter{border-radius:0}
+small,p{font-size:15px}
+h1,h2,h3,.wordmark{font-weight:600;text-shadow:0 3px #070a15}
+h1{font-size:32px}
+h3{font-size:21px}
+button,input,select{border:2px solid #43475a;box-shadow:inset 0 2px #63718b52,0 2px #080b14;padding:7px 12px;background:#20293c}
+button:hover:enabled{filter:none;background:#32394d;border-color:#c89550}
+button[aria-pressed=true],button[aria-current=page],.active,.primary,button.primary:hover:enabled{
+ border-color:#da9f53;box-shadow:inset 0 2px #e26643,inset 0 -3px #511a28,0 2px #0c0e18;color:var(--pale);background:#933637}
+.primary{font:600 17px Runas;padding:10px 16px}
+button.primary:hover:enabled{background:#ae4341}
+input,select{background:#0e1424;color:#eee5ce;max-width:100%}
+input{padding:10px}
+.sigil,.avatar,.stage,.mapArt,.gateway,.panel,.arena,dialog,aside{image-rendering:pixelated}
+.sigil{background:url(/pixel/icons.png);width:16px;height:16px;display:inline-block;vertical-align:middle;flex:none}
+.avatar{width:48px;height:48px;display:inline-block;flex:none;background:url(/pixel/portraits.png) no-repeat}
+.avatars,.heroes button,.battleHeads{font-family:Runas,monospace}
+.heroes button{font-size:14px;padding:7px;gap:8px}
+.heroes button[aria-pressed=true]{background:#322b33;box-shadow:inset 3px 0 #f9c356}
+.heroes small,.battleHeads small{font:14px Alegreya,sans-serif}
+.hero,.game{background-color:#101425}
+.game{padding-bottom:44px;background:repeating-linear-gradient(135deg,#0c1221 0 12px,#0f1626 12px 24px)}
+header{background:#141927;border-bottom:2px solid #92693a;box-shadow:0 3px #080c18}
+header>.line,.layout{max-width:1280px;padding:12px 16px}
+.wordmark{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:1px}
+.wordmark .sigil{transform:scale(2);margin:0 9px}
+.wallet span{font:16px Runas;color:var(--pale)}
+.layout{grid-template-columns:248px minmax(0,1fr);gap:16px}
+main{min-width:0}
+.game a{color:var(--gold)}
+.page{margin-bottom:10px}
+.page .connected{font:14px Runas}
+.page .eyebrow{font:500 14px Runas;color:#e7af68}
+.panel,aside,.arena,dialog,.gateway form.panel{
+ border:12px solid transparent;border-image:url(/pixel/border.png) 8 / 16px / 0 repeat;
+ background:#1b2233;box-shadow:0 4px #060a13;padding:12px}
+aside{padding:8px}
+nav{gap:5px;padding-top:12px}
+nav button{font-family:Runas;font-size:16px;color:#e3dccb;padding:7px 12px;min-height:37px}
+nav button:not([aria-current=page]){background:#151c2c;box-shadow:inset 0 2px #222a3e;border-color:#252f47}
+nav button .sigil{margin-right:3px}
+.stack{gap:12px}
+.meter{height:10px;background:#090e19;box-shadow:0 1px #4a5471;position:relative;margin:6px 0}
+.meter span{background:#e3a348;box-shadow:inset 0 2px #ffffff50,inset 0 -2px #0004}
+.meter.green span{background:#39b777}
+.meter.red span{background:#de4c54}
+.meter.xp span{background:#9f6aeb}
+.meter:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 15px,#070e2066 15px 17px)}
+.game footer{position:fixed;display:flex;align-items:center;gap:16px;padding:6px 16px;z-index:4;bottom:0;inset-inline:0;background:#111827;border-top:2px solid #927044;font:14px Runas;color:var(--pale)}
+footer .meter{flex:1;margin:0}
+dialog{max-height:90svh;overflow:auto}
+dialog .line{flex-wrap:wrap}
+dialog .line:first-child{margin-bottom:12px}
+dialog select{max-width:100%}
+.mapArt{background:url(/pixel/maps.png) no-repeat;width:192px;height:80px;align-self:center;outline:2px solid #806340}
+.ruler{position:relative;height:12px;margin:10px 0;background:linear-gradient(90deg,#826868 25%,#b3b6bd 25% 50%,#429c75 50% 70%,#508bc4 70% 85%,#a069e3 85% 96%,#f3ab31 96%)}
+.ruler i,.ruler strong{position:absolute;width:2px;height:100%;background:#141821}
+.ruler strong{height:18px;width:4px;background:white;top:-3px;outline:1px solid black}
+.arena{padding:0;background:#111827;min-width:0}
+.stage{display:grid;place-items:center;overflow:hidden;grid-template-columns:minmax(0,1fr);background:#080d19}
+.stage canvas{display:block;image-rendering:pixelated;max-width:none;height:auto}
+.battleHeads,.ticker,.battleHeads>div{display:flex;align-items:center}
+.battleHeads{gap:8px;padding:6px 12px;font-size:16px;line-height:1.1;background:#171d2f;min-height:76px}
+.battleHeads>div:not(.versus){flex:1;gap:12px;min-width:0}
+.battleHeads>div>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.battleHeads>div:last-child{justify-content:end;text-align:right}
+.battleHeads .meter{height:8px;margin:4px 0}
+.versus{color:var(--gold);font-size:21px;padding:0 10px}
+.ticker{gap:12px;padding:6px 12px;background:#171d2f;color:var(--pale);font-size:16px}
+.ticker select{margin-left:auto;font-size:14px;padding:4px 6px}
+.rates{display:flex;justify-content:space-around;text-align:center;padding:6px 0}
+.rates>div{flex:1;border-right:2px solid #353e56}
+.rates>div:last-child{border:0}
+.rates b{font:600 19px Runas}
+.rates small{font-size:14px}
+.supplies .sigil{margin-right:6px}
+.supplies .meter{height:5px}
+.boxLayout{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}
+.boxWindow{height:448px;overflow-y:auto;min-width:0;scrollbar-gutter:stable}
+.boxGrid{display:grid;grid-auto-rows:112px}
+.boxGrid button{display:grid;place-items:center;padding:2px;gap:0;line-height:1;min-width:0;margin:2px}
+.boxGrid button>span:not(.avatar){font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.boxGrid b,.boxGrid small{font:14px Runas}
+.altar{position:relative;align-self:center;width:248px;height:248px;background:radial-gradient(circle,#443284 10%,#161530 52%,#967036 53% 54%,transparent 55%);display:grid;place-items:center;font:22px Runas}
+.altar span:not(.avatar){position:absolute;display:grid;place-items:center;width:48px;height:48px;box-shadow:0 0 0 2px #b08848;background:#101321;color:var(--gold);font:16px Runas}
+@media(min-width:901px) and (max-width:1255px){
+ .hunt{display:grid;grid-template-columns:504px 1fr;align-items:start}
+ .hunt>*{grid-column:1/-1}
+ .hunt .arena{grid-column:1;grid-row:1/3}
+ .hunt .rates,.hunt .supplies{grid-column:2;display:grid;gap:4px}
+ .hunt .rates{grid-template-columns:1fr 1fr}
+ .hunt .rates>div{border:0}
+ .hunt .supplies{font-size:15px;overflow-wrap:anywhere}
+ .hunt .supplies button{max-width:100%;padding:6px}
+}
+@media(max-width:1023px) and (min-width:901px){.layout{grid-template-columns:210px 1fr}.hunt{display:flex}}
+@media(max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr);padding:8px}
+ aside{padding:4px}
+ .heroes{margin:4px 0}
+ nav{padding:4px;gap:4px}
+ nav button{font-size:14px;flex-direction:row;gap:4px;justify-content:center;padding:4px}
+ .wallet{gap:10px}
+ .boxLayout{grid-template-columns:1fr}
+ .boxWindow{height:336px}
+}
+@media(max-width:620px){
+ .layout{padding:6px}
+ header>.line{padding:9px}
+ .game .wordmark{display:none}
+ .wallet{width:100%;justify-content:space-between}
+ .wallet span{font-size:13px;gap:3px}
+ aside{display:flex;flex-direction:column}
+ aside>.line{display:none}
+ .heroes button{padding:2px;min-width:150px}
+ .heroes strong{font-size:12px}
+ .heroes small{font-size:12px}
+ nav{display:flex;flex-direction:row;overflow-x:auto}
+ nav button{flex:none;min-height:40px}
+ .page h1{font-size:22px}
+ .battleHeads{font-size:12px;padding:4px;min-height:62px}
+ .battleHeads .avatar{display:none}
+ .versus{font-size:15px;padding:0}
+ .ticker{font-size:13px;padding:6px;gap:5px}
+ .ticker select{font-size:13px;width:98px}
+ .rates b,.rates small{font-size:12px}
+ .supplies{font-size:15px}
+ .hero .panel,.panel{padding:8px}
+ .rates{padding:4px 0}
+ .altar{max-width:100%}
+ .boxWindow{height:224px}
+}
+@media(max-width:355px){
+ .hunt .arena{border-inline:0;border-image:none;border-block:3px solid #b68141;margin-inline:-6px}
+ .hunt .stage{width:100vw;max-width:100%}
+ .wallet{gap:4px}
+}
+@media(min-width:1256px){
+ .game .layout{grid-template-columns:248px minmax(0,1fr)}
+ .stage{width:100%}
+ .hunt .arena{justify-self:center}
+}
+@media(min-width:1256px) and (max-height:850px){
+ .game header>.line{padding-block:6px}
+ .page{margin-bottom:6px}
+ .page>div{display:flex;align-items:center;gap:12px}
+ .page h1{font-size:24px;margin:0}
+ .battleHeads{min-height:58px;padding-block:3px}
+ .ticker{padding-block:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .altar.lit span{animation:offering .7s steps(10) both}
+ @keyframes offering{to{left:100px;top:100px;background:#ffee9d;color:#ffee9d;box-shadow:0 0 0 8px #a973ea}}
+}
+/* Menu and unit frames */
+.game{background:radial-gradient(ellipse at top,#20365066,transparent 70%),#090e1a}
+.game header{background:linear-gradient(#202c41,#12192a);box-shadow:0 3px #060a13,inset 0 -2px #382e2b}
+.wallet em{font:14px Alegreya;color:#c6ccda;margin-right:4px}
+.heroes button strong{color:var(--pale)}
+.routes nav button[aria-current=page]{background:linear-gradient(#b44636,#7d2227);text-shadow:0 2px #450f16}
+.game aside{background:linear-gradient(130deg,#1b2740,#101726)}
+.game aside h3{font-size:19px}
+.game .heroes{gap:5px;margin:10px 0 0}
+.heroes button{padding:5px;background:#121b2b;border-color:#344259;gap:10px}
+.heroes button[aria-pressed=true]{background:linear-gradient(100deg,#423031,#212234)}
+.heroes button strong{font:500 16px Alegreya}
+.heroes button small{margin:2px 0 4px}
+.heroes .avatar,.battleHeads .avatar,.boxGrid .avatar{background-color:#101729;outline:2px solid #576582;box-shadow:inset 0 0 12px #416796}
+.heroes button[aria-pressed=true] .avatar,.boxGrid button[aria-pressed=true] .avatar{outline-color:#dba34e}
+.attributes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.attributes>div{background:#101626;padding:6px 12px}
+.attributes+button{width:100%}
+.travel{font:15px Runas;color:var(--pale);border-color:#816544}
+.battleHeads{background:linear-gradient(90deg,#14293e,#121827 46% 54%,#322031);padding-inline:16px}
+.battleHeads .avatar{outline-color:#5285a4}
+.battleHeads>div:last-child .avatar{outline-color:#985958}
+.unitLabel{display:block;font:600 12px Alegreya;letter-spacing:1.5px;text-transform:uppercase;color:#9ad6ff;margin-bottom:2px}
+.versus .sigil{transform:scale(2)}
+.rates small{display:flex;align-items:center;justify-content:center;gap:6px}
+.rates{background:linear-gradient(#1e2a42,#131929)}
+.rates b{font-variant-numeric:tabular-nums}
+.game summary{cursor:pointer;color:var(--pale)}
+@media(max-width:1000px){
+ .wallet em{display:none}
+}
+@media(max-width:900px){
+ .game .heroes{margin-top:6px;padding:2px}
+ .game .heroes button{flex:none;min-width:168px}
+ .layout{gap:8px}
+ .game aside>.line{display:none}
+}
+@media(max-width:620px){
+ .game .heroes button{font-size:12px;gap:6px;min-width:138px}
+ .heroes button strong{font-size:14px}
+ .game .heroes button small{font-size:12px}
+ .game .heroes .avatar{outline:none}
+ .versus .sigil{transform:none}
+ .unitLabel{font-size:10px;letter-spacing:1px}
+ .page .row{gap:4px;flex-direction:column}
+ .travel{min-height:32px;font-size:13px;padding:4px}
+ .page .connected{font-size:11px}
+ .rates small .sigil{display:none}
+ .rates b{font:600 14px Alegreya;overflow-wrap:anywhere}
+ .battleHeads{padding-inline:6px}
+ .layout{gap:4px}
+}
+.atlas{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;gap:12px}
+.destinations{position:relative;display:flex;flex-direction:column;overflow:auto;max-height:74svh;gap:6px;scrollbar-color:#917448 #101728}
+.destinations button,.encounters button{text-align:left;justify-content:start;padding:6px;font-size:16px;gap:10px;line-height:1.15}
+.destinations button{flex:none}
+.destinations button[aria-pressed=true],.encounters button[aria-pressed=true]{background:#3b3041;box-shadow:inset 3px 0 #dba34e}
+.destinations .mapArt{width:66px;height:54px;flex:none;background-position-x:center;outline:1px solid #927249}
+.destinations small,.encounters small{margin-top:3px;font-size:14px}
+.encounters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:6px}
+.atlasPage h2{font-size:25px}
+.atlasPage .stage{background:#0d1424;outline:2px solid #6c573e}
+@media(max-width:1100px){
+ .atlas{grid-template-columns:minmax(0,1fr)}
+ .destinations{flex-direction:row;padding:2px 0 6px}
+ .destinations button{width:190px}
+}
+@media(max-width:620px){
+ .destinations button{font-size:14px;width:166px}
+ .destinations .mapArt{width:42px;height:40px}
+ .encounters{grid-template-columns:1fr 1fr}
+ .encounters button{padding:3px;font-size:14px;gap:4px;overflow-wrap:anywhere}
+ .atlasPage h2{font-size:20px}
+ .atlasPage .stage{margin-inline:-14px}
+ .atlasPage button.primary{font-size:14px;padding:6px}
+}
+.portraitFrame{display:grid;flex:none}
+.heroes button .portraitFrame .avatar{outline:2px solid currentColor}

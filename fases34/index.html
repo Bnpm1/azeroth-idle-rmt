@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azeroth Idle · Fases 3 e 4</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at top,#233554,#080e18 70%) fixed;color:#ffdb96;text-align:center;font:16px system-ui;padding:16px}
+header{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:#cdb893}
+h1{font:700 28px Georgia;margin:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:920px;margin:auto}
+button,select{border:1px solid #725939;background:#151e33;color:#fff2d5;padding:8px 12px;min-height:44px;font:inherit}
+button[aria-pressed=true]{background:#642825;border-color:#ffce77}
+img{display:block;max-width:100%;margin:16px auto;box-shadow:0 0 0 1px #c8985b,0 5px 20px #0006}
+</style>
+<header>Azeroth Idle · Fases 3 e 4</header>
+<h1>Galeria do reino</h1>
+<nav><select aria-label="Largura da tela"><option>390</option><option>320</option><option>1024</option><option>1366</option></select></nav>
+<img alt="">
+<script>
+const nav=document.querySelector('nav'),width=document.querySelector('select'),img=document.querySelector('img')
+let page='Mercado'
+function draw(){
+ for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===page)
+ width.disabled=page==='Ataques'
+ if(page==='Chefe'&&['320','1024'].includes(width.value))width.value=width.value==='320'?'390':'1366'
+ img.src=page==='Ataques'?'chefes-fase4.gif':page+'-'+width.value+'.png'
+ img.alt=page+' · captura de demonstração'
+}
+for(const name of ['Combate','Box','Mapas','Alquimia','Estoque','Templo','Mercado','Comparar','RMT','Passe','Carteira','VIP','Chefe','Ataques']){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{page=name;draw()};nav.append(b)
+}
+width.onchange=draw;draw()
+</script></html>

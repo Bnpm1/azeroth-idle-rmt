@@ -1,0 +1,27 @@
+[Unit]
+Description=Azeroth Idle
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=azeroth-idle
+WorkingDirectory=/opt/azeroth-idle
+EnvironmentFile=/etc/azeroth-idle.env
+Environment=NODE_ENV=production CLOUDFLARE_TUNNEL=1 DB_PATH=/var/lib/azeroth-idle/game.sqlite PORT=3000
+ExecStart=/usr/bin/env node --import tsx server/index.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictSUIDSGID=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,39 @@
+vite v5.4.21 building for production...
+transforming...
+✓ 96 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                                        0.39 kB │ gzip:  0.28 kB
+../dist/assets/khadgar-222080606830209f-C_w89ABj.png      1.04 kB
+../dist/assets/lich_rei-96d0b0ba689a1e66-ClkhYLqR.png     1.42 kB
+../dist/assets/malfurion-2922b504ad0ae4d7-BU7vd0nE.png    1.43 kB
+../dist/assets/saurfang-69d9f8b218d930e2-B9ZPwnAU.png     1.44 kB
+../dist/assets/uther-cfee564a5b796065-CNWNi0v1.png        1.45 kB
+../dist/assets/sylvanas-e9f65d1df671a1e6-Bb-J37ID.png     1.54 kB
+../dist/assets/jaina-fe104a5a2d8e627c-DHZ2kj90.png        1.54 kB
+../dist/assets/tyrande-00786adfd18fa23a-C6Wehz71.png      1.90 kB
+../dist/assets/guldan-e1b709a7c0423a88-BzNhL4KY.png       2.05 kB
+../dist/assets/akama-2698766e4632107d-DvqWEXBu.png        2.14 kB
+../dist/assets/kiljaeden-40b0598063d77cc4-DtrWpPtW.png    2.20 kB
+../dist/assets/mograine-563e8c43540b6b07-CtUokNFm.png     2.26 kB
+../dist/assets/kelthuzad-e3bfd169a2fabccf-BRaLlzqV.png    2.44 kB
+../dist/assets/ragnaros-c23595e5a81b0739-uWLs-fcJ.png     2.56 kB
+../dist/assets/illidan-bc401d95d2b6af1c-C3VOYWb5.png      2.56 kB
+../dist/assets/sylvanas-DLBK1_GA.png                    166.10 kB
+../dist/assets/lich_rei-Co57DaGf.png                    182.85 kB
+../dist/assets/saurfang-c3RZ-YhZ.png                    240.58 kB
+../dist/assets/malfurion-Dh6NIgjD.png                   246.56 kB
+../dist/assets/uther-CqFm2bfH.png                       270.09 kB
+../dist/assets/jaina-C7d36qga.png                       277.73 kB
+../dist/assets/khadgar-D-Eh1bd3.png                     287.96 kB
+../dist/assets/guldan-CVDFznVq.png                      291.91 kB
+../dist/assets/kelthuzad-QBq4Po-i.png                   322.22 kB
+../dist/assets/illidan-B0NHw_P4.png                     333.66 kB
+../dist/assets/kiljaeden-BKA8l23y.png                   339.10 kB
+../dist/assets/tyrande-qwlgruS_.png                     360.25 kB
+../dist/assets/akama-BiMRrJZX.png                       405.67 kB
+../dist/assets/mograine-COYmDsxJ.png                    422.91 kB
+../dist/assets/ragnaros-B2mzfTvl.png                    469.34 kB
+../dist/assets/index-CO6G5d2a.css                        33.04 kB │ gzip:  8.99 kB
+../dist/assets/index-B4gO5qhq.js                        289.11 kB │ gzip: 89.22 kB
+✓ built in 1.53s

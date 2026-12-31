@@ -1,0 +1,85 @@
+.game .hunt .battlefield .stage{background:radial-gradient(ellipse at center,#24364c 15%,#080e19 88%)}
+.game .hunt .rates b{font-variant-numeric:tabular-nums}
+.game .hunt .rates>div:first-child,.game .hunt .rates>div:nth-child(3){background:linear-gradient(90deg,transparent,#fed6850c,transparent)}
+.game .hunt .goal[data-danger=true]{border-color:#eb7852;background:#411e27}
+.game .hunt .battleHeads .meter{height:12px}
+@media(max-width:900px) and (max-height:800px){
+ .game .hunt>.arena{grid-row:1}
+ .game .hunt>.rates{grid-row:2}
+ .game .hunt>.goal{grid-row:3}
+}
+@media(max-width:900px) and (max-height:500px) and (orientation:landscape){
+ .game{padding:env(safe-area-inset-top) calc(76px + env(safe-area-inset-right)) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .game .dock{inset:0 0 0 auto;width:calc(74px + env(safe-area-inset-right));padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) 0;border:0;border-left:2px solid #af874a;grid-template-columns:1fr;grid-template-rows:repeat(5,1fr);overflow:auto}
+ .game .dock button{font-size:14px;min-height:44px}
+ .game footer{position:static;padding:5px 8px}
+ .game[data-section=Combate]{display:flex;flex-direction:column}
+ .game[data-section=Combate] header{order:3;position:static}
+ .game[data-section=Combate] .layout{margin:0;width:100%;padding:2px 6px;gap:0}
+ .game[data-section=Combate] main{display:flex;flex-direction:column}
+ .game[data-section=Combate] main>fieldset{order:-1}
+ .game[data-section=Combate] .page{margin:4px 0}
+ .game .hunt{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ .game .hunt>*{grid-column:1/-1}
+ .game .hunt>.arena{grid-row:1;grid-column:1;align-self:start;width:100%;margin:0;border:0;box-shadow:var(--inlay)}
+ .game .hunt>.arena .battleHeads{min-height:48px;font-size:14px;line-height:1.1;padding:3px 6px}
+ .game .hunt>.arena .battleHeads :is(.avatar,.unitLabel){display:none}
+ .game .hunt>.arena .battleHeads .meter{margin:2px 0;height:8px}
+ .game .hunt>.arena .ticker{padding:0 4px;min-height:44px}
+ .game .hunt>.arena .stage{width:100%}
+ .game .hunt>.rates,.game .hunt>.goal,.game .hunt>.supplies{grid-row:auto}
+ .game .hunt .rates small .sigil{display:none}
+ .game .hunt .theater .arena{grid-column:auto}
+}
+@media(min-width:640px) and (max-width:900px) and (max-height:500px) and (orientation:landscape){
+ .game .hunt{grid-template-columns:minmax(0,1fr) 182px;align-items:start}
+ .game .hunt>.arena{grid-row:1/4}
+ .game .hunt>.rates,.game .hunt>.goal,.game .hunt>.supplies{display:grid;grid-column:2;grid-template-columns:1fr}
+ .game .hunt>.rates{grid-template-columns:1fr 1fr;gap:3px}
+ .game .hunt>.rates>div{display:grid;justify-items:center;gap:2px;line-height:1.1}
+ .game .hunt>.supplies{font-size:14px;padding:5px}
+ .game .hunt>.supplies .relic{display:none}
+}
+
+/* Four seals correspond to the same thresholds as the raid impact. */
+.game .arena[data-boss] .battleHeads{
+ background:linear-gradient(112deg,#14293e,#131522 45%,#341725 68%,#591f28);
+ border-bottom-color:#c78c46
+}
+.arena[data-boss] .battleHeads>div:last-child .meter{position:relative;box-shadow:0 0 0 1px #1a0a0d,0 0 0 2px #aa753b}
+.arena[data-boss] .battleHeads>div:last-child .meter:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#522517 calc(25% - 2px) calc(25% - 1px),#ffdd93 calc(25% - 1px) 25%)
+}
+.game .arena[data-boss] .versus{
+ background:radial-gradient(circle,#882833,#361327 54%,#ffd584 56%,#99511e 65%,transparent 67%);
+ color:#ffdb97
+}
+.game .arena[data-boss] .battlefield:after{
+ content:"";position:absolute;pointer-events:none;inset:0;
+ background:linear-gradient(135deg,#ffe097 5px,#663325 6px 8px,#d19c54 9px 10px,transparent 11px) left top,
+ linear-gradient(225deg,#ffe097 5px,#663325 6px 8px,#d19c54 9px 10px,transparent 11px) right top,
+ linear-gradient(45deg,#ffe097 5px,#663325 6px 8px,#d19c54 9px 10px,transparent 11px) left bottom,
+ linear-gradient(315deg,#ffe097 5px,#663325 6px 8px,#d19c54 9px 10px,transparent 11px) right bottom;
+ background-repeat:no-repeat;background-size:18px 18px;box-shadow:inset 0 0 0 1px #eeb26275
+}
+.game [data-treasure=true]{
+ background:linear-gradient(115deg,#44301a,#211735 48%,#18273c);
+ box-shadow:inset 0 0 0 1px #d0a059,0 0 12px #ffbd4c4d
+}
+.game .reveal.astralLoot{background:linear-gradient(115deg,#133745,#252047 52%,#10404b);box-shadow:0 0 14px #79f4ff91}
+@media(prefers-reduced-motion:no-preference){
+ .game .arena:not([data-still]) .reveal[data-treasure=true]{animation:loot .24s steps(6),discovery .85s ease-out}
+ @keyframes discovery{30%{box-shadow:0 0 0 2px #ffdb89,0 0 18px #ffcc6999}}
+}
+.game .arena[data-still] .reveal{animation:none}
+.chronicle .records{overflow:auto;max-height:min(50dvh,480px);overscroll-behavior:contain}
+.chronicle article{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 3px;border-bottom:1px solid #89623b80}
+.chronicle article small{display:block;line-height:1.35}
+.chronicle button{min-height:44px}
+.chronicle button[aria-pressed=true]{color:#ffe29e;border-color:#f2bc6d;background:#55321f}
+@media(max-width:400px){
+ .chronicle article{grid-template-columns:minmax(0,1fr) auto;gap:5px}
+ .chronicle article button{padding:4px 7px;min-width:44px}
+ .chronicle article .avatar{display:none}
+}

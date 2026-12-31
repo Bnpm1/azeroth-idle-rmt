@@ -1,0 +1,329 @@
+/* Banners, seals and recessed tabs use the regional colour of the current page. */
+.game{--cut:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.game .page:not([data-page=Combate]){clip-path:var(--cut);border:none;padding-block:0;box-shadow:inset 0 2px #926738,inset 0 -2px #926738}
+.game .page:not([data-page=Combate]):before{display:none}
+.game .page .crest{isolation:isolate;border-radius:50%;margin-left:6px;background:radial-gradient(var(--tint),#0d1526);border-color:#f9ca77}
+.pennant{position:absolute;inset:-26px -8px -13px;background:linear-gradient(90deg,#402729,#bd874b 5%,var(--tint) 7%,#0e1428 48%,var(--tint) 93%,#bd874b 95%,#402729);clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);z-index:-2}
+.game .page .crest:before{inset:-2px;width:auto;height:auto;transform:none;border-radius:50%;background:radial-gradient(var(--tint),#071226);z-index:-1;box-shadow:inset 0 0 0 2px #101528,inset 0 0 0 3px #89532b,0 2px 0 #13121b}
+.game .page .crest:after{bottom:-8px}
+.game .routes .navGroup button:not(:hover):not([aria-current]),.game .allRoutes button:not(:hover):not([aria-current]){
+ background:none;border-color:transparent;box-shadow:none;color:#e6ddc9
+}
+.game .routes :is(.navGroup,.allRoutes) button[aria-current=page]{
+ background:linear-gradient(90deg,var(--tint),#151e30);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%);border:0
+}
+.allRoutes section{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.allRoutes h3{grid-column:1/-1;font:600 13px Alegreya;letter-spacing:.16em;text-transform:uppercase;color:#f2c37d;border-bottom:1px solid #ae814459;padding-bottom:4px}
+.game .allRoutes button{grid-column:auto;justify-content:flex-start;padding:6px;font-size:16px}
+.game .routes .teamLink{width:100%}
+.game .switches:not(.currencyTabs){display:flex;gap:0;border-bottom:1px solid #9e7848}
+.game .switches:not(.currencyTabs) button{
+ min-width:0;padding:7px 4px;background:transparent;border:0;box-shadow:none;min-height:44px;color:#ccc6ba
+}
+.game .switches:not(.currencyTabs) button[aria-pressed=true]{
+ background:linear-gradient(transparent,color-mix(in srgb,var(--tint) 85%,transparent));
+ color:#ffdf98;box-shadow:inset 0 -3px #eabb65
+}
+.game .filters,.game .vault.exchange,.autoRules,.asideNote{
+ background:none;box-shadow:none;border:0;border-bottom:1px solid #a98c5f61;padding:0 6px;display:block
+}
+.game .exchange:before{display:none}
+.game :is(.filters,.exchange,.autoRules,.asideNote)>summary{cursor:pointer;line-height:1.3;padding:10px 0;color:#ffdda0;min-height:42px}
+.autoRules summary span{float:right;color:#94e4c9}
+.autoRules .controls{margin-bottom:10px}
+.game .exchange span,.asideNote small{display:block;margin-bottom:10px}
+.game :is(.mapTools,.collectionPage>.line:first-child){box-shadow:none;border:0;background:none;padding:2px 0}
+.game .boxGrid button{border:0;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--quality) 22%,#101b2e),#0d1525 69%);clip-path:var(--cut);box-shadow:inset 0 2px var(--quality)}
+.game .boxGrid button[aria-pressed=true]{background:radial-gradient(ellipse at center,#70502e,#191525);box-shadow:inset 0 0 0 2px #ffda83}
+.game .boxGrid button .avatar{outline:none}
+.game .boxGrid button:focus-visible,.game button:focus-visible{outline:2px solid #ffeabe;outline-offset:-3px}
+.game .boxGrid button:focus-visible{box-shadow:inset 0 0 0 3px white}
+.game .profile .soulCard>.row{border:0;background:radial-gradient(ellipse at 22% 48%,#385a77,transparent 70%)}
+.game .profile .showpiece{border-radius:50%;border:2px solid #bb9151;box-shadow:0 0 0 3px #0b1624,0 0 0 4px #644424}
+.game .profile .soulCard>.row{gap:15px}
+.game .destinations button{background:linear-gradient(90deg,#243752,transparent);box-shadow:none;border:0;border-bottom:1px solid #92714a70}
+.game .destinations .mapArt{border-radius:50%;outline:2px solid #c39252;box-shadow:0 0 0 4px #111826;width:54px}
+.game .encounters button{border:0;background:#162033;box-shadow:none;clip-path:var(--cut)}
+.game .altar>span:not(.avatar){border-radius:50%;border:1px solid #dbbc87;background:radial-gradient(#2b244c,#090b19);box-shadow:0 0 0 2px #120f24,0 0 0 3px #856496}
+.game .ritualInfo,.game .vault .metrics,.game .perks{background:none;border:0;gap:0}
+.game .ritualInfo b,.game .vault .metrics b{background:none;border-right:1px solid #a4844c72}
+.game .ritualInfo b:last-child,.game .vault .metrics b:last-child{border:0}
+.game .perks span{background:none;border-bottom:1px solid #997e5059}
+.game .perks span:nth-child(3n){background:linear-gradient(90deg,transparent,#84503369,transparent)}
+.game .perks span:nth-child(-n+3){color:var(--edge)}
+.game .economy .entry{border:none;border-bottom:1px solid #997e5059;background:none;box-shadow:none;margin:0;padding:6px}
+.game .entry span{color:#a6ebbb}
+.game .entry[data-debit=true] span{color:#ffac93}
+/* Shelves keep stock, price and purchase together. */
+.game .shelves{gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr))}
+.game .supplyItem,.game .supplyItem.equipped{
+ grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"icon stock purchase" "equip stock purchase";
+ align-items:center;gap:3px 12px;padding:12px;background:linear-gradient(100deg,#1c3439,#111d2b 76%);box-shadow:none;border:0;border-bottom:1px solid #9d8758aa;clip-path:var(--cut)
+}
+.game .supplyItem.equipped{background:linear-gradient(100deg,#265443,#12212c);box-shadow:inset 3px 0 #7ce9b2}
+.game .supplyItem .relic{grid-area:icon;justify-self:center;border-radius:50%;outline:1px solid #ba9356}
+.stock{grid-area:stock}
+.stock small{margin-top:4px}
+.purchase{grid-area:purchase;text-align:center}
+.purchase b{display:block;margin-bottom:6px}
+.game .supplyItem .equip{grid-area:equip;padding:2px 3px;min-height:36px;font-size:15px;color:#8defc7;background:none;box-shadow:none;border:0}
+.game .supplyItem .equip[aria-pressed=true]{background:none;color:#afffbc;border:none}
+/* One continuous reward path with a seal for each level. */
+.trailLabels{display:none}
+.game .track{background:linear-gradient(#977141,#977141) center 24px / 80% 2px no-repeat}
+.game .track .tier{background:none;box-shadow:none;outline:none;border:0;padding:0;gap:6px}
+.game .track .tier b{display:grid;place-items:center;border-radius:50%;width:48px;height:48px;border:2px solid #a57a45;background:#151a2d;font:600 15px Alegreya}
+.game .track .tier button{clip-path:var(--cut);border:none;gap:2px;min-width:0}
+.game .track .tier button small{color:inherit;font-size:14px}
+@media(max-width:900px){
+ .game .dock{gap:0;border-top:2px solid #ac824d;padding-top:1px;background:linear-gradient(#1a263a,#0b101e)}
+ .game .dock button{background:none;border:0;box-shadow:none;color:#d2d7e5;min-width:0}
+ .game .dock button[aria-current=page]{background:radial-gradient(ellipse at top,var(--tint),transparent 78%);color:#ffe49c;box-shadow:inset 0 3px #e1b763}
+ .game .dock button[aria-current=page] .sigil{filter:drop-shadow(0 0 4px var(--edge))}
+ .game:not([data-section=Combate]) footer{display:none}
+ .game:not([data-section=Combate]){padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .game .page:not([data-page=Combate]){min-height:64px}
+ .game .page .crest{margin-left:4px;width:36px;height:36px}
+ .game .page .pennant{inset:-20px -7px -12px}
+ .game .collectionPage .boxSearch{flex-direction:row;gap:6px}
+ .game .boxSearch input{flex:1;min-width:0}
+ .game .boxSearch select{width:40%;max-width:175px}
+ .game .collectionPage .boxWindow{height:clamp(224px,calc(100dvh - 420px),560px);scrollbar-gutter:auto}
+ .game .collectionPage,.game .pharmacy,.game .economy>.stack{gap:7px}
+ .game .collectionPage .line:first-child small{width:100%}
+ .game .destinations{scroll-snap-type:x proximity}
+ .game .destinations button{scroll-snap-align:start;width:174px}
+ .game .destinations .mapArt{width:42px;height:42px}
+ .game .atlasPage .encounters{order:1}
+ .game .atlasPage>small:last-child{order:2}
+ .game .destinations,.game .boxWindow{overscroll-behavior-inline:contain}
+ .game .vault .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .game .vault .metrics b{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+ .game .economy .marketTabs{display:grid;grid-template-columns:repeat(4,1fr)}
+ .game :is(input,select){font-size:16px;min-height:44px}
+ .game .supplyItem,.game .supplyItem.equipped{grid-template-columns:54px minmax(0,1fr) auto;gap:2px 9px;padding:8px}
+ .game .supplyItem .equip{min-height:42px}
+ .game .supplyItem .primary{min-height:44px;padding:5px 10px}
+ .game .supplyItem h3{font-size:17px}
+ .game .supplyItem .relic{width:40px;height:40px}
+ .game dialog[open]{margin:auto auto 0;width:min(540px,100%);max-width:100%;max-height:92dvh;overscroll-behavior:contain;padding:13px 12px calc(12px + env(safe-area-inset-bottom));border-width:8px;border-image-width:16px}
+ .game dialog[open]>.line:first-child{position:sticky;top:-13px;z-index:3;background:#162239;padding:8px 0 12px}
+ .game dialog[open]>.line:first-child .icon{min-height:44px;min-width:44px}
+ .game dialog .profile{background:none;border:0;box-shadow:none;padding:4px;gap:10px}
+ .game dialog .profile:before{display:none}
+ .game dialog .profile button{min-height:44px}
+ .game .allRoutes section{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .game .allRoutes section:nth-child(2) button:last-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .game .track{background:linear-gradient(#977141,#977141) 24px center / 2px 84% no-repeat}
+ .game .track .tier,.game .trailLabels{display:grid;grid-template-columns:50px 1fr 1fr;gap:6px;text-align:center}
+ .trailLabels:before{content:''}
+ .trailLabels span{color:#a4dbff;font:600 15px Runas}
+ .trailLabels span:last-child{color:#ffdb89}
+ .game .track .tier button{min-height:60px;display:grid;grid-template-columns:16px auto;align-content:center}
+ .game .track .tier button small{grid-column:1/-1}
+ .game .track .tier button span{display:none}
+ .game .track .tier button strong{font-size:14px}
+ .game .track .tier b{font-size:14px}
+}
+@media(max-width:360px){
+ .game .supplyItem .primary{font-size:14px;padding:4px}
+ .game .supplyItem h3{font-size:15px}
+ .game .track .tier button{display:flex;font-size:13px}
+ .game .track .tier button strong{font-size:13px}
+ .game .switches.marketTabs button{font-size:14px;padding-inline:1px}
+ .game .autoRules summary{font-size:14px}
+}
+.game .rosterTip{background:linear-gradient(90deg,transparent,#243958,transparent);border:none;box-shadow:none;color:#edcf91;min-height:46px}
+.game .supplyItem .equip:enabled:hover{background:#264638;color:#d9ffbb}
+@media(prefers-reduced-motion:no-preference){
+ .game dialog[open],.game .profile,.game .rewards .track,.game .pharmacy section:not([hidden]){animation:arrivePanel .19s steps(6) both}
+ .game :is(.dock button,.equip,.supplyItem .primary,.boxGrid button,.navGroup button) .sigil,.game .boxGrid .avatar,.game .supplyItem .relic{transition:translate .14s steps(3)}
+ .game :is(.dock button,.navGroup button)[aria-current] .sigil,.game .boxGrid button[aria-pressed=true] .avatar{translate:0 -2px}
+ .game .supplyItem:focus-within .relic{translate:0 -3px}
+ @keyframes arrivePanel{from{opacity:.55;translate:0 7px}to{opacity:1;translate:0 0}}
+ @media(max-width:900px){
+  .game dialog[open]{animation:drawSheet .22s cubic-bezier(.2,.75,.35,1)}
+  @keyframes drawSheet{from{translate:0 48px;opacity:.5}}
+ }
+}
+@media(max-width:900px){
+ .game .autoRules summary{min-height:44px}
+ .game .atlasPage .encounters button{min-height:55px}
+ .game .supplyItem .equip{min-height:44px}
+ .game .boxWindow{overscroll-behavior-y:auto}
+}
+.trio,.guideArt,.track{touch-action:pan-y pinch-zoom}
+
+/* Livro de leilões */
+.game .exchangeBook{gap:8px}
+.lots{border-top:1px solid #957340}
+.game button.auctionRow{
+ width:100%;display:grid;grid-template-columns:52px 1fr auto 10px;align-items:center;gap:14px;
+ padding:14px 16px;background:linear-gradient(100deg,#24314a88,transparent);border:0;
+ border-bottom:1px solid #455168;box-shadow:none;text-align:left;font:inherit;color:#ffe6ac;
+}
+.game .auctionRow:is(:hover,[aria-expanded=true]){background:linear-gradient(100deg,#56402a,#222e44);border-color:#dfaf63}
+.auctionRow:after{content:'›';line-height:12px;font-size:24px;color:#edbb6c}
+.auctionRow[aria-expanded=true]:after{transform:rotate(90deg)}
+.lotSeal{display:grid;place-items:center;background:radial-gradient(#364056,#080e19);border-radius:50%;box-shadow:0 0 0 1px currentColor,0 0 0 3px #100e12;height:48px;width:48px}
+.lotName,.lotPrice{display:grid;gap:4px;overflow-wrap:anywhere;white-space:normal}
+.lotName em{font-style:normal;color:#81f4de}
+.lotPrice{text-align:right}
+.lotBody{padding:12px;background:#090f1e88;border-bottom:1px solid #ad8652}
+.lotBody input{min-width:54px;flex:1}
+@media(max-width:700px){
+ .game button.auctionRow{padding:12px 5px;gap:8px;grid-template-columns:48px 1fr minmax(74px,31%) 9px}
+ .game .auctionRow small{font-size:13px;line-height:1.15}
+ .lotBody form{flex-wrap:wrap}
+}
+.lotBody .soulCard>.row>div{min-width:0}
+.lots article{scroll-margin-top:58px}
+.game .lotBody form button{min-height:44px;font-size:15px}
+
+/* Coleção de medalhões e cartografia */
+.game .boxGrid button{
+ position:relative;isolation:isolate;grid-template-rows:16px 48px 28px 16px;
+ background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--quality) 34%,#172235),#0c1221 70%);
+ box-shadow:inset 0 -1px var(--quality);clip-path:polygon(0 8px,26% 8px,34% 0,66% 0,74% 8px,100% 8px,100% 88%,88% 100%,12% 100%,0 88%)
+}
+.game .boxGrid button:before{
+ content:"";position:absolute;z-index:-1;top:16px;left:calc(50% - 24px);width:46px;height:46px;
+ border-radius:50%;border:1px solid var(--quality);box-shadow:0 0 0 2px #070e19,0 0 0 3px #91734b,inset 0 0 14px #080917
+}
+.game .boxGrid button[data-rank="3"]:before{border-radius:38% 38% 46% 46%}
+.game .boxGrid button:is([data-rank="4"],[data-rank="5"]):before{border-radius:16px;rotate:45deg;width:40px;height:40px;left:calc(50% - 21px);top:18px;box-shadow:0 0 0 2px #311824,0 0 0 3px var(--quality),0 0 14px var(--quality)}
+.game .boxGrid button[data-astral=true]:before{border:2px solid #d9ffff;box-shadow:0 0 12px 2px #69ecff}
+.game .boxGrid button .avatar{background-color:transparent;box-shadow:none;filter:drop-shadow(0 2px 1px #010512)}
+.game .boxGrid button b{background:linear-gradient(90deg,transparent,#090e1e 24% 76%,transparent);width:76%;color:#ffe6a0;font-size:14px}
+.game .boxGrid button>span:not(.avatar){margin-top:3px;font-size:14px}
+.game .destinations button[aria-pressed=true]{box-shadow:inset 3px 0 #ffcf7d;background:linear-gradient(90deg,#504528,#132a37)}
+.game .encounters [data-owned=true]{box-shadow:inset 0 -2px #4a9989}
+.game .encounters [data-boss=true]{background:radial-gradient(ellipse at left,#652b34,#231826);color:#ffce89}
+.game .encounters [aria-pressed=true]{box-shadow:inset 0 0 0 2px #edbf75}
+.game .atlasPage .meter{height:6px;margin:0}
+.game .goal[data-danger=true]{background:linear-gradient(90deg,#672435,#20131d);color:#ffdab1}
+.game .hunt .supplies{border-color:#765130;background:linear-gradient(#251d1d,#101826);box-shadow:inset 0 2px #a87641}
+.game .hunt .rates{border-inline:none;background:linear-gradient(90deg,#182538,#0d1627,#182538)}
+
+/* Oficina e santuário */
+.stockStrip{display:flex;align-items:center;justify-content:center;gap:8px;color:#bdf9dc;background:linear-gradient(90deg,transparent,#20453f,transparent);padding:5px}
+.game .pharmacy .supplyItem{border-bottom:5px ridge #926643;background:radial-gradient(ellipse at 9% 80%,#59402a,#1c202a 70%);padding-bottom:8px}
+.game .pharmacy .supplyItem.equipped{background:radial-gradient(ellipse at 9% 60%,#276850,#0d2528 80%);border-color:#dab175}
+.game .supplyItem .relic{filter:drop-shadow(0 0 5px #ffbd5355)}
+.ritualArc{position:absolute;inset:26px;border-radius:50%;background:conic-gradient(#efddff var(--arc),transparent 0);mask:radial-gradient(closest-side,transparent 94%,black 95%);pointer-events:none}
+.game .altar>span[data-lit=true]{background:#654098;box-shadow:0 0 0 2px #f3d8ff,0 0 14px #c587ff}
+.game .altar:has([data-lit=true])>b{color:white;text-shadow:0 0 10px #dd88ff}
+@media(prefers-reduced-motion:no-preference){
+ .altar.lit .ritualArc{animation:consecrate 1.65s steps(15) both}
+ @keyframes consecrate{0%{scale:.2}45%{scale:1.2;opacity:1}100%{scale:1;opacity:0}}
+}
+
+/* Leilões */
+.tradeShortcuts{display:flex;gap:6px}
+.tradeShortcuts button{padding:4px 10px;min-height:44px;font-size:15px;color:#e0c391;background:#121c2d;border:1px solid #5a503b;clip-path:var(--cut)}
+.tradeShortcuts button[aria-pressed=true]{background:#673d26;color:#ffedc1;border-color:#ffcf74}
+.tradeDesk,.tradeDesk>*{min-width:0}
+.tradeDesk .lotBody{background:linear-gradient(#1b2b40,#0d1320);border-block:2px solid #b28752;gap:10px}
+.lotBody select{width:100%}
+.game .lotBody .soulCard>.row{align-items:center;gap:12px}
+.game .lotBody .showpiece{background:radial-gradient(#484363,#111322);border:1px solid #ae8758;border-radius:50%}
+.game .tradeDesk .expiry{color:#abbcce;font-size:13px}
+.bidActions{border-top:1px solid #9c7848;padding-top:9px;background:#101827;z-index:1}
+.game .bidActions button{min-height:44px}
+@media(min-width:1100px){
+ .tradeDesk{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(350px,1fr);gap:16px;align-items:start}
+ .tradeDesk>.lotBody{position:sticky;top:68px;overflow:auto;max-height:calc(100dvh - 116px);scrollbar-width:thin}
+ .game .tradeDesk button.auctionRow{padding:14px 6px;gap:9px;grid-template-columns:48px 1fr minmax(76px,31%) 9px}
+ .game .tradeDesk .lotPrice small{font-size:14px}
+ .tradeDesk .auctionRow[aria-expanded=true]:after{transform:none}
+}
+@media(max-width:1099px){
+ .tradeDesk dialog[open]{margin:auto auto 0;max-height:95dvh;max-width:100%;width:min(520px,100%);padding:10px}
+ .tradeDesk dialog .lotBody{padding:4px 0;border:none;background:none}
+ .tradeDesk dialog .bidActions{position:sticky;bottom:-10px;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 12px #0a0f18}
+ .game .tradeDesk :is(input,select){font-size:16px;min-height:44px}
+ .game .tradeDesk .lotBody .showpiece{flex:0 0 auto}
+}
+@media(max-height:480px){.tradeDesk dialog .bidActions{position:static}}
+@media(max-width:530px){
+ .tradeShortcuts button{flex:1;font:600 14px Alegreya;padding:3px 1px;white-space:nowrap}
+ .game .tradeDesk .lotPrice small:last-child{color:#ffda9b}
+ .game .tradeDesk .expiry{font-size:12px}
+}
+
+/* Trilha, tesouraria e brasão */
+.game .rewards .chapter{background:linear-gradient(90deg,#3b2b1c,transparent);padding:6px 12px;border-left:2px solid #d0a45d}
+.game .rewards .chapter small{color:#fbdc99}
+.game .rewards .chapter .meter{height:7px}
+.game .track .tier[data-unlocked=true] b{color:#bcffd9;border-color:#67cca5;background:#143a37}
+.game .track .tier.nextTier b{background:radial-gradient(#844720,#241927);border-color:#ffe091;color:#fff3c8;box-shadow:0 0 14px #ffb73680}
+.game .track .tier button:enabled{background:linear-gradient(135deg,#1b5944,#0b2428);box-shadow:inset 0 0 0 2px #87e4b1}
+.game .treasury .metrics b{background:radial-gradient(ellipse at top,#59452a,transparent 75%);overflow-wrap:anywhere}
+.game .treasury .metrics b:nth-child(2){background:radial-gradient(ellipse at top,#184460,transparent 75%);color:#98e6ff}
+.game .treasury .metrics b:nth-child(3){background:radial-gradient(ellipse at top,#184143,transparent 75%)}
+.ledgerRow h4{margin:8px 0;padding:5px 8px;background:linear-gradient(90deg,#2e3648,transparent);color:#ffda9a}
+.game .ledgerRow .entry{border-left:2px solid #53af8a;font-variant-numeric:tabular-nums;padding-left:12px}
+.game .ledgerRow .entry[data-debit=true]{border-left-color:#cf7565}
+.releaseTime{padding:8px;border-left:2px solid #cfa56f;background:#37281f}
+.game .royalHall{background:radial-gradient(ellipse at 50% 0,#472758,#17182d 62%,#0d1122)}
+.royalCrest{display:grid;justify-items:center;gap:6px;padding:12px 0 16px;text-align:center}
+.game .royalCrest .sigil{scale:2;margin:18px;filter:drop-shadow(0 0 5px #d490ff)}
+.game .royalCrest h2{color:#ffdf98;font-size:24px}
+.royalCrest b{color:#e6c1ff;font:600 15px Alegreya;letter-spacing:.08em}
+.game .royalCrest:has(.sigil){background:linear-gradient(90deg,transparent,#0003,transparent)}
+@media(max-width:900px){
+ .game :is(.mapTools,.collectionPage,.economy,.sanctuary,.pharmacy) :is(button,select,input,summary){min-height:44px}
+ .game :is(input,select):not(.ticker select){font-size:16px}
+
+}
+.tradeDesk .lotBody label{display:grid;gap:5px}
+.tradeDesk .lotBody label select{font:16px Alegreya;letter-spacing:normal}
+@media(min-width:1100px) and (min-height:680px){
+ .tradeDesk>.lotBody .bidActions{position:sticky;bottom:-12px;padding:10px 0}
+}
+@media(max-width:900px){
+ .tradeDesk dialog[open]{scroll-padding-block:80px 150px}
+ .game .boxGrid button small{font-size:13px;line-height:16px}
+ .game .boxGrid button>span:not(.avatar){margin:0}
+}
+
+/* A second, focused view leaves the original arena paused and in place. */
+.game button.expandBattle{
+ position:absolute;right:2px;bottom:2px;width:44px;height:44px;min-height:44px;padding:0;
+ border:none;background:none;box-shadow:none;color:#ffe2a2
+}
+.expandBattle span{display:grid;place-items:center;width:30px;height:30px;border:1px solid #b08a53;background:#0b1428df;font:22px/1 sans-serif}
+.game dialog[open]:has(.theater){
+ width:min(1500px,100vw);max-width:100vw;max-height:100dvh;margin:auto;
+ padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at top,#263b53,#080e19);border-image-width:20px
+}
+.game dialog[open]:has(.theater)>.line:first-child{top:-8px;margin:0;padding:0;background:none;position:relative;border:0}
+.game dialog:has(.theater)::backdrop{background:#050812f7}
+.game .hunt .theater .arena{margin:0;border:none;box-shadow:none}
+.theater .battlefield .stage{background:#070d1a}
+.focusStats{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:8px;font:600 16px Alegreya;color:#ffe0a0;padding-top:6px}
+.focusStats .sigil{vertical-align:middle}
+.game .hunt .theater .ticker strong{min-width:0}
+@media(max-width:900px){
+ .game .dock,.game header>.line{padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right))}
+ .game header{padding-top:env(safe-area-inset-top)}
+ .game .layout{padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+ .game :is(input,button,select,summary){scroll-margin-block:78px 115px}
+ .game dialog :is(input,button,select,summary){scroll-margin-block:4px}
+ .game .hunt .theater .ticker{flex-wrap:nowrap}
+ .game dialog[open]:has(.theater) h2{font-size:18px}
+ .game .hunt .theater .battleHeads>div{min-width:0}
+ .focusStats{font-size:14px}
+}
+@media(max-height:499px) and (orientation:landscape){
+ .game button.expandBattle{top:2px;bottom:auto}
+ .game dialog[open]:has(.theater){padding-block:2px;border-width:3px;overflow:auto}
+ .game dialog[open]:has(.theater)>.line:first-child{position:absolute;z-index:2;right:max(5px,env(safe-area-inset-right));top:1px}
+ .game dialog:has(.theater)>.line:first-child :is(h2),.game dialog:has(.theater)>.line:first-child:after{display:none}
+ .game .hunt .theater .battleHeads{padding-right:48px;min-height:44px;line-height:1.1}
+ .theater .battleHeads :is(.unitLabel,.avatar),.theater .focusStats{display:none}
+ .game .hunt .theater .ticker{padding:0}
+}

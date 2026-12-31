@@ -1,0 +1,289 @@
+﻿Personagem;Quadro;Pixels alterados;Largura anterior;Largura atual;Altura anterior;Altura atual
+Alleria Correventos;1;430;76;76;91;91
+Alleria Correventos;2;431;76;76;92;92
+Alleria Correventos;3;444;76;76;92;92
+Alleria Correventos;4;432;76;76;91;91
+Alleria Correventos;5;466;76;76;89;89
+Alleria Correventos;6;480;76;76;88;88
+Alleria Correventos;7;2386;76;53;89;89
+Alleria Correventos;8;2450;76;54;90;90
+Alleria Correventos;9;2491;76;56;92;94
+Alleria Correventos;10;2562;76;58;93;98
+Alleria Correventos;11;2654;76;63;94;100
+Alleria Correventos;12;0;74;74;87;87
+Alleria Correventos;13;0;87;87;83;83
+Alleria Correventos;14;2688;82;70;90;95
+Alleria Correventos;15;2507;88;57;89;90
+Alleria Correventos;16;485;76;76;89;89
+Alleria Correventos;17;475;76;76;91;91
+Alleria Correventos;18;485;76;76;93;93
+Alleria Correventos;19;460;76;76;88;88
+Alleria Correventos;20;463;76;76;90;90
+Alleria Correventos;21;0;61;61;96;96
+Alleria Correventos;22;0;56;56;100;100
+Alleria Correventos;23;0;89;89;77;77
+Alleria Correventos;24;0;77;77;63;63
+Turalyon;1;512;39;39;83;84
+Turalyon;2;515;39;39;84;85
+Turalyon;3;523;39;39;85;86
+Turalyon;4;504;39;39;84;85
+Turalyon;5;517;39;39;82;83
+Turalyon;6;518;39;39;81;82
+Turalyon;7;515;40;40;81;84
+Turalyon;8;516;41;43;83;89
+Turalyon;9;548;45;46;85;93
+Turalyon;10;568;45;46;87;98
+Turalyon;11;578;46;46;88;101
+Turalyon;12;0;57;57;79;79
+Turalyon;13;0;93;93;66;66
+Turalyon;14;541;72;73;81;82
+Turalyon;15;567;76;76;80;81
+Turalyon;16;528;39;39;82;83
+Turalyon;17;514;39;39;82;83
+Turalyon;18;513;39;39;84;85
+Turalyon;19;521;39;39;80;81
+Turalyon;20;517;39;39;82;83
+Turalyon;21;0;61;61;90;90
+Turalyon;22;0;51;51;96;96
+Turalyon;23;0;69;69;75;75
+Turalyon;24;0;64;64;66;66
+Kel'Thuzad;1;311;72;72;91;91
+Kel'Thuzad;2;315;72;72;91;91
+Kel'Thuzad;3;318;72;72;91;91
+Kel'Thuzad;4;313;72;72;91;91
+Kel'Thuzad;5;313;72;72;91;91
+Kel'Thuzad;6;373;72;72;91;91
+Kel'Thuzad;7;399;74;74;91;91
+Kel'Thuzad;8;401;74;74;91;91
+Kel'Thuzad;9;435;75;75;91;91
+Kel'Thuzad;10;437;76;76;91;91
+Kel'Thuzad;11;446;76;76;91;91
+Kel'Thuzad;12;0;69;69;88;88
+Kel'Thuzad;13;0;96;96;84;84
+Kel'Thuzad;14;408;87;87;91;91
+Kel'Thuzad;15;377;93;93;91;91
+Kel'Thuzad;16;361;87;87;91;91
+Kel'Thuzad;17;318;72;72;91;91
+Kel'Thuzad;18;332;71;71;91;91
+Kel'Thuzad;19;311;71;71;91;93
+Kel'Thuzad;20;308;72;72;91;91
+Kel'Thuzad;21;0;73;73;93;93
+Kel'Thuzad;22;0;77;77;96;96
+Kel'Thuzad;23;0;86;86;80;80
+Kel'Thuzad;24;0;83;83;68;68
+Ragnaros;1;314;78;78;80;81
+Ragnaros;2;333;78;78;80;81
+Ragnaros;3;327;78;78;80;81
+Ragnaros;4;323;78;78;80;81
+Ragnaros;5;410;78;78;80;81
+Ragnaros;6;412;78;78;87;87
+Ragnaros;7;397;79;79;89;89
+Ragnaros;8;397;81;81;85;85
+Ragnaros;9;403;81;81;83;83
+Ragnaros;10;405;82;82;83;83
+Ragnaros;11;418;81;81;82;82
+Ragnaros;12;0;76;76;77;77
+Ragnaros;13;0;98;98;73;73
+Ragnaros;14;432;88;88;80;81
+Ragnaros;15;425;78;78;80;81
+Ragnaros;16;383;85;85;80;81
+Ragnaros;17;329;78;78;80;81
+Ragnaros;18;333;79;79;80;81
+Ragnaros;19;306;79;79;80;81
+Ragnaros;20;316;78;78;80;81
+Ragnaros;21;0;81;81;86;86
+Ragnaros;22;0;75;75;90;90
+Ragnaros;23;0;88;88;73;73
+Ragnaros;24;0;85;85;65;65
+Archimonde;1;508;58;58;89;89
+Archimonde;2;487;58;58;89;89
+Archimonde;3;512;58;58;91;91
+Archimonde;4;516;58;58;90;90
+Archimonde;5;509;58;58;87;87
+Archimonde;6;561;59;61;87;87
+Archimonde;7;570;60;62;86;86
+Archimonde;8;578;66;66;89;89
+Archimonde;9;581;65;65;92;92
+Archimonde;10;594;67;67;94;94
+Archimonde;11;606;65;69;96;96
+Archimonde;12;0;77;77;86;86
+Archimonde;13;0;99;99;79;79
+Archimonde;14;611;80;80;85;85
+Archimonde;15;583;86;86;86;86
+Archimonde;16;579;89;89;88;88
+Archimonde;17;508;59;59;88;88
+Archimonde;18;515;58;58;91;91
+Archimonde;19;510;56;56;85;85
+Archimonde;20;512;58;58;88;88
+Archimonde;21;0;79;79;94;94
+Archimonde;22;0;70;70;99;99
+Archimonde;23;0;85;85;81;81
+Archimonde;24;0;78;78;72;72
+Kil'jaeden;1;416;68;68;90;90
+Kil'jaeden;2;428;69;69;90;90
+Kil'jaeden;3;426;69;69;92;92
+Kil'jaeden;4;416;68;68;91;91
+Kil'jaeden;5;412;68;68;88;88
+Kil'jaeden;6;477;68;68;89;89
+Kil'jaeden;7;471;70;70;88;88
+Kil'jaeden;8;467;71;71;93;93
+Kil'jaeden;9;485;70;71;94;94
+Kil'jaeden;10;478;72;73;95;96
+Kil'jaeden;11;477;73;74;96;97
+Kil'jaeden;12;0;88;88;86;86
+Kil'jaeden;13;0;107;107;75;75
+Kil'jaeden;14;499;91;91;85;85
+Kil'jaeden;15;490;87;87;87;87
+Kil'jaeden;16;456;90;90;89;89
+Kil'jaeden;17;418;69;69;89;89
+Kil'jaeden;18;423;73;73;93;94
+Kil'jaeden;19;417;70;70;86;86
+Kil'jaeden;20;411;69;69;88;88
+Kil'jaeden;21;0;87;87;94;94
+Kil'jaeden;22;0;84;84;98;98
+Kil'jaeden;23;0;99;99;78;78
+Kil'jaeden;24;0;96;96;69;69
+Gul'dan;1;398;65;65;88;88
+Gul'dan;2;394;65;65;89;89
+Gul'dan;3;396;65;65;90;90
+Gul'dan;4;400;65;65;89;89
+Gul'dan;5;398;65;65;86;86
+Gul'dan;6;400;65;65;85;85
+Gul'dan;7;457;65;65;86;86
+Gul'dan;8;440;65;65;88;88
+Gul'dan;9;470;66;66;90;90
+Gul'dan;10;466;70;70;92;92
+Gul'dan;11;479;71;71;93;93
+Gul'dan;12;0;73;73;84;84
+Gul'dan;13;0;104;104;72;72
+Gul'dan;14;476;88;88;83;83
+Gul'dan;15;481;91;91;84;84
+Gul'dan;16;449;92;92;87;87
+Gul'dan;17;396;65;65;87;87
+Gul'dan;18;408;66;66;91;91
+Gul'dan;19;394;66;66;85;85
+Gul'dan;20;397;65;65;87;87
+Gul'dan;21;0;72;72;94;94
+Gul'dan;22;0;71;71;99;99
+Gul'dan;23;0;99;99;76;76
+Gul'dan;24;0;87;87;66;66
+Medivh;1;472;48;48;88;88
+Medivh;2;480;48;48;89;89
+Medivh;3;495;48;48;91;91
+Medivh;4;482;48;48;90;90
+Medivh;5;458;48;48;87;87
+Medivh;6;451;48;48;86;86
+Medivh;7;463;48;48;88;88
+Medivh;8;471;48;48;90;90
+Medivh;9;492;48;48;92;92
+Medivh;10;504;59;59;94;94
+Medivh;11;496;65;65;95;95
+Medivh;12;0;76;76;85;85
+Medivh;13;0;98;98;76;76
+Medivh;14;578;79;79;86;86
+Medivh;15;555;78;78;85;85
+Medivh;16;478;78;78;86;86
+Medivh;17;475;48;48;88;88
+Medivh;18;477;50;50;93;93
+Medivh;19;461;48;48;84;84
+Medivh;20;456;48;48;87;87
+Medivh;21;0;67;67;93;93
+Medivh;22;0;60;60;96;96
+Medivh;23;0;82;82;77;77
+Medivh;24;0;76;76;65;65
+Asa da Morte (Deathwing);1;345;57;57;74;74
+Asa da Morte (Deathwing);2;351;57;57;75;75
+Asa da Morte (Deathwing);3;365;56;56;76;76
+Asa da Morte (Deathwing);4;362;55;55;75;75
+Asa da Morte (Deathwing);5;353;55;55;74;74
+Asa da Morte (Deathwing);6;344;57;57;74;74
+Asa da Morte (Deathwing);7;361;58;58;74;74
+Asa da Morte (Deathwing);8;388;59;59;75;75
+Asa da Morte (Deathwing);9;419;59;59;77;77
+Asa da Morte (Deathwing);10;420;60;61;79;79
+Asa da Morte (Deathwing);11;429;64;64;80;80
+Asa da Morte (Deathwing);12;0;67;67;73;73
+Asa da Morte (Deathwing);13;0;91;91;69;69
+Asa da Morte (Deathwing);14;419;69;69;75;75
+Asa da Morte (Deathwing);15;407;71;71;74;74
+Asa da Morte (Deathwing);16;344;74;74;74;74
+Asa da Morte (Deathwing);17;366;55;55;74;74
+Asa da Morte (Deathwing);18;391;53;54;77;77
+Asa da Morte (Deathwing);19;348;55;55;76;76
+Asa da Morte (Deathwing);20;352;56;56;74;74
+Asa da Morte (Deathwing);21;0;69;69;80;80
+Asa da Morte (Deathwing);22;0;62;62;82;82
+Asa da Morte (Deathwing);23;0;69;69;68;68
+Asa da Morte (Deathwing);24;0;65;65;58;58
+Alexstrasza;1;360;37;37;92;92
+Alexstrasza;2;361;37;37;93;93
+Alexstrasza;3;366;37;37;94;94
+Alexstrasza;4;366;37;37;93;93
+Alexstrasza;5;360;37;37;90;90
+Alexstrasza;6;395;38;38;91;91
+Alexstrasza;7;402;40;40;90;90
+Alexstrasza;8;398;41;41;95;95
+Alexstrasza;9;420;50;50;96;96
+Alexstrasza;10;424;52;52;97;97
+Alexstrasza;11;424;58;58;98;98
+Alexstrasza;12;0;67;67;88;88
+Alexstrasza;13;0;92;92;80;80
+Alexstrasza;14;437;73;73;89;89
+Alexstrasza;15;424;78;78;89;89
+Alexstrasza;16;378;39;39;90;90
+Alexstrasza;17;367;37;37;91;91
+Alexstrasza;18;372;37;37;97;97
+Alexstrasza;19;355;37;37;88;88
+Alexstrasza;20;360;37;37;91;91
+Alexstrasza;21;0;55;55;96;96
+Alexstrasza;22;0;46;46;99;99
+Alexstrasza;23;0;70;70;80;80
+Alexstrasza;24;0;57;57;67;67
+Yogg-Saron;1;380;64;64;68;68
+Yogg-Saron;2;390;64;64;69;69
+Yogg-Saron;3;374;64;64;70;70
+Yogg-Saron;4;391;64;64;69;69
+Yogg-Saron;5;386;64;64;68;68
+Yogg-Saron;6;361;64;64;68;68
+Yogg-Saron;7;379;64;64;68;68
+Yogg-Saron;8;408;64;64;70;70
+Yogg-Saron;9;408;67;67;71;71
+Yogg-Saron;10;481;67;67;73;73
+Yogg-Saron;11;515;71;71;74;74
+Yogg-Saron;12;0;72;72;68;68
+Yogg-Saron;13;0;90;90;64;64
+Yogg-Saron;14;486;81;81;68;68
+Yogg-Saron;15;427;85;85;68;68
+Yogg-Saron;16;364;64;64;68;68
+Yogg-Saron;17;362;64;64;69;69
+Yogg-Saron;18;363;64;64;71;71
+Yogg-Saron;19;359;64;64;69;69
+Yogg-Saron;20;376;64;64;68;68
+Yogg-Saron;21;0;71;71;77;77
+Yogg-Saron;22;0;68;68;81;81
+Yogg-Saron;23;0;94;94;61;61
+Yogg-Saron;24;0;82;82;53;53
+Ysera;1;342;36;36;87;87
+Ysera;2;355;36;36;87;88
+Ysera;3;375;37;37;87;88
+Ysera;4;360;37;37;87;87
+Ysera;5;344;36;36;87;87
+Ysera;6;380;37;37;87;87
+Ysera;7;381;37;38;87;87
+Ysera;8;391;41;41;87;87
+Ysera;9;417;54;54;87;87
+Ysera;10;426;56;56;87;88
+Ysera;11;453;57;57;87;88
+Ysera;12;0;59;59;84;84
+Ysera;13;0;92;92;75;75
+Ysera;14;415;84;84;87;87
+Ysera;15;411;87;87;87;87
+Ysera;16;376;38;40;87;87
+Ysera;17;360;36;36;87;87
+Ysera;18;374;36;36;87;89
+Ysera;19;347;37;37;87;87
+Ysera;20;345;36;36;87;87
+Ysera;21;0;57;57;92;92
+Ysera;22;0;47;47;95;95
+Ysera;23;0;79;79;77;77
+Ysera;24;0;69;69;65;65

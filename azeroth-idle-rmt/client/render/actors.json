@@ -1,0 +1,467 @@
+{
+  "-1": {
+    "file": "recruit",
+    "size": 48,
+    "cast": false
+  },
+  "0": {
+    "file": "0",
+    "size": 48,
+    "cast": false
+  },
+  "1": {
+    "file": "1",
+    "size": 48,
+    "cast": false
+  },
+  "2": {
+    "file": "2",
+    "size": 48,
+    "cast": false
+  },
+  "3": {
+    "file": "3",
+    "size": 32,
+    "cast": false
+  },
+  "4": {
+    "file": "4",
+    "size": 32,
+    "cast": false
+  },
+  "5": {
+    "file": "5",
+    "size": 32,
+    "cast": false
+  },
+  "6": {
+    "file": "6",
+    "size": 32,
+    "cast": false
+  },
+  "7": {
+    "file": "7",
+    "size": 48,
+    "cast": true
+  },
+  "8": {
+    "file": "8",
+    "size": 48,
+    "cast": false
+  },
+  "9": {
+    "file": "9",
+    "size": 32,
+    "cast": false
+  },
+  "10": {
+    "file": "10",
+    "size": 48,
+    "cast": false
+  },
+  "11": {
+    "file": "11",
+    "size": 48,
+    "cast": false
+  },
+  "12": {
+    "file": "12",
+    "size": 48,
+    "cast": false
+  },
+  "13": {
+    "file": "13",
+    "size": 48,
+    "cast": false
+  },
+  "14": {
+    "file": "14",
+    "size": 32,
+    "cast": true
+  },
+  "15": {
+    "file": "15",
+    "size": 48,
+    "cast": false
+  },
+  "16": {
+    "file": "16",
+    "size": 32,
+    "cast": false
+  },
+  "17": {
+    "file": "17",
+    "size": 32,
+    "cast": false
+  },
+  "18": {
+    "file": "18",
+    "size": 32,
+    "cast": false
+  },
+  "19": {
+    "file": "19",
+    "size": 48,
+    "cast": false
+  },
+  "20": {
+    "file": "20",
+    "size": 48,
+    "cast": false
+  },
+  "21": {
+    "file": "21",
+    "size": 48,
+    "cast": false
+  },
+  "22": {
+    "file": "22",
+    "size": 48,
+    "cast": true
+  },
+  "23": {
+    "file": "23",
+    "size": 48,
+    "cast": false
+  },
+  "24": {
+    "file": "24",
+    "size": 48,
+    "cast": false
+  },
+  "25": {
+    "file": "25",
+    "size": 48,
+    "cast": false
+  },
+  "26": {
+    "file": "26",
+    "size": 48,
+    "cast": true
+  },
+  "27": {
+    "file": "27",
+    "size": 48,
+    "cast": false
+  },
+  "28": {
+    "file": "28",
+    "size": 48,
+    "cast": false
+  },
+  "29": {
+    "file": "29",
+    "size": 48,
+    "cast": false
+  },
+  "30": {
+    "file": "30",
+    "size": 48,
+    "cast": false
+  },
+  "31": {
+    "file": "31",
+    "size": 48,
+    "cast": false
+  },
+  "32": {
+    "file": "32",
+    "size": 48,
+    "cast": false
+  },
+  "33": {
+    "file": "33",
+    "size": 48,
+    "cast": false
+  },
+  "34": {
+    "file": "34",
+    "size": 48,
+    "cast": false
+  },
+  "35": {
+    "file": "35",
+    "size": 48,
+    "cast": false
+  },
+  "36": {
+    "file": "36",
+    "size": 48,
+    "cast": true
+  },
+  "37": {
+    "file": "37",
+    "size": 48,
+    "cast": true
+  },
+  "38": {
+    "file": "38",
+    "size": 48,
+    "cast": false
+  },
+  "39": {
+    "file": "39",
+    "size": 48,
+    "cast": true
+  },
+  "40": {
+    "file": "40",
+    "size": 48,
+    "cast": false
+  },
+  "41": {
+    "file": "41",
+    "size": 48,
+    "cast": false
+  },
+  "42": {
+    "file": "42",
+    "size": 48,
+    "cast": false
+  },
+  "43": {
+    "file": "43",
+    "size": 48,
+    "cast": false
+  },
+  "44": {
+    "file": "44",
+    "size": 48,
+    "cast": false
+  },
+  "45": {
+    "file": "45",
+    "size": 48,
+    "cast": false
+  },
+  "46": {
+    "file": "46",
+    "size": 48,
+    "cast": false
+  },
+  "47": {
+    "file": "47",
+    "size": 48,
+    "cast": false
+  },
+  "48": {
+    "file": "48",
+    "size": 48,
+    "cast": false
+  },
+  "49": {
+    "file": "49",
+    "size": 48,
+    "cast": false
+  },
+  "50": {
+    "file": "50",
+    "size": 48,
+    "cast": true
+  },
+  "51": {
+    "file": "51",
+    "size": 48,
+    "cast": false
+  },
+  "52": {
+    "file": "52",
+    "size": 48,
+    "cast": false
+  },
+  "53": {
+    "file": "53",
+    "size": 48,
+    "cast": false
+  },
+  "54": {
+    "file": "54",
+    "size": 64,
+    "cast": true
+  },
+  "55": {
+    "file": "55",
+    "size": 64,
+    "cast": false
+  },
+  "56": {
+    "file": "56",
+    "size": 64,
+    "cast": false
+  },
+  "57": {
+    "file": "57",
+    "size": 64,
+    "cast": false
+  },
+  "58": {
+    "file": "58",
+    "size": 64,
+    "cast": true
+  },
+  "59": {
+    "file": "59",
+    "size": 64,
+    "cast": false
+  },
+  "60": {
+    "file": "60",
+    "size": 64,
+    "cast": false
+  },
+  "61": {
+    "file": "61",
+    "size": 64,
+    "cast": true
+  },
+  "62": {
+    "file": "62",
+    "size": 64,
+    "cast": true
+  },
+  "63": {
+    "file": "63",
+    "size": 64,
+    "cast": false
+  },
+  "64": {
+    "file": "64",
+    "size": 64,
+    "cast": true
+  },
+  "65": {
+    "file": "65",
+    "size": 64,
+    "cast": true
+  },
+  "66": {
+    "file": "66",
+    "size": 96,
+    "cast": false
+  },
+  "67": {
+    "file": "67",
+    "size": 64,
+    "cast": false
+  },
+  "68": {
+    "file": "68",
+    "size": 64,
+    "cast": false
+  },
+  "69": {
+    "file": "69",
+    "size": 64,
+    "cast": false
+  },
+  "70": {
+    "file": "70",
+    "size": 64,
+    "cast": false
+  },
+  "71": {
+    "file": "71",
+    "size": 64,
+    "cast": false
+  },
+  "72": {
+    "file": "72",
+    "size": 64,
+    "cast": false
+  },
+  "73": {
+    "file": "73",
+    "size": 64,
+    "cast": false
+  },
+  "74": {
+    "file": "74",
+    "size": 64,
+    "cast": true
+  },
+  "75": {
+    "file": "75",
+    "size": 64,
+    "cast": true
+  },
+  "76": {
+    "file": "76",
+    "size": 64,
+    "cast": true
+  },
+  "77": {
+    "file": "77",
+    "size": 64,
+    "cast": true
+  },
+  "78": {
+    "file": "78",
+    "size": 64,
+    "cast": true
+  },
+  "79": {
+    "file": "79",
+    "size": 64,
+    "cast": true
+  },
+  "80": {
+    "file": "80",
+    "size": 128,
+    "cast": false
+  },
+  "81": {
+    "file": "81",
+    "size": 128,
+    "cast": true
+  },
+  "82": {
+    "file": "82",
+    "size": 128,
+    "cast": true
+  },
+  "83": {
+    "file": "83",
+    "size": 128,
+    "cast": false
+  },
+  "84": {
+    "file": "84",
+    "size": 128,
+    "cast": true
+  },
+  "85": {
+    "file": "85",
+    "size": 128,
+    "cast": false
+  },
+  "86": {
+    "file": "86",
+    "size": 80,
+    "cast": true
+  },
+  "87": {
+    "file": "87",
+    "size": 80,
+    "cast": true
+  },
+  "88": {
+    "file": "88",
+    "size": 128,
+    "cast": false
+  },
+  "89": {
+    "file": "89",
+    "size": 128,
+    "cast": true
+  },
+  "90": {
+    "file": "90",
+    "size": 128,
+    "cast": true
+  },
+  "91": {
+    "file": "91",
+    "size": 128,
+    "cast": true
+  }
+}

@@ -1,0 +1,21 @@
+
+> azeroth-idle-rmt@1.0.0 typecheck
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+ RUN  v2.1.9 /workspace/azeroth-idle-rmt
+
+ ✓ tests/render.test.ts (3 tests) 11ms
+ ✓ tests/phase5-wow-collector.test.ts (19 tests) 1648ms
+   ✓ alcança o nível 80 com capturas locais e viagens autorizadas 1443ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  23:50:59
+   Duration  2.29s (transform 297ms, setup 0ms, collect 422ms, tests 1.66s, environment 0ms, prepare 124ms)
+

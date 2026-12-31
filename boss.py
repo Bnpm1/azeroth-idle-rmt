@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ p=b.new_page(viewport={'width':1366,'height':960})
+ p.set_default_timeout(6000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('console',lambda msg:errors.append(msg.text) if msg.type in ('warning','error') else None)
+ p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
+ p.goto('http://127.0.0.1:4129',wait_until='networkidle')
+ p.screenshot(path='/workspace/gateway.png')
+ p.fill('[name=email]','demo@azeroth.local')
+ p.fill('[name=password]','Demo123!')
+ p.click('button.primary')
+ p.wait_for_selector('canvas')
+ p.wait_for_timeout(500)
+ if p.locator('dialog button.primary').count():p.click('dialog button.primary')
+ p.wait_for_timeout(1700)
+ p.screenshot(path='/workspace/boss.png')
+ print(errors)

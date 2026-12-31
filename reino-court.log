@@ -1,0 +1,170 @@
+
+> azeroth-idle-rmt@1.0.0 typecheck
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> azeroth-idle-rmt@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /workspace/azeroth-idle-rmt
+
+ ✓ tests/render.test.ts (19 tests) 1132ms
+   ✓ gera quadros normais e astrais com os mesmos contornos e pés ancorados 624ms
+ ✓ tests/phase3-economy.test.ts (13 tests) 1162ms
+   ✓ serializa compradores em workers concorrentes com conexões WAL independentes 575ms
+ ✓ tests/phase5-wow-collector.test.ts (20 tests) 3793ms
+   ✓ alcança o nível 80 com capturas locais e viagens autorizadas 3409ms
+ ✓ tests/phase5-balance.test.ts (6 tests) 1950ms
+   ✓ reproduz os marcos do primeiro dia com o motor atual e a semente publicada 1888ms
+ ✓ tests/phase4-operations.test.ts (4 tests) 271ms
+ ✓ tests/phase3-dashboard.test.ts (3 tests) 2559ms
+   ✓ mantém as contas, os dois mercados e a custódia conciliados após reinício 679ms
+   ✓ restringe o painel, simula apenas na própria conta demo e impede crédito repetido 1413ms
+   ✓ contabiliza progresso e consumo offline uma vez 466ms
+ ✓ tests/phase2-client.test.ts (5 tests) 555ms
+   ✓ renderiza as cinco telas com o mesmo estado fornecido pelo servidor 392ms
+ ✓ tests/phase4-e2e-economy.test.ts (1 test) 3011ms
+   ✓ negocia um drop real via HTTP, ativa os benefícios e concilia a custódia e o rake 3010ms
+ ✓ tests/phase2-rmt-concurrency.test.ts (8 tests) 12106ms
+   ✓ 20 compras concorrentes e 20 saques preservam a propriedade e o lastro 8227ms
+   ✓ reserva e entrega exatamente um lote fechado 3648ms
+ ✓ tests/phase1-engine.test.ts (2 tests) 2269ms
+   ✓ autentica REST e WebSocket e envia tick real 2049ms
+
+ Test Files  10 passed (10)
+      Tests  81 passed (81)
+   Start at  15:19:04
+   Duration  16.38s (transform 1.86s, setup 0ms, collect 8.88s, tests 28.81s, environment 6ms, prepare 2.75s)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> azeroth-idle-rmt@1.0.0 build
+> npm run typecheck && vite build
+
+
+> azeroth-idle-rmt@1.0.0 typecheck
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+vite v5.4.21 building for production...
+transforming...
+✓ 86 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                       0.39 kB │ gzip:   0.28 kB
+../dist/assets/filigree-Do59ICEi.svg     0.91 kB │ gzip:   0.42 kB
+../dist/gallery/76-astral-motion.webp    4.81 kB
+../dist/gallery/78-astral-motion.webp    4.83 kB
+../dist/gallery/50-astral-motion.webp    4.89 kB
+../dist/gallery/79-astral-motion.webp    5.09 kB
+../dist/gallery/77-astral-motion.webp    5.09 kB
+../dist/gallery/68-astral-motion.webp    5.31 kB
+../dist/gallery/54-astral-motion.webp    5.64 kB
+../dist/gallery/91-astral-motion.webp    5.72 kB
+../dist/gallery/74-astral-motion.webp    5.88 kB
+../dist/gallery/87-astral-motion.webp    6.31 kB
+../dist/gallery/81-astral-motion.webp    6.52 kB
+../dist/gallery/62-astral-motion.webp    6.58 kB
+../dist/gallery/42-astral-motion.webp    6.59 kB
+../dist/gallery/64-astral-motion.webp    6.79 kB
+../dist/gallery/90-astral-motion.webp    6.80 kB
+../dist/gallery/54-motion.webp           6.81 kB
+../dist/gallery/40-astral-motion.webp    7.16 kB
+../dist/gallery/86-astral-motion.webp    7.20 kB
+../dist/gallery/89-astral-motion.webp    7.41 kB
+../dist/gallery/73-astral-motion.webp    7.45 kB
+../dist/gallery/56-astral-motion.webp    7.46 kB
+../dist/gallery/71-astral-motion.webp    7.49 kB
+../dist/gallery/47-astral-motion.webp    7.84 kB
+../dist/gallery/89-motion.webp           7.95 kB
+../dist/gallery/69-astral-motion.webp    7.97 kB
+../dist/gallery/51-astral-motion.webp    8.09 kB
+../dist/gallery/77-lead.webp             8.21 kB
+../dist/gallery/61-astral-motion.webp    8.23 kB
+../dist/gallery/65-astral-motion.webp    8.31 kB
+../dist/gallery/69-motion.webp           8.49 kB
+../dist/gallery/50-motion.webp           8.61 kB
+../dist/gallery/55-astral-motion.webp    8.73 kB
+../dist/gallery/76-motion.webp           8.93 kB
+../dist/gallery/38-astral-motion.webp    8.97 kB
+../dist/gallery/78-motion.webp           8.98 kB
+../dist/gallery/59-astral-motion.webp    9.13 kB
+../dist/gallery/79-motion.webp           9.18 kB
+../dist/gallery/46-astral-motion.webp    9.58 kB
+../dist/gallery/83-astral-motion.webp    9.77 kB
+../dist/gallery/74-lead.webp             9.92 kB
+../dist/gallery/77-motion.webp          10.08 kB
+../dist/gallery/80-astral-motion.webp   10.08 kB
+../dist/gallery/72-astral-motion.webp   10.13 kB
+../dist/gallery/74-motion.webp          10.13 kB
+../dist/gallery/75-astral-motion.webp   10.15 kB
+../dist/gallery/46-motion.webp          10.42 kB
+../dist/gallery/91-motion.webp          10.52 kB
+../dist/gallery/68-motion.webp          10.59 kB
+../dist/gallery/43-astral-motion.webp   10.67 kB
+../dist/gallery/67-astral-motion.webp   10.68 kB
+../dist/gallery/88-astral-motion.webp   10.71 kB
+../dist/gallery/70-astral-motion.webp   10.83 kB
+../dist/gallery/64-motion.webp          11.06 kB
+../dist/gallery/42-motion.webp          11.18 kB
+../dist/gallery/84-astral-motion.webp   11.22 kB
+../dist/gallery/63-astral-motion.webp   11.41 kB
+../dist/gallery/66-astral-motion.webp   11.43 kB
+../dist/gallery/57-astral-motion.webp   11.47 kB
+../dist/gallery/62-motion.webp          11.71 kB
+../dist/gallery/82-astral-motion.webp   11.88 kB
+../dist/gallery/88-motion.webp          12.00 kB
+../dist/gallery/87-motion.webp          12.07 kB
+../dist/gallery/40-motion.webp          12.34 kB
+../dist/gallery/56-motion.webp          12.36 kB
+../dist/gallery/84-motion.webp          13.17 kB
+../dist/gallery/80-lead.webp            13.19 kB
+../dist/gallery/71-motion.webp          13.30 kB
+../dist/gallery/85-astral-motion.webp   13.30 kB
+../dist/gallery/51-motion.webp          13.51 kB
+../dist/gallery/73-motion.webp          13.53 kB
+../dist/gallery/86-motion.webp          13.79 kB
+../dist/gallery/47-motion.webp          14.68 kB
+../dist/gallery/61-motion.webp          14.72 kB
+../dist/gallery/81-motion.webp          15.00 kB
+../dist/gallery/38-motion.webp          15.24 kB
+../dist/gallery/59-motion.webp          15.64 kB
+../dist/gallery/43-motion.webp          15.84 kB
+../dist/gallery/65-motion.webp          16.55 kB
+../dist/gallery/83-motion.webp          16.96 kB
+../dist/gallery/75-motion.webp          17.21 kB
+../dist/gallery/80-motion.webp          17.69 kB
+../dist/gallery/70-motion.webp          18.19 kB
+../dist/gallery/57-motion.webp          18.28 kB
+../dist/gallery/72-motion.webp          18.63 kB
+../dist/gallery/85-lead.webp            18.90 kB
+../dist/gallery/55-motion.webp          19.27 kB
+../dist/gallery/67-motion.webp          19.30 kB
+../dist/gallery/90-motion.webp          19.58 kB
+../dist/gallery/82-lead.webp            19.80 kB
+../dist/gallery/66-motion.webp          21.09 kB
+../dist/gallery/63-motion.webp          22.75 kB
+../dist/gallery/85-motion.webp          23.83 kB
+../dist/gallery/82-motion.webp          24.17 kB
+../dist/assets/index-CEtnaPOs.css       83.62 kB │ gzip:  20.63 kB
+../dist/assets/index-DPXkujxS.js       335.47 kB │ gzip: 106.54 kB
+✓ built in 9.63s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

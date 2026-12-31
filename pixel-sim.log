@@ -1,0 +1,25 @@
+
+> azeroth-idle-rmt@1.0.0 simulate
+> tsx scripts/simulate-and-balance.ts
+
+Simulando 30 dias com Templo
+Simulando 30 dias sem Templo
+1–10 · minutos ativos 41.41866666666667 OK
+60–80 · dias, geral 13.942496103395062 OK
+Nível 80 até D30 300 OK
+F2P 1–60 · dias 10.758230544532628 OK
+F2P 60–80 · dias 14.515326995149913 OK
+F2P · emissão/gasto D15–30 1.1204369772807503 OK
+F2P · tempo médio poupado com Templo 2.5815296516754813 OK
+VIP 1–60 · dias 6.81676350308642 OK
+VIP 60–80 · dias 12.858748070987653 OK
+VIP · emissão/gasto D15–30 1.1327217589830776 OK
+VIP · tempo médio poupado com Templo 2.913105902777779 OK
+Whale 60–80 · dias 12.100175925925925 OK
+Whale · emissão/gasto D15–30 1.0392370658686 OK
+Whale · tempo médio poupado com Templo 3.8796381172839514 OK
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,481 @@
+﻿Personagem;Quadro;Pixels alterados;Largura anterior;Largura atual;Altura anterior;Altura atual
+Hogger;1;385;56;56;91;91
+Hogger;2;388;57;57;92;92
+Hogger;3;386;56;56;92;92
+Hogger;4;381;56;56;91;91
+Hogger;5;375;56;56;89;89
+Hogger;6;370;57;57;88;88
+Hogger;7;368;59;59;88;88
+Hogger;8;373;61;61;93;93
+Hogger;9;385;67;67;95;95
+Hogger;10;392;69;69;97;97
+Hogger;11;393;66;66;96;96
+Hogger;12;0;78;78;87;87
+Hogger;13;0;102;102;69;69
+Hogger;14;376;79;79;86;86
+Hogger;15;367;78;78;88;88
+Hogger;16;370;57;57;89;89
+Hogger;17;386;58;58;89;89
+Hogger;18;403;62;62;93;93
+Hogger;19;365;57;57;87;87
+Hogger;20;375;56;56;90;90
+Hogger;21;0;74;74;96;96
+Hogger;22;0;64;64;100;100
+Hogger;23;0;84;84;78;78
+Hogger;24;0;72;72;65;65
+Edwin VanCleef;1;438;44;44;89;89
+Edwin VanCleef;2;437;45;45;90;90
+Edwin VanCleef;3;438;45;45;91;91
+Edwin VanCleef;4;443;45;45;89;89
+Edwin VanCleef;5;439;45;45;87;87
+Edwin VanCleef;6;423;45;45;86;86
+Edwin VanCleef;7;423;46;46;88;88
+Edwin VanCleef;8;443;49;49;90;90
+Edwin VanCleef;9;425;50;50;91;91
+Edwin VanCleef;10;430;53;53;92;93
+Edwin VanCleef;11;434;51;51;93;94
+Edwin VanCleef;12;0;69;69;85;85
+Edwin VanCleef;13;0;96;96;63;63
+Edwin VanCleef;14;427;72;72;86;86
+Edwin VanCleef;15;424;72;72;87;87
+Edwin VanCleef;16;434;45;45;88;88
+Edwin VanCleef;17;445;44;44;88;89
+Edwin VanCleef;18;460;43;43;92;94
+Edwin VanCleef;19;429;43;43;85;85
+Edwin VanCleef;20;434;44;44;88;88
+Edwin VanCleef;21;0;61;61;94;94
+Edwin VanCleef;22;0;53;53;99;99
+Edwin VanCleef;23;0;74;74;77;77
+Edwin VanCleef;24;0;59;59;64;64
+Garona;1;330;34;34;94;94
+Garona;2;330;35;35;95;95
+Garona;3;334;34;34;96;96
+Garona;4;334;33;33;96;96
+Garona;5;327;34;34;93;93
+Garona;6;330;35;35;92;92
+Garona;7;329;38;38;91;91
+Garona;8;338;38;38;95;95
+Garona;9;336;45;45;96;96
+Garona;10;353;48;48;98;98
+Garona;11;358;49;49;98;98
+Garona;12;0;60;60;90;90
+Garona;13;0;92;92;74;74
+Garona;14;321;64;64;91;91
+Garona;15;328;67;67;92;92
+Garona;16;339;35;35;92;92
+Garona;17;341;34;34;93;93
+Garona;18;333;35;35;98;99
+Garona;19;322;33;33;91;91
+Garona;20;321;34;34;93;93
+Garona;21;0;55;55;98;98
+Garona;22;0;47;47;101;101
+Garona;23;0;60;60;81;81
+Garona;24;0;52;52;67;67
+Rexxar;1;477;62;62;84;84
+Rexxar;2;482;63;63;85;86
+Rexxar;3;477;62;62;85;86
+Rexxar;4;474;63;63;84;85
+Rexxar;5;474;63;63;83;83
+Rexxar;6;473;64;64;81;81
+Rexxar;7;478;65;65;81;81
+Rexxar;8;480;68;68;85;85
+Rexxar;9;476;69;69;86;86
+Rexxar;10;479;80;80;89;89
+Rexxar;11;477;84;84;90;90
+Rexxar;12;0;80;80;80;80
+Rexxar;13;0;107;107;69;69
+Rexxar;14;476;73;73;80;80
+Rexxar;15;477;82;82;80;80
+Rexxar;16;471;62;62;82;82
+Rexxar;17;479;61;61;83;83
+Rexxar;18;489;61;61;87;89
+Rexxar;19;468;61;61;79;79
+Rexxar;20;473;62;62;82;82
+Rexxar;21;0;77;77;91;91
+Rexxar;22;0;71;71;98;98
+Rexxar;23;0;85;85;76;76
+Rexxar;24;0;76;76;67;67
+Chen Malte do Trovão;1;423;64;64;88;88
+Chen Malte do Trovão;2;425;63;63;89;89
+Chen Malte do Trovão;3;419;63;63;90;90
+Chen Malte do Trovão;4;426;65;65;89;89
+Chen Malte do Trovão;5;414;66;66;86;86
+Chen Malte do Trovão;6;411;66;66;84;84
+Chen Malte do Trovão;7;412;66;66;85;85
+Chen Malte do Trovão;8;412;67;67;89;89
+Chen Malte do Trovão;9;433;70;70;91;91
+Chen Malte do Trovão;10;430;73;73;92;92
+Chen Malte do Trovão;11;429;73;73;93;93
+Chen Malte do Trovão;12;0;81;81;84;84
+Chen Malte do Trovão;13;0;101;101;80;80
+Chen Malte do Trovão;14;412;77;77;84;84
+Chen Malte do Trovão;15;412;85;85;85;85
+Chen Malte do Trovão;16;412;84;84;87;87
+Chen Malte do Trovão;17;418;63;63;86;86
+Chen Malte do Trovão;18;425;67;67;91;91
+Chen Malte do Trovão;19;418;64;64;84;84
+Chen Malte do Trovão;20;421;64;64;87;87
+Chen Malte do Trovão;21;0;72;72;93;93
+Chen Malte do Trovão;22;0;66;66;97;97
+Chen Malte do Trovão;23;0;80;80;78;78
+Chen Malte do Trovão;24;0;71;71;68;68
+Gazlowe;1;366;60;60;87;87
+Gazlowe;2;372;60;60;88;88
+Gazlowe;3;371;60;60;89;89
+Gazlowe;4;369;59;59;88;88
+Gazlowe;5;373;60;60;85;85
+Gazlowe;6;372;62;62;84;84
+Gazlowe;7;372;63;63;83;83
+Gazlowe;8;378;64;64;88;88
+Gazlowe;9;374;71;71;89;89
+Gazlowe;10;376;74;74;91;91
+Gazlowe;11;378;77;77;92;92
+Gazlowe;12;0;83;83;83;83
+Gazlowe;13;0;103;103;75;75
+Gazlowe;14;389;90;90;82;82
+Gazlowe;15;378;85;85;83;83
+Gazlowe;16;373;90;90;86;86
+Gazlowe;17;366;59;59;86;86
+Gazlowe;18;376;64;64;92;93
+Gazlowe;19;370;62;62;84;84
+Gazlowe;20;374;60;60;85;85
+Gazlowe;21;0;72;72;91;91
+Gazlowe;22;0;65;65;94;94
+Gazlowe;23;0;78;78;75;75
+Gazlowe;24;0;68;68;62;62
+Sally Whitemane;1;262;51;51;89;89
+Sally Whitemane;2;263;52;52;90;91
+Sally Whitemane;3;265;52;52;91;92
+Sally Whitemane;4;272;51;51;90;90
+Sally Whitemane;5;259;51;51;88;88
+Sally Whitemane;6;258;53;53;88;88
+Sally Whitemane;7;255;54;54;87;87
+Sally Whitemane;8;274;56;56;90;90
+Sally Whitemane;9;319;56;56;92;92
+Sally Whitemane;10;319;65;65;94;95
+Sally Whitemane;11;322;69;69;96;97
+Sally Whitemane;12;0;68;68;85;85
+Sally Whitemane;13;0;94;94;79;79
+Sally Whitemane;14;263;73;73;87;87
+Sally Whitemane;15;265;75;75;86;86
+Sally Whitemane;16;268;52;52;87;87
+Sally Whitemane;17;262;51;51;88;88
+Sally Whitemane;18;260;52;52;92;94
+Sally Whitemane;19;249;53;53;85;85
+Sally Whitemane;20;258;51;51;87;87
+Sally Whitemane;21;0;56;56;95;95
+Sally Whitemane;22;0;47;47;100;100
+Sally Whitemane;23;0;62;62;77;77
+Sally Whitemane;24;0;55;55;65;65
+Renault Mograine;1;470;46;46;92;93
+Renault Mograine;2;474;47;47;92;94
+Renault Mograine;3;471;47;47;93;95
+Renault Mograine;4;464;46;46;93;95
+Renault Mograine;5;468;46;46;90;90
+Renault Mograine;6;474;46;46;89;89
+Renault Mograine;7;473;49;49;90;90
+Renault Mograine;8;470;52;52;95;95
+Renault Mograine;9;483;54;54;95;96
+Renault Mograine;10;483;56;56;96;98
+Renault Mograine;11;471;58;58;97;99
+Renault Mograine;12;0;68;68;88;88
+Renault Mograine;13;0;100;100;62;62
+Renault Mograine;14;469;71;71;89;89
+Renault Mograine;15;479;72;72;89;89
+Renault Mograine;16;470;47;47;91;92
+Renault Mograine;17;468;47;47;91;93
+Renault Mograine;18;471;48;48;96;99
+Renault Mograine;19;470;48;48;88;88
+Renault Mograine;20;465;46;46;91;91
+Renault Mograine;21;0;68;68;96;96
+Renault Mograine;22;0;60;60;100;100
+Renault Mograine;23;0;79;79;80;80
+Renault Mograine;24;0;67;67;67;67
+Lady Liadrin;1;403;50;50;89;89
+Lady Liadrin;2;410;51;51;89;90
+Lady Liadrin;3;417;51;51;90;91
+Lady Liadrin;4;418;50;50;90;90
+Lady Liadrin;5;393;50;50;87;87
+Lady Liadrin;6;402;50;50;86;86
+Lady Liadrin;7;400;51;51;87;87
+Lady Liadrin;8;404;52;52;90;90
+Lady Liadrin;9;413;54;54;92;92
+Lady Liadrin;10;419;59;59;93;94
+Lady Liadrin;11;403;60;60;94;95
+Lady Liadrin;12;0;73;73;85;85
+Lady Liadrin;13;0;99;99;70;70
+Lady Liadrin;14;393;71;71;86;86
+Lady Liadrin;15;393;78;78;86;86
+Lady Liadrin;16;397;51;51;88;88
+Lady Liadrin;17;408;50;50;88;88
+Lady Liadrin;18;413;51;51;92;94
+Lady Liadrin;19;395;50;50;86;86
+Lady Liadrin;20;403;50;50;88;88
+Lady Liadrin;21;0;67;67;94;94
+Lady Liadrin;22;0;58;58;100;100
+Lady Liadrin;23;0;78;78;78;78
+Lady Liadrin;24;0;72;72;67;67
+Darion Mograine;1;461;68;68;89;89
+Darion Mograine;2;465;68;68;89;89
+Darion Mograine;3;474;68;68;90;90
+Darion Mograine;4;470;68;68;90;90
+Darion Mograine;5;462;67;67;88;88
+Darion Mograine;6;458;66;66;86;86
+Darion Mograine;7;467;65;65;87;87
+Darion Mograine;8;466;66;66;91;91
+Darion Mograine;9;470;70;70;93;93
+Darion Mograine;10;474;72;72;95;95
+Darion Mograine;11;474;73;73;94;94
+Darion Mograine;12;0;74;74;85;85
+Darion Mograine;13;0;106;106;68;68
+Darion Mograine;14;484;83;83;85;85
+Darion Mograine;15;469;80;80;87;87
+Darion Mograine;16;457;68;68;88;88
+Darion Mograine;17;465;67;67;87;87
+Darion Mograine;18;470;68;68;93;93
+Darion Mograine;19;461;68;68;86;86
+Darion Mograine;20;455;68;68;88;88
+Darion Mograine;21;0;81;81;95;95
+Darion Mograine;22;0;76;76;101;101
+Darion Mograine;23;0;90;90;78;78
+Darion Mograine;24;0;82;82;66;66
+Genn Greymane;1;428;41;41;93;93
+Genn Greymane;2;428;41;41;93;93
+Genn Greymane;3;426;41;41;94;95
+Genn Greymane;4;428;41;41;94;95
+Genn Greymane;5;424;42;42;91;91
+Genn Greymane;6;433;42;42;91;91
+Genn Greymane;7;420;43;43;91;91
+Genn Greymane;8;420;54;54;94;94
+Genn Greymane;9;440;57;57;94;94
+Genn Greymane;10;439;59;59;96;97
+Genn Greymane;11;428;58;58;95;96
+Genn Greymane;12;0;66;66;89;89
+Genn Greymane;13;0;97;97;76;76
+Genn Greymane;14;451;71;71;90;90
+Genn Greymane;15;456;77;77;92;92
+Genn Greymane;16;452;41;44;92;92
+Genn Greymane;17;425;41;41;92;93
+Genn Greymane;18;436;42;42;96;98
+Genn Greymane;19;431;41;41;89;89
+Genn Greymane;20;431;41;41;92;92
+Genn Greymane;21;0;61;61;97;97
+Genn Greymane;22;0;53;53;101;101
+Genn Greymane;23;0;83;83;81;81
+Genn Greymane;24;0;70;70;68;68
+Muradin Barbabronze;1;519;64;64;81;81
+Muradin Barbabronze;2;531;64;64;81;81
+Muradin Barbabronze;3;542;64;64;82;83
+Muradin Barbabronze;4;544;64;64;82;83
+Muradin Barbabronze;5;518;65;65;80;80
+Muradin Barbabronze;6;485;65;65;79;79
+Muradin Barbabronze;7;493;65;65;79;79
+Muradin Barbabronze;8;513;66;66;83;83
+Muradin Barbabronze;9;530;66;66;84;84
+Muradin Barbabronze;10;562;67;67;86;87
+Muradin Barbabronze;11;573;72;72;85;86
+Muradin Barbabronze;12;0;77;77;77;77
+Muradin Barbabronze;13;0;107;107;69;69
+Muradin Barbabronze;14;523;80;80;78;78
+Muradin Barbabronze;15;492;84;84;79;79
+Muradin Barbabronze;16;510;64;64;79;79
+Muradin Barbabronze;17;536;64;64;80;81
+Muradin Barbabronze;18;573;65;65;84;86
+Muradin Barbabronze;19;467;64;64;77;77
+Muradin Barbabronze;20;493;64;64;79;79
+Muradin Barbabronze;21;0;81;81;89;89
+Muradin Barbabronze;22;0;73;73;97;97
+Muradin Barbabronze;23;0;82;82;74;74
+Muradin Barbabronze;24;0;76;76;66;66
+Varok Saurfang;1;399;60;60;79;79
+Varok Saurfang;2;395;61;61;79;79
+Varok Saurfang;3;421;61;61;80;81
+Varok Saurfang;4;415;61;61;80;81
+Varok Saurfang;5;411;60;60;77;77
+Varok Saurfang;6;420;62;62;77;77
+Varok Saurfang;7;422;63;63;76;76
+Varok Saurfang;8;421;65;65;80;80
+Varok Saurfang;9;410;67;67;82;83
+Varok Saurfang;10;423;69;69;83;85
+Varok Saurfang;11;433;68;68;84;87
+Varok Saurfang;12;0;72;72;75;75
+Varok Saurfang;13;0;106;106;68;68
+Varok Saurfang;14;422;78;78;74;74
+Varok Saurfang;15;427;60;60;75;75
+Varok Saurfang;16;409;60;60;78;78
+Varok Saurfang;17;412;60;60;77;78
+Varok Saurfang;18;423;60;60;81;83
+Varok Saurfang;19;420;60;60;74;74
+Varok Saurfang;20;424;60;60;77;77
+Varok Saurfang;21;0;79;79;86;86
+Varok Saurfang;22;0;72;72;93;93
+Varok Saurfang;23;0;85;85;72;72
+Varok Saurfang;24;0;78;78;64;64
+Lady Vashj;1;439;66;66;85;86
+Lady Vashj;2;454;67;67;86;87
+Lady Vashj;3;459;67;67;87;89
+Lady Vashj;4;462;68;68;86;87
+Lady Vashj;5;442;67;67;84;84
+Lady Vashj;6;430;66;66;82;82
+Lady Vashj;7;431;67;67;81;81
+Lady Vashj;8;430;68;68;84;84
+Lady Vashj;9;446;73;73;89;89
+Lady Vashj;10;450;77;77;92;92
+Lady Vashj;11;447;74;74;96;96
+Lady Vashj;12;0;72;72;81;81
+Lady Vashj;13;0;90;90;77;77
+Lady Vashj;14;438;85;85;83;84
+Lady Vashj;15;431;83;83;81;81
+Lady Vashj;16;450;66;66;83;83
+Lady Vashj;17;446;66;66;84;85
+Lady Vashj;18;450;65;65;90;93
+Lady Vashj;19;430;66;66;80;80
+Lady Vashj;20;432;66;66;83;83
+Lady Vashj;21;0;71;71;90;90
+Lady Vashj;22;0;73;73;94;94
+Lady Vashj;23;0;80;80;76;76
+Lady Vashj;24;0;72;72;66;66
+Kael'thas Andassol;1;364;59;59;86;86
+Kael'thas Andassol;2;366;60;60;87;87
+Kael'thas Andassol;3;370;61;61;87;87
+Kael'thas Andassol;4;363;60;60;85;85
+Kael'thas Andassol;5;359;60;60;86;86
+Kael'thas Andassol;6;351;59;59;86;86
+Kael'thas Andassol;7;347;59;59;86;86
+Kael'thas Andassol;8;338;61;61;84;84
+Kael'thas Andassol;9;350;62;62;86;86
+Kael'thas Andassol;10;363;69;69;85;85
+Kael'thas Andassol;11;372;72;72;84;84
+Kael'thas Andassol;12;0;62;62;85;85
+Kael'thas Andassol;13;0;96;96;81;81
+Kael'thas Andassol;14;378;89;89;78;78
+Kael'thas Andassol;15;373;89;89;79;79
+Kael'thas Andassol;16;366;58;58;85;85
+Kael'thas Andassol;17;372;59;59;87;87
+Kael'thas Andassol;18;367;60;60;84;84
+Kael'thas Andassol;19;340;59;59;88;88
+Kael'thas Andassol;20;355;59;59;88;88
+Kael'thas Andassol;21;0;69;69;91;91
+Kael'thas Andassol;22;0;70;70;92;92
+Kael'thas Andassol;23;0;83;83;76;76
+Kael'thas Andassol;24;0;77;77;63;63
+Cairne Casco Sangrento;1;445;76;76;92;92
+Cairne Casco Sangrento;2;453;77;77;93;93
+Cairne Casco Sangrento;3;470;77;77;93;93
+Cairne Casco Sangrento;4;471;76;76;92;92
+Cairne Casco Sangrento;5;452;76;76;92;92
+Cairne Casco Sangrento;6;433;76;76;91;91
+Cairne Casco Sangrento;7;427;76;76;90;90
+Cairne Casco Sangrento;8;438;77;77;93;93
+Cairne Casco Sangrento;9;461;77;77;95;95
+Cairne Casco Sangrento;10;475;77;77;96;96
+Cairne Casco Sangrento;11;485;78;78;94;94
+Cairne Casco Sangrento;12;0;90;90;88;88
+Cairne Casco Sangrento;13;0;108;108;79;79
+Cairne Casco Sangrento;14;440;83;83;93;93
+Cairne Casco Sangrento;15;431;88;88;93;93
+Cairne Casco Sangrento;16;444;76;76;93;93
+Cairne Casco Sangrento;17;454;75;75;92;92
+Cairne Casco Sangrento;18;468;76;76;95;95
+Cairne Casco Sangrento;19;441;76;76;91;91
+Cairne Casco Sangrento;20;438;76;76;92;92
+Cairne Casco Sangrento;21;0;87;87;97;97
+Cairne Casco Sangrento;22;0;85;85;101;101
+Cairne Casco Sangrento;23;0;95;95;82;82
+Cairne Casco Sangrento;24;0;88;88;71;71
+Vol'jin;1;387;47;47;90;90
+Vol'jin;2;387;47;47;91;91
+Vol'jin;3;402;47;47;91;91
+Vol'jin;4;400;47;47;90;90
+Vol'jin;5;380;47;47;89;89
+Vol'jin;6;380;47;47;88;88
+Vol'jin;7;395;52;52;89;89
+Vol'jin;8;395;55;55;91;91
+Vol'jin;9;390;56;56;93;93
+Vol'jin;10;403;55;55;94;94
+Vol'jin;11;396;58;58;94;94
+Vol'jin;12;0;66;66;86;86
+Vol'jin;13;0;94;94;78;78
+Vol'jin;14;380;71;71;87;87
+Vol'jin;15;384;76;76;87;87
+Vol'jin;16;379;73;73;89;89
+Vol'jin;17;391;47;47;89;89
+Vol'jin;18;400;47;47;93;93
+Vol'jin;19;383;47;47;86;86
+Vol'jin;20;387;47;47;88;88
+Vol'jin;21;0;59;59;95;95
+Vol'jin;22;0;53;53;100;100
+Vol'jin;23;0;70;70;78;78
+Vol'jin;24;0;56;56;65;65
+Maiev Cantonegro;1;464;59;59;88;88
+Maiev Cantonegro;2;463;59;59;89;89
+Maiev Cantonegro;3;469;59;59;90;90
+Maiev Cantonegro;4;474;59;59;89;89
+Maiev Cantonegro;5;462;59;59;86;86
+Maiev Cantonegro;6;456;59;59;86;86
+Maiev Cantonegro;7;460;59;59;85;85
+Maiev Cantonegro;8;462;59;59;89;89
+Maiev Cantonegro;9;469;60;60;91;91
+Maiev Cantonegro;10;479;60;60;94;94
+Maiev Cantonegro;11;474;59;59;94;94
+Maiev Cantonegro;12;0;74;74;84;84
+Maiev Cantonegro;13;0;100;100;76;76
+Maiev Cantonegro;14;455;88;88;84;84
+Maiev Cantonegro;15;447;92;92;85;85
+Maiev Cantonegro;16;457;59;59;87;87
+Maiev Cantonegro;17;463;59;59;87;87
+Maiev Cantonegro;18;466;61;61;91;91
+Maiev Cantonegro;19;450;59;59;83;83
+Maiev Cantonegro;20;451;59;59;87;87
+Maiev Cantonegro;21;0;74;74;94;94
+Maiev Cantonegro;22;0;69;69;100;100
+Maiev Cantonegro;23;0;87;87;81;81
+Maiev Cantonegro;24;0;70;70;74;74
+Anub'arak;1;598;83;83;87;87
+Anub'arak;2;609;84;84;88;88
+Anub'arak;3;610;84;84;89;89
+Anub'arak;4;609;83;83;87;87
+Anub'arak;5;593;84;84;85;85
+Anub'arak;6;609;85;85;83;83
+Anub'arak;7;606;85;85;82;82
+Anub'arak;8;603;86;86;83;83
+Anub'arak;9;606;86;86;89;89
+Anub'arak;10;609;87;87;92;92
+Anub'arak;11;613;88;88;93;93
+Anub'arak;12;0;99;99;81;81
+Anub'arak;13;0;107;107;67;67
+Anub'arak;14;595;89;89;81;81
+Anub'arak;15;594;85;85;82;82
+Anub'arak;16;609;84;84;84;84
+Anub'arak;17;613;83;83;86;86
+Anub'arak;18;609;81;81;91;91
+Anub'arak;19;604;82;82;83;83
+Anub'arak;20;607;83;83;86;86
+Anub'arak;21;0;100;100;85;85
+Anub'arak;22;0;97;97;95;95
+Anub'arak;23;0;103;103;77;77
+Anub'arak;24;0;99;99;74;74
+Akama;1;442;84;84;87;87
+Akama;2;439;84;84;88;88
+Akama;3;446;85;85;89;89
+Akama;4;443;85;85;88;88
+Akama;5;429;84;84;85;85
+Akama;6;433;85;85;84;84
+Akama;7;435;84;84;85;85
+Akama;8;433;84;84;89;89
+Akama;9;430;86;86;90;90
+Akama;10;443;85;85;91;91
+Akama;11;433;84;84;91;91
+Akama;12;0;88;88;83;83
+Akama;13;0;107;107;72;72
+Akama;14;425;83;83;83;83
+Akama;15;438;85;85;84;84
+Akama;16;442;84;84;85;85
+Akama;17;446;83;83;86;86
+Akama;18;437;82;82;90;90
+Akama;19;439;85;85;83;83
+Akama;20;435;84;84;86;86
+Akama;21;0;87;87;92;92
+Akama;22;0;77;77;97;97
+Akama;23;0;93;93;78;78
+Akama;24;0;87;87;69;69

@@ -1,0 +1,27 @@
+
+> azeroth-idle-rmt@1.0.0 build
+> npm run typecheck && vite build
+
+
+> azeroth-idle-rmt@1.0.0 typecheck
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+vite v5.4.21 building for production...
+transforming...
+✓ 64 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                   0.39 kB │ gzip:  0.28 kB
+../dist/assets/index-al0FumOE.css   27.64 kB │ gzip:  7.88 kB
+../dist/assets/index-BWp4wXji.js   281.83 kB │ gzip: 86.74 kB
+✓ built in 1.44s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
