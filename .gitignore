@@ -1,3 +1,6 @@
 .azeroth-node/
 node_modulos/
 mainazeroth-cache/
+n.azeroth-cache/
+
+.azeroth-cache/
